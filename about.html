@@ -13,7 +13,7 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Acadia Weather home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
     <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
@@ -23,10 +23,13 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+
 <main>
 <section class="section">
   <p class="eyebrow">ABOUT ACADIA WEATHER</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">About Acadia Weather</h1>
   <p class="section-intro">Acadia Weather is an independent regional weather information and broadcasting organization serving the Upper Saint John Valley, on both sides of the Maine &ndash; New Brunswick border. Professional, informative, regional, trustworthy, meteorological, and broadcast-oriented &mdash; and independent.</p>
+  <figure class="about-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick"><figcaption>Official Acadia Weather logo — Upper Saint John Valley, Maine &bull; New Brunswick.</figcaption></figure>
   <div class="callout"><h3>Not a government agency</h3><p>Acadia Weather is <strong>not</strong> an official government weather service. It does not issue official warnings and does not replace the National Weather Service or Environment and Climate Change Canada. For safety decisions, always check the official agencies linked throughout this site.</p></div>
 
   <h2>Our history</h2>
@@ -54,7 +57,9 @@
 <thead><tr><th>Source</th><th>What it powers</th><th>Status</th></tr></thead><tbody>
 <tr><td>National Weather Service — api.weather.gov</td><td>Maine current conditions (nearest station), 7-day &amp; hourly forecasts, live alerts (area=ME)</td><td><strong>Live</strong> — no key; User-Agent required</td></tr>
 <tr><td>NWS Caribou Zone Forecast Product (ZFP), MEZ001 / MEZ002</td><td>Zone text forecast cross-check for Madawaska, Frenchville, Grand Isle</td><td><strong>Link-only</strong> — <a href="https://forecast.weather.gov/product.php?site=NWS&amp;issuedby=CAR&amp;product=ZFP&amp;format=CI&amp;version=1&amp;glossary=0" target="_blank" rel="noopener">ZFP text &nearr;</a></td></tr>
-<tr><td>ECCC GeoMet WMS — geo.weather.gc.ca/geomet</td><td>Radar overlay, layer RADAR_1KM_RRAI (verified in GetCapabilities Dec 9, 2026)</td><td><strong>Live</strong> — latest composite frame; no animation</td></tr>
+<tr><td>ECCC GeoMet WMS — geo.weather.gc.ca/geomet</td><td>Radar overlay, layer RADAR_1KM_RRAI (verified in GetCapabilities Dec 9, 2026)</td><td><strong>Live</strong> — latest composite frame; animation comes from RainViewer (below)</td></tr>
+<tr><td>RainViewer — api.rainviewer.com</td><td>Animated radar composite (13 past frames, 10 min apart)</td><td><strong>Live</strong> — free, no key, CORS *; verified Dec 9, 2026. Attribution: &ldquo;Weather data by RainViewer&rdquo;</td></tr>
+<tr><td>ECCC weather-alerts API — api.weather.gc.ca</td><td>Canadian alerts for the NB towns (collection &ldquo;weather-alerts&rdquo;, valley bbox)</td><td><strong>Live</strong> — no key, CORS *; verified Dec 9, 2026 (0 alerts in the valley at check time)</td></tr>
 <tr><td>Open-Meteo — api.open-meteo.com</td><td>Current + 7-day + hourly for the 4 New Brunswick towns (supplementary model data)</td><td><strong>Live</strong> — clearly labelled, never presented as ECCC/NWS</td></tr>
 <tr><td>USGS Instantaneous Values — waterservices.usgs.gov</td><td>Saint John River gauge 01014000 (gage height &amp; discharge, near Fort Kent)</td><td><strong>Live</strong> on the River page</td></tr>
 <tr><td>Leaflet 1.9.4 + OpenStreetMap</td><td>Interactive coverage &amp; radar maps</td><td><strong>Live</strong></td></tr>
@@ -62,9 +67,9 @@
 <tr><td>weather.com 10-day pages</td><td>Per-town 10-day cross-checks for all 8 towns (used in the weekly reports)</td><td><strong>Link-only</strong> — see Weekly Outlook &sect;10</td></tr>
 <tr><td>The Weather Network — Edmundston 7-day</td><td>New Brunswick cross-check in the weekly reports</td><td><strong>Link-only</strong> — <a href="https://www.theweathernetwork.com/en/city/ca/new-brunswick/edmundston/7-days" target="_blank" rel="noopener">TWN Edmundston &nearr;</a></td></tr>
 <tr><td>WAGM, WeatherUSA, AccuWeather</td><td>Additional cross-checks named in the OWS weekly reports</td><td><strong>Link-only</strong> — <a href="https://www.wagm.tv/weather/" target="_blank" rel="noopener">WAGM</a> &middot; <a href="https://www.weatherusa.com/" target="_blank" rel="noopener">WeatherUSA</a> &middot; <a href="https://www.accuweather.com/" target="_blank" rel="noopener">AccuWeather</a></td></tr>
-<tr><td>ECCC weather alerts (Canada)</td><td>Canadian warnings for the NB towns</td><td><strong>Link-only</strong> — ECCC publishes no simple public JSON alerts feed usable client-side; see <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a></td></tr>
+<tr><td>ECCC weather alerts (Canada) — weather.gc.ca</td><td>Canadian warnings for the NB towns</td><td><strong>Live</strong> — via the ECCC weather-alerts API above; see also <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a></td></tr>
 </tbody></table></div>
-<p class="data-note">Honest limits: radar animation is not supported by the public GeoMet WMS layer used here (single latest frame only); ECCC JSON forecasts/alerts are link-only; weather.com, AccuWeather, WAGM and WeatherUSA block automated checks, so their pages are linked, not scraped or presented as live in-page data. No forecast or observation on this site is invented — if a feed fails, the page says so.</p>
+<p class="data-note">Honest limits: animated radar comes from RainViewer; the GeoMet WMS layer itself serves a single latest frame only. ECCC JSON forecasts are link-only (the ECCC text forecast pages are linked); ECCC alerts <em>are</em> live via the weather-alerts API. weather.com, AccuWeather, WAGM and WeatherUSA block automated checks, so their pages are linked, not scraped or presented as live in-page data. No forecast or observation on this site is invented — if a feed fails, the page says so.</p>
 
   <h2>What this site does not do</h2>
   <ul>

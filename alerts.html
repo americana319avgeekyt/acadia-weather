@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243b">
-<meta name="description" content="Live NWS weather alerts filtered to the Acadia Weather territory, with official Canadian alert links.">
+<meta name="description" content="Live NWS and ECCC weather alerts filtered to the Acadia Weather territory in the Upper Saint John Valley.">
 <title>Alerts | Acadia Weather</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -13,7 +13,7 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Acadia Weather home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
     <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
@@ -23,12 +23,14 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+
 <main>
 <section class="section">
   <p class="eyebrow">OFFICIAL ALERTS</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Weather alerts</h1>
-  <p class="section-intro">Live alerts from the National Weather Service for Maine, filtered to the Acadia Weather territory (Aroostook County and our four Maine towns). A Maine-wide alert is never presented as though every community is affected &mdash; alerts outside our territory are counted, not shown as local. <strong>Acadia Weather never replaces official government emergency warnings with its own notices.</strong></p>
-  <div class="callout alert"><h3>Canada &mdash; read this</h3>
-  <p>ECCC publishes no simple public JSON alerts feed that a static page can use, so Canadian alerts are <strong>not</strong> fetched live here. For Edmundston, Rivière-Verte, Baker Brook, and Sainte-Anne-de-Madawaska, check <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> directly &mdash; including the ECCC location pages linked on the <a href="weekly.html#sources">Weekly Outlook source list</a>.</p></div>
+  <p class="section-intro">Live alerts from the National Weather Service for Maine, filtered to the Acadia Weather territory (Aroostook County and our four Maine towns), <strong>and live ECCC alerts for New Brunswick</strong> from the ECCC weather-alerts API (api.weather.gc.ca), filtered to the valley. A Maine-wide alert is never presented as though every community is affected &mdash; alerts outside our territory are counted, not shown as local. <strong>Acadia Weather never replaces official government emergency warnings with its own notices.</strong></p>
+  <div class="callout"><h3>Canada — now live</h3>
+  <p>ECCC alerts <strong>are</strong> fetched live here, from the ECCC weather-alerts collection at <a href="https://api.weather.gc.ca/collections/weather-alerts" target="_blank" rel="noopener">api.weather.gc.ca</a> (no key, CORS *), using a bounding box over the Upper Saint John Valley. For Edmundston, Rivière-Verte, Baker Brook, and Sainte-Anne-de-Madawaska, also check <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> directly.</p></div>
   <p class="data-note" id="alerts-count">Checking the live feed&hellip;</p>
   <div class="filter-row" role="group" aria-label="Filter alerts by type">
     <button class="filter-btn active" type="button" data-filter="all">All</button>
@@ -38,10 +40,13 @@
     <button class="filter-btn" type="button" data-filter="statement">Statements</button>
   </div>
   <div id="alerts-list"><p class="loading">Checking the live National Weather Service alerts feed for Maine&hellip;</p></div>
+  <h2 style="margin-top:36px">Canada — ECCC alerts (live)</h2>
+  <p class="section-intro">Live from the ECCC weather-alerts API for the Upper Saint John Valley bounding box. Each card names the ECCC query that produced it.</p>
+  <div id="alerts-list-ca"><p class="loading">Checking the live ECCC weather-alerts feed for New Brunswick&hellip;</p></div>
   <h2 style="margin-top:36px">Official alert sources</h2>
   <ul>
     <li><strong>United States:</strong> <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">National Weather Service &mdash; Caribou</a> &middot; <a href="https://api.weather.gov/alerts/active?area=ME" target="_blank" rel="noopener">NWS alerts API (Maine) &nearr;</a></li>
-    <li><strong>Canada:</strong> <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada &mdash; weather.gc.ca</a></li>
+    <li><strong>Canada:</strong> <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada &mdash; weather.gc.ca</a> &middot; <a href="https://api.weather.gc.ca/collections/weather-alerts/items?f=json&amp;bbox=-69.5,46.8,-67.5,47.6" target="_blank" rel="noopener">ECCC weather-alerts API (valley) &nearr;</a></li>
   </ul>
 </section>
 </main>

@@ -13,7 +13,7 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Acadia Weather home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
     <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
@@ -23,19 +23,31 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+
 <main>
 <section class="section">
   <p class="eyebrow">FORECASTS</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Forecasts for the Upper Saint John Valley</h1>
   <p class="section-intro">Seven-day and hourly forecasts for all eight coverage communities. Maine towns are forecast by the National Weather Service; New Brunswick towns use Open-Meteo model data, clearly labelled, with the official ECCC text forecast linked. Use the &deg;F / &deg;C switch in the header to convert temperatures (and mph / km/h for wind).</p>
+  <div class="town-strip" data-town-strip aria-label="Current temperatures by town" style="padding-left:0;padding-right:0"></div>
+  <div class="big-current" id="big-current"><p class="loading">Loading live conditions&hellip;</p></div>
+  <div class="tabs" role="group" aria-label="Forecast view">
+    <button class="tab-btn active" type="button" data-tab="hourly">Hourly</button>
+    <button class="tab-btn" type="button" data-tab="3day">3-Day</button>
+    <button class="tab-btn" type="button" data-tab="7day">7-Day</button>
+    <button class="tab-btn" type="button" data-tab="weekend">Weekend</button>
+  </div>
   <div class="field-row"><label for="forecast-town">Location</label>
     <select id="forecast-town"></select>
     <span id="forecast-town-name" class="loading"></span>
   </div>
-  <h2>Seven-day forecast</h2>
-  <div id="forecast-daily"><p class="loading">Loading forecast&hellip;</p></div>
-  <h2 style="margin-top:36px">Hourly</h2>
-  <div id="forecast-hourly"></div>
+  <div id="forecast-daily-wrap"><h2>Seven-day forecast</h2>
+  <div id="forecast-daily"><p class="loading">Loading forecast&hellip;</p></div></div>
+  <div id="forecast-hourly-wrap"><h2 style="margin-top:36px">Hourly</h2>
+  <div id="forecast-hourly"></div></div>
   <p class="data-note" id="forecast-note"></p>
+  <h2 style="margin-top:36px">Astronomy</h2>
+  <div class="astro-grid" id="astronomy"><p class="loading">Loading sunrise and sunset times&hellip;</p></div>
   <div class="callout"><h3>About these forecasts</h3>
   <p>Forecasts are live data from the sources above, fetched when this page loads. They are not Acadia Weather's own model output, and Acadia Weather does not guarantee a forecast. For the official word, see <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a> (Maine) and <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> (New Brunswick).</p>
   <p>Cross-checks for every town &mdash; weather.com 10-day pages and ECCC location pages &mdash; are listed in the <a href="weekly.html#sources">Weekly Outlook source list</a>.</p></div>

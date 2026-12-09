@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243b">
-<meta name="description" content="Acadia Weather Radar — ECCC GeoMet radar composite for the Upper Saint John Valley, with NWS KCBW links.">
+<meta name="description" content="Acadia Weather Radar — animated RainViewer radar plus the ECCC GeoMet composite for the Upper Saint John Valley, with NWS KCBW links.">
 <title>Radar | Acadia Weather</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -13,7 +13,7 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Acadia Weather home">
-    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
     <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
@@ -23,35 +23,49 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+
 <main>
 <section class="section">
   <p class="eyebrow">ACADIA WEATHER RADAR</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Acadia Weather Radar</h1>
-  <p class="section-intro">Radar for the Upper Saint John Valley only &mdash; the map is centred on our eight coverage communities, the Saint John River, and Long Lake, not on the whole state of Maine. The overlay is Environment and Climate Change Canada's public GeoMet radar composite (RADAR_1KM_RRAI), which covers both sides of the border.</p>
+  <p class="section-intro">Radar for the Upper Saint John Valley only &mdash; the map is centred on our eight coverage communities, the Saint John River, and Long Lake, not on the whole state of Maine. The animated overlay is <strong>RainViewer</strong> (free, no key), with Environment and Climate Change Canada&rsquo;s public GeoMet radar composite (RADAR_1KM_RRAI) as a second source.</p>
   <div class="callout"><h3>About this radar</h3>
-  <p><strong>Single latest frame.</strong> The public GeoMet WMS layer serves the latest composite image; it does not provide an animation or time dimension to this page, so there is no play/pause animation here and none is simulated. Imagery is delayed by the provider's scan and processing time &mdash; it is not real-time. If the overlay is blank, the layer is temporarily unavailable; use the official radar links below.</p></div>
+  <p><strong>Animated, with a fallback.</strong> RainViewer serves the last ~2 hours of radar frames, 10 minutes apart, so the map can play, pause, and scrub through them. If RainViewer does not respond, the page falls back to the latest ECCC GeoMet composite frame and says so plainly — no animation is faked. Imagery is delayed by the provider&rsquo;s scan and processing time &mdash; it is not real-time. If the overlay is blank, the layer is temporarily unavailable; use the official radar links below.</p></div>
   <div class="radar-toolbar">
-    <div class="layer-label"><span class="layer-swatch"></span><strong>Radar precipitation composite &mdash; ECCC GeoMet</strong></div>
+    <div class="layer-label"><span class="layer-swatch"></span><strong id="radar-source-label">Radar precipitation composite — RainViewer (animated)</strong></div>
+    <div class="toolbar-actions source-toggle">
+      <button class="small-button" type="button" data-radar-source="rainviewer" aria-pressed="true">RainViewer (animated)</button>
+      <button class="small-button" type="button" data-radar-source="geomet" aria-pressed="false">ECCC GeoMet</button>
+    </div>
     <div class="toolbar-actions">
       <button id="toggle-radar" class="small-button" type="button" aria-pressed="true">Hide radar</button>
-      <button id="refresh-radar" class="small-button" type="button">Refresh frame</button>
+      <button id="refresh-radar" class="small-button" type="button">Refresh</button>
       <button id="reset-map" class="small-button" type="button">Reset view</button>
       <button id="fullscreen-map" class="small-button" type="button">Full screen</button>
       <a class="small-button link-button" href="https://radar.weather.gov/" target="_blank" rel="noopener">NWS radar &nearr;</a>
     </div>
   </div>
+  <div class="radar-anim" id="radar-anim">
+    <button id="play-pause" class="small-button" type="button" aria-pressed="false">Play</button>
+    <input id="frame-slider" type="range" min="0" max="0" value="0" step="1" aria-label="Radar frame">
+    <select id="anim-speed" aria-label="Animation speed"><option value="0.5">0.5&times; speed</option><option value="1" selected>1&times; speed</option><option value="2">2&times; speed</option></select>
+    <span class="frame-time" id="frame-time">Loading radar frames&hellip;</span>
+  </div>
   <div id="radar-map" class="map-box tall" role="application" aria-label="Interactive radar map of the Upper Saint John Valley"></div>
   <div class="map-legend">
-    <span><b>Map key</b></span><span><i class="legend-dot town-dot"></i> Coverage community</span><span><i class="legend-dot river-dot"></i> Saint John River / Long Lake</span><span><i class="legend-dot radar-dot"></i> Radar overlay (ECCC GeoMet)</span>
+    <span><b>Map key</b></span><span><i class="legend-dot town-dot"></i> Coverage community</span><span><i class="legend-dot river-dot"></i> Saint John River / Long Lake</span><span><i class="legend-dot radar-dot"></i> Radar overlay</span>
   </div>
-  <p class="data-note" id="radar-status">Radar layer: ECCC GeoMet WMS (RADAR_1KM_RRAI).</p>
+  <p class="data-note" id="radar-status">Loading the live RainViewer radar manifest…</p>
+  <p class="data-note">Weather data by <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>. Live manifest: <a href="https://api.rainviewer.com/public/weather-maps.json" target="_blank" rel="noopener">api.rainviewer.com/public/weather-maps.json</a> (free, no key). Radar tiles are shown at their native zoom (up to zoom 7) and upscaled beyond that.</p>
   <h2 style="margin-top:36px">Radar sources &amp; products</h2>
   <div class="table-wrap"><table><caption>Where this radar comes from</caption>
   <thead><tr><th>Source</th><th>Product</th><th>Status on this page</th></tr></thead><tbody>
-  <tr><td>ECCC GeoMet WMS</td><td>RADAR_1KM_RRAI composite (rain/snow reflectivity)</td><td><strong>Live overlay</strong> — latest frame only, no animation</td></tr>
+  <tr><td>RainViewer — api.rainviewer.com</td><td>Animated radar composite (past frames, 10 min apart)</td><td><strong>Live overlay</strong> — primary source, play/pause + frame scrubber</td></tr>
+  <tr><td>ECCC GeoMet WMS</td><td>RADAR_1KM_RRAI composite (rain/snow reflectivity)</td><td><strong>Live overlay</strong> — second source, latest frame only, no animation</td></tr>
   <tr><td>NOAA / NWS RIDGE2 &amp; NEXRAD, Caribou station KCBW</td><td>U.S. base reflectivity, mosaic, velocity</td><td><strong>Link-only</strong> — <a href="https://radar.weather.gov/station/kcbw/standard" target="_blank" rel="noopener">KCBW on radar.weather.gov &nearr;</a></td></tr>
   <tr><td>ECCC radar mosaics</td><td>Canadian radar imagery</td><td><strong>Link-only</strong> — <a href="https://weather.gc.ca/radar/index_e.html?id=XNC" target="_blank" rel="noopener">ECCC radar &nearr;</a></td></tr>
   </tbody></table></div>
-  <p class="data-note">Planned products (base reflectivity, precipitation estimates, snow/rain identification, storm movement, velocity) depend on the provider exposing them to a static page. Only the verified GeoMet composite is shown here; products that are not verified are not claimed as available. Acadia Weather operates no radar of its own and is not a certified Doppler radar service.</p>
+  <p class="data-note">Planned products (base reflectivity, precipitation estimates, snow/rain identification, storm movement, velocity) depend on the provider exposing them to a static page. Only the verified RainViewer and GeoMet composites are shown here; products that are not verified are not claimed as available. Acadia Weather operates no radar of its own and is not a certified Doppler radar service.</p>
 </section>
 </main>
 <footer class="site-footer">

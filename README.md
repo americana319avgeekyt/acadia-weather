@@ -8,6 +8,18 @@ along the Maine–New Brunswick border.
 > official warnings from the National Weather Service or Environment and
 > Climate Change Canada.
 
+## Official logo
+
+`assets/images/acadia-weather-logo.jpg` (1170×780) is the official Acadia
+Weather logo — oval badge with sun, clouds, rain, snowflake and lightning,
+pine trees, mountains and the Saint John River, "ACADIA WEATHER / UPPER
+SAINT JOHN VALLEY / MAINE • NEW BRUNSWICK", with the US flag and the
+Canadian maple leaf. It is used in the site header on every page (in a
+white rounded badge, cropped to its centre text band so it sits cleanly on
+the navy header), large in the homepage hero, and on the About page. The
+small inline-SVG "AW" mark remains only as a fallback if the image fails
+to load. The logo is a local file — it is not hotlinked from anywhere.
+
 ## Coverage (exact — do not expand)
 
 - **Maine, USA:** Grand Isle, Madawaska, Frenchville, St. Agatha
@@ -29,14 +41,14 @@ or "Acadia Weather Network".
 
 | Page | What it does |
 |---|---|
-| `index.html` | Hero, live current conditions (8 towns), 7-day forecast selector, weekly outlook preview, coverage map |
-| `forecast.html` | Full 7-day + hourly forecasts, location selector for all 8 towns |
+| `index.html` | Lead story, live alert banner, 8-town temperature strip, big current block with Details table, Hourly / 3-Day / 7-Day / Weekend tabs, hourly table, Astronomy, panels grid, weekly preview, coverage map |
+| `forecast.html` | Town strip + big current block + the same tabs, full 7-day + hourly (with dew point), Astronomy |
 | `weekly.html` | Weekly Outlook in the 10-section OWS format. Combined Dec 6–19, 2026 (14 days, two broadcast weeks: Week 1 issued Dec 4, broadcast Dec 5; Week 2 pulled Dec 9, broadcast Dec 12) + archive week Nov 29–Dec 5, 2026, clearly date-stamped. Data only — no broadcast script, no video. |
-| `radar.html` | Acadia Weather Radar — ECCC GeoMet composite, valley-only view, working controls |
-| `alerts.html` | Live NWS alerts filtered to the territory + official Canadian links |
+| `radar.html` | Acadia Weather Radar — animated RainViewer primary (play/pause, frame scrubber, speed, frame timestamps) + ECCC GeoMet composite as second source, valley-only view |
+| `alerts.html` | Live NWS alerts (area + zone + per-town point queries, de-duplicated, each labelled with its query) + live ECCC weather-alerts for the NB towns |
 | `river.html` | Live USGS Saint John River gauge + flood-alert status |
 | `cameras.html` | 3 live external cameras (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska) + 1 planned Long Lake slot, no fake feeds |
-| `about.html` | History, coverage, broadcast schedule, full data-source table |
+| `about.html` | History, official logo, coverage, broadcast schedule, full data-source table |
 
 ## Data sources — connected vs. link-only
 
@@ -44,9 +56,11 @@ or "Acadia Weather Network".
 
 | Source | Endpoint | Powers |
 |---|---|---|
-| National Weather Service | `https://api.weather.gov/points/{lat},{lon}`, `/gridpoints/CAR/{x},{y}/forecast`, `/forecast/hourly`, `/alerts/active?area=ME` | Maine current conditions (nearest station), 7-day + hourly forecasts, live alerts. No key; browsers send their own User-Agent. Verified live for Madawaska (Caribou office CAR, grid 57,195) and station KFVE. |
-| ECCC GeoMet WMS | `https://geo.weather.gc.ca/geomet`, layer `RADAR_1KM_RRAI` | Radar overlay. Layer confirmed present in GetCapabilities Dec 9, 2026. Latest composite frame only. |
-| Open-Meteo | `https://api.open-meteo.com/v1/forecast` | Current + 7-day + hourly for the 4 New Brunswick towns. Clearly labelled supplementary model data — never presented as ECCC/NWS. Verified live for Edmundston Dec 9, 2026. |
+| National Weather Service | `https://api.weather.gov/points/{lat},{lon}`, `/gridpoints/CAR/{x},{y}/forecast`, `/forecast/hourly`, `/alerts/active?area=ME`, `/alerts/active?zone=MEZ001`, `/alerts/active?zone=MEZ002`, `/alerts/active?point={lat},{lon}` | Maine current conditions (nearest station, incl. dew point + pressure), 7-day + hourly forecasts, live alerts. No key; browsers send their own User-Agent. The `limit` param is NOT recognised by the alerts API (returns 400) and is never used. Verified live for Madawaska (Caribou office CAR, grid 57,195) and station KFVE. |
+| ECCC weather-alerts API | `https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-69.5,46.8,-67.5,47.6&limit=20` | **Live Canadian alerts** for the valley (Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska). No key, CORS `*`. Verified live Dec 9, 2026: 0 alerts in the valley bbox, 59 active Canada-wide. This replaces the old "no usable ECCC feed" note — the feed exists and is used. |
+| RainViewer | `https://api.rainviewer.com/public/weather-maps.json`, tiles `{host}{path}/256/{z}/{x}/{y}/2/1_1.png` | **Animated radar** — 13 past frames, 10 min apart (~2 h). Free, no key, CORS `*`. Verified live Dec 9, 2026. Attribution "Weather data by RainViewer" is required and shown on the radar page. |
+| ECCC GeoMet WMS | `https://geo.weather.gc.ca/geomet`, layer `RADAR_1KM_RRAI` | Radar overlay, second source. Layer confirmed present in GetCapabilities Dec 9, 2026 (GET returned 200; a HEAD request returned 500, so HEAD is not used as a health check). Latest composite frame only — animation comes from RainViewer. |
+| Open-Meteo | `https://api.open-meteo.com/v1/forecast` | Current + 7-day + hourly for the 4 New Brunswick towns, plus sunrise/sunset/daylight_duration for all 8 towns. Clearly labelled supplementary model data — never presented as ECCC/NWS. Verified live for Edmundston Dec 9, 2026. Open-Meteo publishes no moonrise/moonset, so no moon times are shown anywhere. |
 | USGS Instantaneous Values | `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060` | Saint John River gauge near Fort Kent (gage height + discharge). Verified live Dec 9, 2026 (7.99 ft, 15,500 ft³/s at 3:30 PM ET). |
 | Leaflet 1.9.4 + OpenStreetMap | unpkg / tile.openstreetmap.org | Interactive maps. |
 
@@ -63,18 +77,22 @@ or "Acadia Weather Network".
 | FAA WeatherCams, KFVE Frenchville | `https://weathercams.faa.gov/map/-68.84278,46.02883,-67.77162,47.25445/station/KFVE/details/camera/12219/loop` | Live camera 12219 at Northern Aroostook Regional Airport, Frenchville. Verified HTTP 200 Dec 9, 2026. |
 | Four Seasons Trail, Madawaska Cam | `https://www.fourseasonstrail.org/web-cam-weather` | Madawaska webcam + weather, Four Seasons Trail Association. Verified HTTP 200 Dec 9, 2026. |
 | Windy webcam, Sainte-Anne-de-Madawaska | `https://www.windy.com/-Webcams-Sainte-Anne-Parish/webcams/1793884636?48.351,-68.040,5` | Webcam 1793884636, Sainte-Anne Parish. Verified HTTP 200 Dec 9, 2026. |
-| ECCC alerts (Canada) | `https://weather.gc.ca/` | No simple public JSON alerts feed for client-side use — link-only, stated on the alerts page. |
+| ECCC alerts (Canada) | `https://weather.gc.ca/` | Official ECCC alert pages — linked as well as fetched live via the weather-alerts API above. |
 | USGS gauge page | `https://waterdata.usgs.gov/monitoring-location/01014000/` | ECCC hydrometric search: `https://wateroffice.ec.gc.ca/search/real_time_e.html` (verified 200). |
 
 ## Honest limitations
 
-- **Radar animation:** not supported by the public GeoMet WMS layer used here
-  (single latest frame only). No play/pause is offered and none is faked.
-- **ECCC JSON forecasts/alerts:** no CORS-friendly public JSON feed for
-  client-side use — ECCC content is linked, and NB live data is Open-Meteo,
-  labelled as such.
-- **Radar products:** only the verified GeoMet composite is shown. NWS
-  RIDGE2 / NEXRAD KCBW products are linked, not embedded as live layers.
+- **Radar animation:** provided by RainViewer (13 frames, 10 min apart).
+  The public GeoMet WMS layer itself serves a single latest frame only
+  and is kept as the second source / fallback — if RainViewer fails, the
+  page says so and shows GeoMet, and no animation is faked.
+- **ECCC JSON forecasts:** no CORS-friendly public JSON forecast feed for
+  client-side use — ECCC text forecasts are linked, and NB live data is
+  Open-Meteo, labelled as such. **ECCC alerts, however, are live** via
+  the weather-alerts API (see above).
+- **Radar products:** only the verified RainViewer and GeoMet composites
+  are shown. NWS RIDGE2 / NEXRAD KCBW products are linked, not embedded
+  as live layers (no working KCBW tile URL was verified for a static page).
 - **Cameras:** 3 live external cameras are linked (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska); they are hosted by their owners, not embedded here. Long Lake is still a planned slot only.
 - **Long Lake:** no verified live gauge is connected; no level is shown.
 - **Weekly Outlook pages are archived snapshots** (Dec 6–19 and Nov 29–Dec 5,
@@ -125,17 +143,28 @@ python3 -m http.server 8000
 /assets/js/config.js /assets/js/common.js /assets/js/weather.js
 /assets/js/radar.js /assets/js/alerts.js /assets/js/river.js
 /assets/js/weekly.js
-/assets/images/favicon.svg
+/assets/images/favicon.svg /assets/images/acadia-weather-logo.jpg
 /.nojekyll
 /.github/workflows/deploy.yml
 /README.md
 ```
 
+## Design
+
+Layout inspiration (style only — no branding, names, or images copied):
+WAGM Presque Isle (lead story, big current block, Hourly / 3-Day / 7-Day /
+Weekend tabs, hourly table, panels grid) and WeatherUSA (town temperature
+strip, Details table, Astronomy). Acadia Weather keeps its own name, logo,
+and navy/cyan palette, and the exact 8-town Upper Saint John Valley
+coverage. No "First Alert Weather" name, no WAGM/WeatherUSA logos or
+meteorologist names are used.
+
 ## Attribution
 
 - Map tiles: © OpenStreetMap contributors
-- Radar data: Environment and Climate Change Canada, Meteorological Service of Canada
+- Radar data: Environment and Climate Change Canada, Meteorological Service of Canada; animated radar by RainViewer
 - U.S. weather data: National Weather Service / NOAA
+- Canadian alerts: Environment and Climate Change Canada (api.weather.gc.ca)
 - River data: U.S. Geological Survey
 - New Brunswick supplementary data: Open-Meteo
 - Maps: Leaflet 1.9.4
