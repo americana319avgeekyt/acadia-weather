@@ -188,3 +188,96 @@ tbody tr:nth-child(even){background:#fafcfd}
   .town-grid,.day-grid{grid-template-columns:1fr}
   .weekly-nav{position:static}
 }
+
+/* ---- WAGM / WeatherUSA-inspired layout (Acadia branding kept) ---- */
+/* Top utility bar: valley towns + broadcast line, same on every page */
+.valley-bar{background:#0b1e30;color:#b6cbd6;font-size:11px;letter-spacing:.4px;padding:8px clamp(20px,6vw,88px);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.valley-bar strong{color:#8ee0e8;letter-spacing:1.4px;font-size:10px}
+.valley-bar span{white-space:nowrap}
+.valley-bar .vb-right{margin-left:auto;color:#8aa5b5}
+/* Alert banner (homepage) */
+.alert-banner{margin:0 clamp(20px,8vw,120px);margin-top:18px;border-radius:10px;padding:14px 18px;font-size:14px;border:1px solid #cfe3d8;background:#eef7f0;border-left:5px solid var(--green)}
+.alert-banner.has-alert{background:#fdf0ee;border-color:#ecc9c4;border-left-color:var(--red)}
+.alert-banner h2{font-size:15px;margin:0 0 4px}
+.alert-banner p{margin:4px 0}
+.alert-banner .data-note{margin-top:6px}
+/* Lead story (WAGM-style, Acadia wording) */
+.lead-story{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:10px;padding:22px 24px;margin:26px clamp(20px,8vw,120px) 0}
+.lead-story .eyebrow{margin-bottom:8px}
+.lead-story h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.6px;margin:0 0 6px}
+.lead-story .updated{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#3985a6}
+.lead-story p{color:#43586a;font-size:14px;line-height:1.8;margin:8px 0}
+/* Town temperature strip (WeatherUSA-style) */
+.town-strip{display:flex;gap:10px;overflow-x:auto;padding:16px clamp(20px,8vw,120px) 4px;margin-top:6px}
+.town-chip{flex:0 0 auto;min-width:132px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;cursor:pointer;font-family:"DM Sans",sans-serif}
+.town-chip:hover{border-color:var(--cyan)}
+.town-chip.active{border:2px solid var(--blue);background:#eef6f9}
+.town-chip .tc-name{font:700 13px Manrope;display:block}
+.town-chip .tc-state{font-size:10px;letter-spacing:1px;color:#3985a6;font-weight:700}
+.town-chip .tc-temp{font:800 26px Manrope;display:block;margin-top:4px}
+.town-chip .tc-cond{font-size:11px;color:var(--muted)}
+/* Big current block (WAGM-style) */
+.big-current{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;margin-top:20px}
+.big-current .bc-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big-current h2{font-size:clamp(24px,3vw,32px);margin:0}
+.big-current .bc-temp{font:800 clamp(56px,7vw,84px) Manrope;line-height:1;margin:10px 0 2px}
+.big-current .bc-temp small{font-size:22px;font-weight:600;color:var(--muted)}
+.big-current .bc-cond{font-size:17px;font-weight:700}
+.big-current .bc-obs{font-size:11px;color:#7b8994;margin-top:8px}
+.details-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13px;min-width:0}
+.details-table th,.details-table td{padding:10px 12px;border-top:1px solid #e6edf0;text-align:left}
+.details-table th{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:#43586a;background:#f2f7f9}
+.details-table td{font-weight:700}
+/* Tabs (WAGM-style Hourly / 3-Day / 7-Day / Weekend) */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.tab-btn{border:1px solid #c9d6dc;background:#fff;border-radius:20px;padding:9px 18px;font:700 13px "DM Sans";cursor:pointer;color:#38566b}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab-panel{margin-top:16px}
+/* Panels grid (WAGM graphic panels, Acadia data) */
+.panels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.panel-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:block;color:var(--ink)}
+.panel-card:hover{text-decoration:none;border-color:var(--cyan)}
+.panel-card h3{font-size:15px;margin:0 0 6px}
+.panel-card .panel-kicker{font-size:9px;letter-spacing:1.6px;font-weight:700;color:#3985a6}
+.panel-card p{font-size:12.5px;color:#5e7180;margin:6px 0;line-height:1.6}
+.panel-card .panel-val{font:800 22px Manrope;margin-top:6px}
+.panel-card .panel-note{font-size:11px;color:#7b8994}
+/* Astronomy (WeatherUSA-style) */
+.astro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.astro-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.astro-card .lbl{font-size:10px;letter-spacing:1.6px;font-weight:700;color:#3985a6}
+.astro-card .big{font:800 22px Manrope;margin:4px 0}
+.astro-card p{font-size:12px;color:var(--muted);margin:0}
+/* Radar animation controls */
+.radar-anim{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-top:0;padding:13px 15px}
+.radar-anim input[type=range]{flex:1;min-width:160px}
+.radar-anim .frame-time{font:700 13px "DM Sans";white-space:nowrap}
+.radar-anim select{font:600 12px "DM Sans";padding:7px 9px;border:1px solid #c9d6dc;border-radius:6px;background:#fff}
+.source-toggle{display:flex;gap:8px;flex-wrap:wrap}
+.source-toggle .small-button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.alert-src{font-size:11px;color:#7b8994;margin-top:6px}
+@media(max-width:1100px){.panels-grid{grid-template-columns:repeat(2,1fr)}.astro-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.panels-grid,.astro-grid{grid-template-columns:1fr}.valley-bar .vb-right{margin-left:0}}
+
+/* ---- Official logo (assets/images/acadia-weather-logo.jpg) ---- */
+/* The logo is a wide 3:2 JPEG with its own dark scene. In the navy header
+   it sits in a white rounded badge, cropped to its centre text band
+   (object-fit: cover) so it reads as an intentional badge, not a white
+   box, and never stretches. The inline SVG AW mark stays hidden as a
+   fallback and is only shown if the image fails to load. */
+.brand-logo{display:inline-block;flex:none;background:#fff;border-radius:9px;padding:3px;box-shadow:0 1px 6px #00000055}
+.brand-logo img{display:block;width:168px;max-width:168px;height:46px;object-fit:cover;object-position:center 58%;border-radius:6px}
+.brand-logo .brand-mark{width:42px;height:42px;display:grid;place-items:center}
+/* Hero + About: full logo on a light card, never stretched */
+.hero-logo{width:100%;max-width:520px;height:auto;display:block;border-radius:12px;background:#fff}
+.about-logo{max-width:560px;margin:0 0 18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.about-logo img{width:100%;height:auto;display:block;border-radius:8px}
+.about-logo figcaption{font-size:11px;color:#7b8994;margin-top:8px;text-align:center}
+@media(max-width:800px){
+  .brand-logo img{width:128px;max-width:128px;height:36px}
+  .brand strong{font-size:12px}
+  .brand small{font-size:8px}
+}
+@media(max-width:520px){
+  .brand-logo img{width:112px;max-width:112px;height:32px}
+}
