@@ -1,0 +1,56 @@
+/* Acadia Weather — shared configuration.
+   Verified values (Dec 9, 2026): Leaflet 1.9.4, ECCC GeoMet WMS layer
+   RADAR_1KM_RRAI (confirmed in GetCapabilities), town coordinates and
+   valley bounds carried over from the starter build. */
+window.AW = {
+  TOWNS: [
+    { id: "madawaska",  name: "Madawaska",  state: "Maine", country: "USA",    lat: 47.3553, lon: -68.3217, source: "nws",
+      wxcom: "https://weather.com/us/me/city/madawaska/tenday" },
+    { id: "frenchville", name: "Frenchville", state: "Maine", country: "USA", lat: 47.2800, lon: -68.3831, source: "nws",
+      wxcom: "https://weather.com/us/me/city/frenchville/tenday" },
+    { id: "grand-isle", name: "Grand Isle", state: "Maine", country: "USA",   lat: 47.2931, lon: -68.1428, source: "nws",
+      wxcom: "https://weather.com/us/me/city/grand-isle/tenday" },
+    { id: "st-agatha",  name: "St. Agatha", state: "Maine", country: "USA",   lat: 47.2436, lon: -68.3153, source: "nws",
+      wxcom: "https://weather.com/us/maine/city/st-agatha/tenday" },
+    { id: "edmundston", name: "Edmundston", state: "New Brunswick", country: "Canada", lat: 47.3737, lon: -68.3251, source: "openmeteo",
+      wxcom: "https://weather.com/ca/nb/city/edmundston/tenday",
+      eccc: "https://weather.gc.ca/en/location/index.html?coords=47.364,-68.336" },
+    { id: "riviere-verte", name: "Rivière-Verte", state: "New Brunswick", country: "Canada", lat: 47.2575, lon: -68.3375, source: "openmeteo",
+      wxcom: "https://weather.com/ca/new-brunswick/city/edmundston/tenday",
+      eccc: "https://www.weather.gc.ca/en/location/index.html?coords=47.32,-68.145",
+      proxyNote: "weather.com serves Rivière-Verte from its Edmundston page." },
+    { id: "baker-brook", name: "Baker Brook", state: "New Brunswick", country: "Canada", lat: 47.2936, lon: -68.5097, source: "openmeteo",
+      wxcom: "https://weather.com/ca/new-brunswick/city/haut-madawaska/tenday",
+      eccc: "https://weather.gc.ca/en/location/index.html?coords=47.302,-68.509" },
+    { id: "sainte-anne", name: "Sainte-Anne-de-Madawaska", state: "New Brunswick", country: "Canada", lat: 47.2058, lon: -68.3078, source: "openmeteo",
+      wxcom: "https://weather.com/ca/nb/city/vallee-des-rivieres/tenday",
+      eccc: "https://weather.gc.ca/en/location/index.html?coords=47.249%2C-68.023&wbdisable=true" }
+  ],
+  LONG_LAKE: { lat: 47.194, lon: -68.25 },
+  VALLEY_BOUNDS: [[46.35, -69.35], [47.15, -67.35]],
+  RIVER_POINTS: [[47.40, -68.40], [47.37, -68.34], [47.35, -68.29], [47.33, -68.24], [47.30, -68.19], [47.28, -68.14]],
+  GEOMET_URL: "https://geo.weather.gc.ca/geomet",
+  GEOMET_LAYER: "RADAR_1KM_RRAI",
+  NWS_ALERTS_ME: "https://api.weather.gov/alerts/active?area=ME",
+  NWS_ZFP_CAR: "https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0",
+  USGS_GAUGE: { site: "01014000", name: "St. John River below Fish River, near Fort Kent, Maine",
+    ivUrl: "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060",
+    pageUrl: "https://waterdata.usgs.gov/monitoring-location/01014000/" },
+  /* Weekly broadcast — historical / configurable schedule, not a permanent
+     promise. Broadcasts are Saturdays at 8:30 PM ET, covering Sun–Sat.
+     Maine is ET; New Brunswick is AST, 1 hour ahead. Scripts are written
+     by ChatGPT from the data (standing OWS role split); this site shows data only. */
+  BROADCAST: {
+    day: "Saturday", time: "8:30 PM ET", coverage: "Sunday–Saturday",
+    nextBroadcast: "Saturday, December 12, 2026, 8:30 PM ET",
+    nextCoverage: "Sunday, December 13 – Saturday, December 19, 2026",
+    lastBroadcast: "Saturday, December 5, 2026, 8:30 PM ET",
+    lastCoverage: "Sunday, December 6 – Saturday, December 12, 2026",
+    note: "Scheduled broadcast time. A broadcast script is prepared from the weekly data; the site publishes data, not a promise that a script is finished."
+  },
+  /* TERRITORY filter for alerts: only these words mark an NWS alert as
+     inside Acadia Weather territory. A Maine-wide alert is never presented
+     as affecting every community. */
+  TERRITORY_WORDS: ["madawaska", "frenchville", "grand isle", "st. agatha", "st agatha",
+    "aroostook", "northwest aroostook", "northeast aroostook", "fort kent"]
+};
