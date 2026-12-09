@@ -31,6 +31,21 @@ window.AW = {
   RIVER_POINTS: [[47.40, -68.40], [47.37, -68.34], [47.35, -68.29], [47.33, -68.24], [47.30, -68.19], [47.28, -68.14]],
   GEOMET_URL: "https://geo.weather.gc.ca/geomet",
   GEOMET_LAYER: "RADAR_1KM_RRAI",
+  /* RainViewer — free, no key, CORS *. Verified live Dec 9, 2026:
+     GET https://api.rainviewer.com/public/weather-maps.json returned
+     13 past frames (10 min apart, ~2 h), host tilecache.rainviewer.com.
+     Tile URL: {host}{path}/256/{z}/{x}/{y}/2/1_1.png . Attribution
+     "Weather data by RainViewer" (link rainviewer.com) is required. */
+  RAINVIEWER_MANIFEST: "https://api.rainviewer.com/public/weather-maps.json",
+  RAINVIEWER_ATTRIBUTION: 'Weather data by <a href="https://www.rainviewer.com" target="_blank" rel="noopener">RainViewer</a>',
+  /* ECCC weather-alerts (api.weather.gc.ca, OGC API). Verified live
+     Dec 9, 2026: CORS *, bbox query works, 0 alerts in the valley bbox
+     at check time, 59 active Canada-wide. Fields: alert_code,
+     alert_type, alert_name_en, feature_name_en, province,
+     publication_datetime, expiration_datetime, event_end_datetime,
+     alert_text_en. No key. */
+  ECCC_ALERTS: "https://api.weather.gc.ca/collections/weather-alerts/items",
+  ECCC_ALERTS_BBOX: "-69.5,46.8,-67.5,47.6", /* valley: all 8 towns + Long Lake */
   NWS_ALERTS_ME: "https://api.weather.gov/alerts/active?area=ME",
   NWS_ZFP_CAR: "https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0",
   USGS_GAUGE: { site: "01014000", name: "St. John River below Fish River, near Fort Kent, Maine",
