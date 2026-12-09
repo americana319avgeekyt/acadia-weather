@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="Live NWS weather alerts filtered to the Acadia Weather territory, with official Canadian alert links.">
+<title>Alerts | Acadia Weather</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html" class="active" aria-current="page">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About</a></nav>
+  <div class="unit-toggle" role="group" aria-label="Temperature units">
+    <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
+    <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
+  </div>
+</header>
+<main>
+<section class="section">
+  <p class="eyebrow">OFFICIAL ALERTS</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Weather alerts</h1>
+  <p class="section-intro">Live alerts from the National Weather Service for Maine, filtered to the Acadia Weather territory (Aroostook County and our four Maine towns). A Maine-wide alert is never presented as though every community is affected &mdash; alerts outside our territory are counted, not shown as local. <strong>Acadia Weather never replaces official government emergency warnings with its own notices.</strong></p>
+  <div class="callout alert"><h3>Canada &mdash; read this</h3>
+  <p>ECCC publishes no simple public JSON alerts feed that a static page can use, so Canadian alerts are <strong>not</strong> fetched live here. For Edmundston, Rivière-Verte, Baker Brook, and Sainte-Anne-de-Madawaska, check <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> directly &mdash; including the ECCC location pages linked on the <a href="weekly.html#sources">Weekly Outlook source list</a>.</p></div>
+  <p class="data-note" id="alerts-count">Checking the live feed&hellip;</p>
+  <div class="filter-row" role="group" aria-label="Filter alerts by type">
+    <button class="filter-btn active" type="button" data-filter="all">All</button>
+    <button class="filter-btn" type="button" data-filter="warning">Warnings</button>
+    <button class="filter-btn" type="button" data-filter="watch">Watches</button>
+    <button class="filter-btn" type="button" data-filter="advisory">Advisories</button>
+    <button class="filter-btn" type="button" data-filter="statement">Statements</button>
+  </div>
+  <div id="alerts-list"><p class="loading">Checking the live National Weather Service alerts feed for Maine&hellip;</p></div>
+  <h2 style="margin-top:36px">Official alert sources</h2>
+  <ul>
+    <li><strong>United States:</strong> <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">National Weather Service &mdash; Caribou</a> &middot; <a href="https://api.weather.gov/alerts/active?area=ME" target="_blank" rel="noopener">NWS alerts API (Maine) &nearr;</a></li>
+    <li><strong>Canada:</strong> <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada &mdash; weather.gc.ca</a></li>
+  </ul>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick, Canada.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://geo.weather.gc.ca/geomet" target="_blank" rel="noopener">ECCC GeoMet</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/alerts.js"></script>
+</body>
+</html>

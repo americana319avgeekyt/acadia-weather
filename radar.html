@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="Acadia Weather Radar — ECCC GeoMet radar composite for the Upper Saint John Valley, with NWS KCBW links.">
+<title>Radar | Acadia Weather</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html" class="active" aria-current="page">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About</a></nav>
+  <div class="unit-toggle" role="group" aria-label="Temperature units">
+    <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
+    <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
+  </div>
+</header>
+<main>
+<section class="section">
+  <p class="eyebrow">ACADIA WEATHER RADAR</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Acadia Weather Radar</h1>
+  <p class="section-intro">Radar for the Upper Saint John Valley only &mdash; the map is centred on our eight coverage communities, the Saint John River, and Long Lake, not on the whole state of Maine. The overlay is Environment and Climate Change Canada's public GeoMet radar composite (RADAR_1KM_RRAI), which covers both sides of the border.</p>
+  <div class="callout"><h3>About this radar</h3>
+  <p><strong>Single latest frame.</strong> The public GeoMet WMS layer serves the latest composite image; it does not provide an animation or time dimension to this page, so there is no play/pause animation here and none is simulated. Imagery is delayed by the provider's scan and processing time &mdash; it is not real-time. If the overlay is blank, the layer is temporarily unavailable; use the official radar links below.</p></div>
+  <div class="radar-toolbar">
+    <div class="layer-label"><span class="layer-swatch"></span><strong>Radar precipitation composite &mdash; ECCC GeoMet</strong></div>
+    <div class="toolbar-actions">
+      <button id="toggle-radar" class="small-button" type="button" aria-pressed="true">Hide radar</button>
+      <button id="refresh-radar" class="small-button" type="button">Refresh frame</button>
+      <button id="reset-map" class="small-button" type="button">Reset view</button>
+      <button id="fullscreen-map" class="small-button" type="button">Full screen</button>
+      <a class="small-button link-button" href="https://radar.weather.gov/" target="_blank" rel="noopener">NWS radar &nearr;</a>
+    </div>
+  </div>
+  <div id="radar-map" class="map-box tall" role="application" aria-label="Interactive radar map of the Upper Saint John Valley"></div>
+  <div class="map-legend">
+    <span><b>Map key</b></span><span><i class="legend-dot town-dot"></i> Coverage community</span><span><i class="legend-dot river-dot"></i> Saint John River / Long Lake</span><span><i class="legend-dot radar-dot"></i> Radar overlay (ECCC GeoMet)</span>
+  </div>
+  <p class="data-note" id="radar-status">Radar layer: ECCC GeoMet WMS (RADAR_1KM_RRAI).</p>
+  <h2 style="margin-top:36px">Radar sources &amp; products</h2>
+  <div class="table-wrap"><table><caption>Where this radar comes from</caption>
+  <thead><tr><th>Source</th><th>Product</th><th>Status on this page</th></tr></thead><tbody>
+  <tr><td>ECCC GeoMet WMS</td><td>RADAR_1KM_RRAI composite (rain/snow reflectivity)</td><td><strong>Live overlay</strong> — latest frame only, no animation</td></tr>
+  <tr><td>NOAA / NWS RIDGE2 &amp; NEXRAD, Caribou station KCBW</td><td>U.S. base reflectivity, mosaic, velocity</td><td><strong>Link-only</strong> — <a href="https://radar.weather.gov/station/kcbw/standard" target="_blank" rel="noopener">KCBW on radar.weather.gov &nearr;</a></td></tr>
+  <tr><td>ECCC radar mosaics</td><td>Canadian radar imagery</td><td><strong>Link-only</strong> — <a href="https://weather.gc.ca/radar/index_e.html?id=XNC" target="_blank" rel="noopener">ECCC radar &nearr;</a></td></tr>
+  </tbody></table></div>
+  <p class="data-note">Planned products (base reflectivity, precipitation estimates, snow/rain identification, storm movement, velocity) depend on the provider exposing them to a static page. Only the verified GeoMet composite is shown here; products that are not verified are not claimed as available. Acadia Weather operates no radar of its own and is not a certified Doppler radar service.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick, Canada.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://geo.weather.gc.ca/geomet" target="_blank" rel="noopener">ECCC GeoMet</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/radar.js"></script>
+</body>
+</html>

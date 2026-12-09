@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="Acadia Weather — regional weather information for the Upper Saint John Valley, Maine and New Brunswick.">
+<title>Acadia Weather | Acadia Weather</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About</a></nav>
+  <div class="unit-toggle" role="group" aria-label="Temperature units">
+    <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
+    <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">REGIONAL WEATHER &bull; MAINE &amp; NEW BRUNSWICK</p>
+    <h1>ACADIA WEATHER<br><span>Regional Weather for the Upper Saint John Valley</span></h1>
+    <p class="hero-text">Local weather information for communities along the Upper Saint John Valley and the Qu&eacute;bec border region &mdash; from Edmundston to St. Agatha, on both sides of the Saint John River.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="radar.html">Explore radar <span aria-hidden="true">&nearr;</span></a>
+      <a class="button button-quiet" href="weekly.html">Weekly Outlook</a>
+      <a class="button button-quiet" href="#coverage">Our coverage</a>
+    </div>
+  </div>
+  <div class="hero-panel" aria-label="Service area summary">
+    <div class="panel-top"><span class="live-dot"></span> REGIONAL WEATHER DESK</div>
+    <div class="panel-map">
+      <div class="contour contour-one"></div><div class="contour contour-two"></div>
+      <div class="river-line"></div>
+      <span class="map-label label-edmundston">EDMUNDSTON</span>
+      <span class="map-label label-madawaska">MADAWASKA</span>
+      <span class="map-label label-river">SAINT JOHN RIVER</span>
+      <span class="map-pin pin-one"></span><span class="map-pin pin-two"></span>
+    </div>
+    <div class="panel-bottom"><span>ME <b>+</b> NB</span><span>ONE VALLEY</span></div>
+  </div>
+</section>
+<section class="ticker" aria-label="Service information">
+  <span>ACADIA WEATHER</span><i></i><span>MAINE</span><i></i><span>NEW BRUNSWICK</span><i></i><span>UPPER SAINT JOHN VALLEY</span>
+</section>
+
+<section class="section" id="current">
+  <div class="section-heading"><div><p class="eyebrow">LIVE CONDITIONS</p><h2>Current conditions</h2></div>
+  <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
+  <p class="section-intro">Live observations, updated on each page load. Maine towns use the National Weather Service (nearest reporting station); New Brunswick towns use Open-Meteo model data, clearly labelled &mdash; ECCC has no simple public JSON feed for client-side use, so official ECCC forecasts are linked from each NB card. Times, sources, and observation times are shown on every card. Nothing here is invented.</p>
+  <div class="town-grid" id="current-grid"><p class="loading">Loading live conditions for all eight towns&hellip;</p></div>
+</section>
+
+<section class="section" id="forecast" style="background:#fff">
+  <div class="section-heading"><div><p class="eyebrow">FORECAST</p><h2>Today, tonight, tomorrow &mdash; and the week ahead</h2></div></div>
+  <p class="section-intro">Pick a town for its full 7-day forecast. Maine forecasts come from the National Weather Service; New Brunswick forecasts come from Open-Meteo (labelled) with the official ECCC forecast linked.</p>
+  <div class="field-row"><label for="home-forecast-town">Location</label>
+    <select id="home-forecast-town"></select>
+    <span id="home-forecast-town-name" class="loading"></span>
+  </div>
+  <div id="home-forecast"><p class="loading">Loading forecast&hellip;</p></div>
+  <p class="data-note" id="home-forecast-note"></p>
+  <p><a class="button button-primary" href="forecast.html">Full forecast page &nearr;</a></p>
+</section>
+
+<section class="section" id="weekly-preview" style="background:#eaf0f2">
+  <div class="section-heading"><div><p class="eyebrow">WEEKLY OUTLOOK &amp; BROADCAST</p><h2>This week in the valley</h2></div></div>
+  <p class="section-intro"><strong>Current outlook: Sunday, December 6 &ndash; Saturday, December 19, 2026 (14 days).</strong> Week 1: a snowy start, a warm rainy Monday, then a cold snap and a dry, milder second half. Week 2: a mild, wet start, then a sharp cold snap &mdash; warmest day Tuesday, December 15 at 48&ndash;50&deg;F, coldest day Saturday, December 19 at 25&ndash;27&deg;F, with snow Wednesday, December 16, 1.3&ndash;1.8 in. Dec 6&ndash;9 have already happened &mdash; this is the archived data pack. Full day-by-day, town-by-town detail &mdash; with sources and confidence notes &mdash; is on the Weekly Outlook page.</p>
+  <div class="callout"><h3>Weekly broadcast</h3>
+  <p>Broadcasts air <strong>Saturdays at 8:30 PM ET</strong>, covering Sunday&ndash;Saturday. Maine times are ET; New Brunswick times are AST, 1 hour ahead.</p>
+  <p><strong>Next broadcast:</strong> <span data-next-broadcast>Saturday, December 12, 2026, 8:30 PM ET.</span><br><span class="data-note" data-broadcast-note></span></p>
+  <p><a class="button button-primary" href="weekly.html">Read the Weekly Outlook &nearr;</a></p></div>
+</section>
+
+<section class="section" id="coverage">
+  <div class="section-heading"><div><p class="eyebrow">OUR REGION</p><h2>One valley. Two countries.</h2></div></div>
+  <p class="section-intro">Acadia Weather serves exactly these eight communities &mdash; four in Maine, four in New Brunswick &mdash; along the Saint John River. Sainte-Anne-de-Madawaska is in New Brunswick; Madawaska is in Maine. The map below is centred on the valley only, not on all of Maine or all of New Brunswick.</p>
+  <div class="coverage-grid">
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li></ul></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>New Brunswick</h3><ul><li>Edmundston</li><li>Rivi&egrave;re-Verte</li><li>Baker Brook</li><li>Sainte-Anne-de-Madawaska</li></ul></article>
+  <article class="coverage-card coverage-card-wide"><span class="country-code">GEOGRAPHIC FEATURES</span><h3>Across the border region</h3><ul class="feature-list"><li>Saint John River (Fleuve Saint-Jean)</li><li>Long Lake</li><li>Qu&eacute;bec border region</li></ul></article>
+</div>
+  <div id="coverage-map" class="map-box short" style="margin-top:22px" role="application" aria-label="Interactive map of the Upper Saint John Valley coverage area"></div>
+  <p class="data-note">Map: Leaflet + OpenStreetMap. Community markers and the Saint John River are shown; the river forms the Maine / New Brunswick border through the valley.</p>
+</section>
+
+<section class="section" style="background:#fff">
+  <div class="section-heading"><div><p class="eyebrow">OFFICIAL INFORMATION</p><h2>Weather alerts &amp; radar</h2></div></div>
+  <p class="section-intro">For urgent weather decisions, always consult the official warning agency for your location. Acadia Weather is an independent regional information service.</p>
+  <div class="field-row">
+    <a class="button button-primary" href="alerts.html">Live alerts &nearr;</a>
+    <a class="button button-quiet" href="radar.html" style="color:var(--ink);border-color:#c9d6dc">Radar &nearr;</a>
+    <a class="button button-quiet" href="river.html" style="color:var(--ink);border-color:#c9d6dc">River monitoring &nearr;</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick, Canada.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://geo.weather.gc.ca/geomet" target="_blank" rel="noopener">ECCC GeoMet</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/weather.js"></script>
+<script src="assets/js/radar.js"></script>
+<script src="assets/js/weekly.js"></script>
+</body>
+</html>

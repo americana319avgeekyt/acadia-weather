@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="About Acadia Weather — history from CFWF and Owen Weather Service to Acadia Weather, coverage, broadcast schedule, and full data-source table.">
+<title>About | Acadia Weather</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html" class="active" aria-current="page">About</a></nav>
+  <div class="unit-toggle" role="group" aria-label="Temperature units">
+    <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
+    <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
+  </div>
+</header>
+<main>
+<section class="section">
+  <p class="eyebrow">ABOUT ACADIA WEATHER</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">About Acadia Weather</h1>
+  <p class="section-intro">Acadia Weather is an independent regional weather information and broadcasting organization serving the Upper Saint John Valley, on both sides of the Maine &ndash; New Brunswick border. Professional, informative, regional, trustworthy, meteorological, and broadcast-oriented &mdash; and independent.</p>
+  <div class="callout"><h3>Not a government agency</h3><p>Acadia Weather is <strong>not</strong> an official government weather service. It does not issue official warnings and does not replace the National Weather Service or Environment and Climate Change Canada. For safety decisions, always check the official agencies linked throughout this site.</p></div>
+
+  <h2>Our history</h2>
+  <div class="timeline">
+    <article><span class="when">ORIGINS</span><h3>Cyr Family Weather Forecast (CFWF)</h3><p>The original family weather forecasting project &mdash; local reporting, regional forecasts, and broadcast-style weather scripts for the valley.</p></article>
+    <article><span class="when">REBOOT</span><h3>Owen Weather Service (OWS)</h3><p>The rebooted weather-service identity, continuing the same traditions: daily and weekly forecasts, broadcast scripts, radar and alerts, and river and lake monitoring. The weekly broadcast &mdash; Saturdays at 8:30 PM ET, covering Sunday&ndash;Saturday &mdash; comes from this period.</p></article>
+    <article><span class="when">TODAY</span><h3>Acadia Weather (AW)</h3><p>The current official name. The same local, community-focused forecasting &mdash; now as a regional weather information and broadcasting organization for the whole Upper Saint John Valley.</p></article>
+  </div>
+  <p class="data-note">CFWF and OWS are historical identities. The current public name is simply <strong>Acadia Weather</strong> &mdash; never &ldquo;Acadia Weather Service&rdquo;, &ldquo;AWS&rdquo;, or &ldquo;Acadia Weather Network&rdquo;.</p>
+
+  <h2>Coverage territory</h2>
+  <div class="coverage-grid">
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li></ul></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>New Brunswick</h3><ul><li>Edmundston</li><li>Rivi&egrave;re-Verte</li><li>Baker Brook</li><li>Sainte-Anne-de-Madawaska</li></ul></article>
+  <article class="coverage-card coverage-card-wide"><span class="country-code">GEOGRAPHIC FEATURES</span><h3>Across the border region</h3><ul class="feature-list"><li>Saint John River (Fleuve Saint-Jean)</li><li>Long Lake</li><li>Qu&eacute;bec border region</li></ul></article>
+</div>
+  <p class="section-intro" style="margin-top:16px">Geographic features: Saint John River (Fleuve Saint-Jean), Long Lake, and the Qu&eacute;bec border region. The territory is exactly these eight communities &mdash; it is not all of Maine or all of New Brunswick.</p>
+
+  <h2>Broadcasting</h2>
+  <p class="section-intro">Weekly broadcasts air <strong>Saturdays at 8:30 PM ET</strong>, covering Sunday&ndash;Saturday. Maine times are ET; New Brunswick times are AST, 1 hour ahead. <strong>Next broadcast:</strong> <span data-next-broadcast>Saturday, December 12, 2026, 8:30 PM ET.</span> <span class="data-note" data-broadcast-note></span> Broadcast scripts are written for text-to-speech delivery and are prepared from the weekly data (per the standing split, ChatGPT writes the script from the data); this site publishes the data, not a promise that a script is finished. The schedule is configurable, not a permanent commitment.</p>
+  <p><a class="button button-primary" href="weekly.html">Read the current Weekly Outlook &nearr;</a></p>
+
+  <h2>Data sources &amp; honest limits</h2>
+  <div class="table-wrap"><table class="src-table"><caption>Data sources — live integrations vs. link-only sources</caption>
+<thead><tr><th>Source</th><th>What it powers</th><th>Status</th></tr></thead><tbody>
+<tr><td>National Weather Service — api.weather.gov</td><td>Maine current conditions (nearest station), 7-day &amp; hourly forecasts, live alerts (area=ME)</td><td><strong>Live</strong> — no key; User-Agent required</td></tr>
+<tr><td>NWS Caribou Zone Forecast Product (ZFP), MEZ001 / MEZ002</td><td>Zone text forecast cross-check for Madawaska, Frenchville, Grand Isle</td><td><strong>Link-only</strong> — <a href="https://forecast.weather.gov/product.php?site=NWS&amp;issuedby=CAR&amp;product=ZFP&amp;format=CI&amp;version=1&amp;glossary=0" target="_blank" rel="noopener">ZFP text &nearr;</a></td></tr>
+<tr><td>ECCC GeoMet WMS — geo.weather.gc.ca/geomet</td><td>Radar overlay, layer RADAR_1KM_RRAI (verified in GetCapabilities Dec 9, 2026)</td><td><strong>Live</strong> — latest composite frame; no animation</td></tr>
+<tr><td>Open-Meteo — api.open-meteo.com</td><td>Current + 7-day + hourly for the 4 New Brunswick towns (supplementary model data)</td><td><strong>Live</strong> — clearly labelled, never presented as ECCC/NWS</td></tr>
+<tr><td>USGS Instantaneous Values — waterservices.usgs.gov</td><td>Saint John River gauge 01014000 (gage height &amp; discharge, near Fort Kent)</td><td><strong>Live</strong> on the River page</td></tr>
+<tr><td>Leaflet 1.9.4 + OpenStreetMap</td><td>Interactive coverage &amp; radar maps</td><td><strong>Live</strong></td></tr>
+<tr><td>ECCC weather.gc.ca location pages</td><td>Official Canadian text forecasts for Edmundston, Baker Brook, Rivi&egrave;re-Verte, Sainte-Anne-de-Madawaska</td><td><strong>Link-only</strong> — no CORS JSON alerts/forecast feed for client-side use</td></tr>
+<tr><td>weather.com 10-day pages</td><td>Per-town 10-day cross-checks for all 8 towns (used in the weekly reports)</td><td><strong>Link-only</strong> — see Weekly Outlook &sect;10</td></tr>
+<tr><td>The Weather Network — Edmundston 7-day</td><td>New Brunswick cross-check in the weekly reports</td><td><strong>Link-only</strong> — <a href="https://www.theweathernetwork.com/en/city/ca/new-brunswick/edmundston/7-days" target="_blank" rel="noopener">TWN Edmundston &nearr;</a></td></tr>
+<tr><td>WAGM, WeatherUSA, AccuWeather</td><td>Additional cross-checks named in the OWS weekly reports</td><td><strong>Link-only</strong> — <a href="https://www.wagm.tv/weather/" target="_blank" rel="noopener">WAGM</a> &middot; <a href="https://www.weatherusa.com/" target="_blank" rel="noopener">WeatherUSA</a> &middot; <a href="https://www.accuweather.com/" target="_blank" rel="noopener">AccuWeather</a></td></tr>
+<tr><td>ECCC weather alerts (Canada)</td><td>Canadian warnings for the NB towns</td><td><strong>Link-only</strong> — ECCC publishes no simple public JSON alerts feed usable client-side; see <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a></td></tr>
+</tbody></table></div>
+<p class="data-note">Honest limits: radar animation is not supported by the public GeoMet WMS layer used here (single latest frame only); ECCC JSON forecasts/alerts are link-only; weather.com, AccuWeather, WAGM and WeatherUSA block automated checks, so their pages are linked, not scraped or presented as live in-page data. No forecast or observation on this site is invented — if a feed fails, the page says so.</p>
+
+  <h2>What this site does not do</h2>
+  <ul>
+    <li>It does not invent weather observations, river levels, alerts, or radar images.</li>
+    <li>It does not present model data as official government observations.</li>
+    <li>It does not show fake live cameras.</li>
+    <li>It does not automatically publish unverified forecasts.</li>
+    <li>It does not replace official warnings.</li>
+  </ul>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick, Canada.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://geo.weather.gc.ca/geomet" target="_blank" rel="noopener">ECCC GeoMet</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/weekly.js"></script>
+</body>
+</html>

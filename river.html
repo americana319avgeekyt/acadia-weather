@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="Live Saint John River gauge readings from USGS, flood-alert status, and authoritative monitoring links. No invented levels.">
+<title>River Monitoring | Acadia Weather</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html" class="active" aria-current="page">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About</a></nav>
+  <div class="unit-toggle" role="group" aria-label="Temperature units">
+    <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
+    <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
+  </div>
+</header>
+<main>
+<section class="section">
+  <p class="eyebrow">RIVER MONITORING</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Saint John River &amp; Long Lake</h1>
+  <p class="section-intro">Water-level information for the Saint John River (Fleuve Saint-Jean) and Long Lake in the Upper Saint John Valley. <strong>No river levels are invented here.</strong> The reading below is the live USGS gauge near Fort Kent; if the feed fails, no level is shown at all.</p>
+  <h2>Live gauge &mdash; Saint John River</h2>
+  <div id="gauge-cards"><p class="loading">Loading the latest USGS gauge reading&hellip;</p></div>
+  <p class="data-note">Gauge 01014000 — St. John River below Fish River, near Fort Kent, Maine. This is the nearest verified live USGS gauge on the Saint John River upstream of Madawaska. Values are provisional and subject to USGS revision. There is no verified live USGS gauge on Long Lake; Long Lake levels are not shown rather than estimated.</p>
+  <div id="flood-status"><p class="loading">Checking flood-related alerts&hellip;</p></div>
+  <h2 style="margin-top:36px">How to read the gauge</h2>
+  <ul>
+    <li><strong>Gage height (ft)</strong> is the water level at the gauge, measured against a fixed datum &mdash; it is not the depth of the river.</li>
+    <li><strong>Discharge (ft&sup3;/s)</strong> is the volume of water passing the gauge each second.</li>
+    <li>Compare a reading with the gauge's own history on the USGS page, not with another river's numbers.</li>
+    <li>Flood stage and flood forecasts come from the National Weather Service, not from this page.</li>
+  </ul>
+  <h2 style="margin-top:36px">Authoritative monitoring links</h2>
+  <ul>
+    <li><a href="https://waterdata.usgs.gov/monitoring-location/01014000/" target="_blank" rel="noopener">USGS gauge 01014000 — St. John River near Fort Kent &nearr;</a></li>
+    <li><a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data — search for other gauges &nearr;</a></li>
+    <li><a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou — flood watches, warnings &amp; river forecasts &nearr;</a></li>
+    <li><a href="https://wateroffice.ec.gc.ca/search/real_time_e.html" target="_blank" rel="noopener">ECCC hydrometric real-time data (Canada) &nearr;</a></li>
+  </ul>
+  <div class="callout warn"><h3>Long Lake</h3>
+  <p>Long Lake (Maine) is part of the coverage territory, but no live public gauge for it is connected to this page. When a verified gauge or monitoring source is available, it will be listed here with its reading and timestamp &mdash; not before.</p></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick, Canada.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://geo.weather.gc.ca/geomet" target="_blank" rel="noopener">ECCC GeoMet</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/river.js"></script>
+</body>
+</html>
