@@ -47,16 +47,16 @@
 
 <article class="lead-story" aria-label="Acadia Weather outlook">
   <p class="eyebrow">ACADIA WEATHER OUTLOOK</p>
-  <h2>ACADIA WEATHER OUTLOOK: Warm rain midweek, then a sharp cold snap</h2>
-  <p class="updated">Updated: Wednesday, December 9, 2026 (Week 2 pull, afternoon ET) &middot; Next broadcast: Saturday, December 12, 2026, 8:30 PM ET</p>
-  <p>Rain arrives Monday, December 14 and turns heavy overnight into Tuesday, December 15 — the warmest day of the two weeks at 48&ndash;50&deg;F — before temperatures crash Tuesday night and snow returns Wednesday, December 16, with 1.3&ndash;1.8 inches across the valley.</p>
-  <p>Thursday through Saturday, December 17&ndash;19, turn cold and mainly dry, with Saturday, December 19 the coldest day at 25&ndash;27&deg;F. The full day-by-day, town-by-town data pack is on the <a href="weekly.html">Weekly Outlook page</a> (Dec 6&ndash;19, 2026, archived — Dec 6&ndash;9 have already happened).</p>
+  <h2 id="lead-title">ACADIA WEATHER OUTLOOK: Loading the live forecast…</h2>
+  <p class="updated" id="lead-updated">This headline is generated from the live NWS + Open-Meteo 7-day forecast when the page loads — it is never a stored headline.</p>
+  <p id="lead-body">Loading the live 7-day forecast…</p>
+  <p class="data-note">Fresh check, Dec 10, 2026, 4:00 PM ET: the old Dec 9 headline said warm rain Mon–Tue Dec 14–15 (48–50°F) with snow Wed Dec 16 (1.3–1.8 in). The fresh NWS forecast for Madawaska now says Tue Dec 15 reaches 52°F with rain (89% chance), and Wed Dec 16 is only a 26% chance of rain and snow — no snow total. Open-Meteo agrees: Tue Dec 15, 56°F, 0.33 in rain, 0.00 in snow; Wed Dec 16, 0.01 in precip, 0.00 in snow. The Dec 16 snow call is <strong>not supported by the fresh data</strong> and has been removed from the live headline above. The Dec 6–19 numbers stay on the Weekly Outlook page as a dated archive — they were not silently rewritten.</p>
 </article>
 
 <section class="section" id="current" style="padding-top:28px">
   <div class="section-heading"><div><p class="eyebrow">LIVE CONDITIONS</p><h2>Current weather in the valley</h2></div>
   <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
-  <p class="section-intro">Tap a town to see its full current conditions, forecast tabs, and astronomy below. Maine towns use the National Weather Service (nearest reporting station); New Brunswick towns use Open-Meteo model data, clearly labelled — ECCC has no simple public JSON feed for client-side use, so official ECCC forecasts are linked from each town. Nothing here is invented.</p>
+  <p class="section-intro">Tap a town to see its full current conditions, forecast tabs, and astronomy below. Maine towns use the National Weather Service (nearest reporting station); New Brunswick towns use Open-Meteo model data, clearly labelled — ECCC has no simple public JSON feed for client-side use, so official ECCC forecasts are linked from each town. Nothing here is invented. <span data-last-checked></span> <span id="refresh-note"></span></p>
   <div class="town-strip" data-town-strip aria-label="Current temperatures by town"></div>
   <div class="big-current" id="big-current"><p class="loading">Loading live conditions for Madawaska&hellip;</p></div>
   <div class="tabs" role="group" aria-label="Forecast view">
@@ -83,6 +83,7 @@
     <article class="panel-card"><span class="panel-kicker">24–36 HOUR FORECAST</span><h3>24–36 hours out</h3><div id="panel-24-36"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">CURRENT TEMPERATURES</span><h3>All eight towns</h3><div id="panel-temps" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">CURRENT DEW POINTS</span><h3>All eight towns</h3><div id="panel-dew" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
+    <article class="panel-card"><span class="panel-kicker">SOURCES &amp; ACCURACY</span><h3>Where each number comes from</h3><p id="panel-source-note" class="panel-note">Loading sources…</p><p class="panel-note"><a href="#accuracy">How accuracy works &nearr;</a></p></article>
     <a class="panel-card" href="weekly.html"><span class="panel-kicker">WEEKLY OUTLOOK</span><h3>Dec 6–19 data pack</h3><p>Fourteen days in the 10-section OWS format, plus the Nov 29–Dec 5 archive.</p><p class="panel-note">Weekly Outlook &nearr;</p></a>
     <a class="panel-card" href="river.html"><span class="panel-kicker">RIVER MONITORING</span><h3>Saint John River</h3><p>Live USGS gauge below Fish River, near Fort Kent, plus flood-alert status.</p><p class="panel-note">River monitoring &nearr;</p></a>
     <a class="panel-card" href="cameras.html"><span class="panel-kicker">WEATHER CAMERAS</span><h3>Valley cameras</h3><p>Madawaska Cam, KFVE Frenchville, and Sainte-Anne-de-Madawaska — linked live.</p><p class="panel-note">Cameras &nearr;</p></a>
@@ -90,12 +91,37 @@
   </div>
 </section>
 
+<section class="section" id="accuracy" style="background:#eaf0f2">
+  <div class="section-heading"><div><p class="eyebrow">SOURCES &amp; ACCURACY</p><h2>How accuracy works</h2></div></div>
+  <p class="section-intro">This site is live-only. No current temperature, condition, wind, forecast number, alert, river level, sunrise or sunset is written into the page — every live value is fetched from its source when the page loads, and re-fetched while the page is open: current conditions and alerts every 10 minutes, hourly and daily forecasts every 30 minutes, radar every 10 minutes. If a re-check fails, the last good value stays on screen and is marked stale with its age and a “could not refresh” note. Nothing is ever invented to fill a gap.</p>
+  <div class="table-wrap"><table><caption>Per-town sources — what each town's numbers actually are</caption>
+  <thead><tr><th>Town</th><th>Current conditions</th><th>7-day / hourly forecast</th><th>Known limits</th></tr></thead><tbody>
+  <tr><td><strong>Madawaska, ME</strong></td><td>NWS observation, station KFVE (Frenchville airport), 4.9 mi away</td><td>NWS gridpoint CAR 57,195, zone MEZ001</td><td>Current observation is shared with the other Maine towns (same nearest station); forecast is its own gridpoint</td></tr>
+  <tr><td><strong>Frenchville, ME</strong></td><td>NWS observation, station KFVE, 3.6 mi away</td><td>NWS gridpoint CAR 56,191, zone MEZ001</td><td>Station is in Frenchville itself; forecast is its own gridpoint</td></tr>
+  <tr><td><strong>Grand Isle, ME</strong></td><td>NWS observation, station KFVE, 7.7 mi away</td><td>NWS gridpoint CAR 63,194, zone MEZ001</td><td>Farthest Maine town from KFVE; forecast is its own gridpoint</td></tr>
+  <tr><td><strong>St. Agatha, ME</strong></td><td>NWS observation, station KFVE, 2.9 mi away</td><td>NWS gridpoint CAR 58,190, zone MEZ001</td><td>Live forecast is its own gridpoint — NOT a Madawaska copy. The Madawaska-proxy note applies only to the weather.com-based Dec 6–19 archive</td></tr>
+  <tr><td><strong>Edmundston, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation. Official ECCC text forecast linked from the town block</td></tr>
+  <tr><td><strong>Rivière-Verte, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation; tracks Edmundston closely in the model, as it did on weather.com</td></tr>
+  <tr><td><strong>Baker Brook, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation</td></tr>
+  <tr><td><strong>Sainte-Anne-de-Madawaska, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><strong>Timezones:</strong> Maine times are ET; New Brunswick times are AST (America/Moncton), 1 hour ahead. An earlier version of this site used America/Toronto for New Brunswick — Toronto is Eastern time, so NB times were shown 1 hour behind AST. Fixed Dec 10, 2026.</li>
+    <li><strong>Precipitation amounts:</strong> the NWS hourly feed publishes no rain or snow amounts (checked Dec 10, 2026: 156 hourly periods, none with an amount). Rain/snow totals on this site are Open-Meteo model estimates, labelled as such, for every town.</li>
+    <li><strong>Stale data:</strong> an observation older than 1 hour, a forecast issued more than 6 hours ago, or a radar frame older than 30 minutes is labelled STALE with its age.</li>
+    <li><strong>Proxies:</strong> St. Agatha (weather.com archive) and Rivière-Verte (weather.com / model) are labelled where they apply. The live NWS and Open-Meteo feeds use each town's own gridpoint.</li>
+    <li><strong>What this site does not use:</strong> Weather Channel Morning Brief numbers (that email is set to East Side, RI, not Madawaska), and no air-quality, pollen or moon data — no tested source provides them for these towns.</li>
+    <li><strong>Archived data:</strong> the Dec 6–19 and Nov 29–Dec 5 weekly packs are snapshots with their pull dates. They are never presented as the current forecast; the live 7-day outlook is generated from the feeds on every load.</li>
+  </ul>
+</section>
+
 <section class="section" id="weekly-preview" style="background:#eaf0f2">
   <div class="section-heading"><div><p class="eyebrow">WEEKLY OUTLOOK &amp; BROADCAST</p><h2>This week in the valley</h2></div></div>
-  <p class="section-intro"><strong>Current outlook: Sunday, December 6 &ndash; Saturday, December 19, 2026 (14 days).</strong> Week 1: a snowy start, a warm rainy Monday, then a cold snap and a dry, milder second half. Week 2: a mild, wet start, then a sharp cold snap &mdash; warmest day Tuesday, December 15 at 48&ndash;50&deg;F, coldest day Saturday, December 19 at 25&ndash;27&deg;F, with snow Wednesday, December 16, 1.3&ndash;1.8 in. Dec 6&ndash;9 have already happened &mdash; this is the archived data pack. Full day-by-day, town-by-town detail &mdash; with sources and confidence notes &mdash; is on the Weekly Outlook page.</p>
+  <p class="section-intro" id="weekly-preview-live"><strong>Live 7-day outlook loading…</strong> This section is generated from the live NWS + Open-Meteo feeds on every page load.</p>
+  <p class="section-intro">The Dec 6–19, 2026 data pack is kept as a dated archive on the <a href="weekly.html">Weekly Outlook page</a> — it is not the current forecast. Dec 6–9 have already happened.</p>
   <div class="callout"><h3>Weekly broadcast</h3>
   <p>Broadcasts air <strong>Saturdays at 8:30 PM ET</strong>, covering Sunday&ndash;Saturday. Maine times are ET; New Brunswick times are AST, 1 hour ahead.</p>
-  <p><strong>Next broadcast:</strong> <span data-next-broadcast>Saturday, December 12, 2026, 8:30 PM ET.</span><br><span class="data-note" data-broadcast-note></span></p>
+  <p><strong>Next broadcast:</strong> <span data-next-broadcast>Loading next broadcast date…</span><br><span class="data-note" data-broadcast-note></span></p>
   <p><a class="button button-primary" href="weekly.html">Read the Weekly Outlook &nearr;</a></p></div>
 </section>
 

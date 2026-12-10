@@ -43,7 +43,7 @@ or "Acadia Weather Network".
 |---|---|
 | `index.html` | Lead story, live alert banner, 8-town temperature strip, big current block with Details table, Hourly / 3-Day / 7-Day / Weekend tabs, hourly table, Astronomy, panels grid, weekly preview, coverage map |
 | `forecast.html` | Town strip + big current block + the same tabs, full 7-day + hourly (with dew point), Astronomy |
-| `weekly.html` | Weekly Outlook in the 10-section OWS format. Combined Dec 6–19, 2026 (14 days, two broadcast weeks: Week 1 issued Dec 4, broadcast Dec 5; Week 2 pulled Dec 9, broadcast Dec 12) + archive week Nov 29–Dec 5, 2026, clearly date-stamped. Data only — no broadcast script, no video. |
+| `weekly.html` | Weekly Outlook: the current week is GENERATED LIVE from the NWS + Open-Meteo 7-day feeds on every page load (10 sections), with a dated Dec 10, 2026 fresh-check correction note. Below it, the combined Dec 6–19, 2026 archive (14 days: Week 1 issued Dec 4, broadcast Dec 5; Week 2 pulled Dec 9, broadcast Dec 12) + archive week Nov 29–Dec 5, 2026, clearly date-stamped. Data only — no broadcast script, no video. |
 | `radar.html` | Acadia Weather Radar — animated RainViewer primary (play/pause, frame scrubber, speed, frame timestamps) + ECCC GeoMet composite as second source, valley-only view |
 | `alerts.html` | Live NWS alerts (area + zone + per-town point queries, de-duplicated, each labelled with its query) + live ECCC weather-alerts for the NB towns |
 | `river.html` | Live USGS Saint John River gauge + flood-alert status |
@@ -52,33 +52,44 @@ or "Acadia Weather Network".
 
 ## Data sources — connected vs. link-only
 
-### Live / client-side (verified Dec 9, 2026)
+### Live / client-side (verified Dec 9, 2026; re-verified Dec 10, 2026 — see “Always-accurate” below)
 
 | Source | Endpoint | Powers |
 |---|---|---|
 | National Weather Service | `https://api.weather.gov/points/{lat},{lon}`, `/gridpoints/CAR/{x},{y}/forecast`, `/forecast/hourly`, `/alerts/active?area=ME`, `/alerts/active?zone=MEZ001`, `/alerts/active?zone=MEZ002`, `/alerts/active?point={lat},{lon}` | Maine current conditions (nearest station, incl. dew point + pressure), 7-day + hourly forecasts, live alerts. No key; browsers send their own User-Agent. The `limit` param is NOT recognised by the alerts API (returns 400) and is never used. Verified live for Madawaska (Caribou office CAR, grid 57,195) and station KFVE. |
-| ECCC weather-alerts API | `https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-69.5,46.8,-67.5,47.6&limit=20` | **Live Canadian alerts** for the valley (Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska). No key, CORS `*`. Verified live Dec 9, 2026: 0 alerts in the valley bbox, 59 active Canada-wide. This replaces the old "no usable ECCC feed" note — the feed exists and is used. |
-| RainViewer | `https://api.rainviewer.com/public/weather-maps.json`, tiles `{host}{path}/256/{z}/{x}/{y}/2/1_1.png` | **Animated radar** — 13 past frames, 10 min apart (~2 h). Free, no key, CORS `*`. Verified live Dec 9, 2026. Attribution "Weather data by RainViewer" is required and shown on the radar page. |
+| ECCC weather-alerts API | `https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-69.5,46.8,-67.5,47.6&limit=20` | **Live Canadian alerts** for the valley (Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska). No key, CORS `*`. Verified live Dec 9, 2026: 0 alerts in the valley bbox, 59 active Canada-wide. Re-verified Dec 10, 2026: 0 in the valley, 0 for NWS ME / MEZ001 / MEZ002. This replaces the old "no usable ECCC feed" note — the feed exists and is used. |
+| RainViewer | `https://api.rainviewer.com/public/weather-maps.json`, tiles `{host}{path}/256/{z}/{x}/{y}/2/1_1.png` | **Animated radar** — 13 past frames, 10 min apart (~2 h). Free, no key, CORS `*`. Verified live Dec 9, 2026; re-verified Dec 10, 2026 (13 past frames, latest ~10 min old). Attribution "Weather data by RainViewer" is required and shown on the radar page. |
 | ECCC GeoMet WMS | `https://geo.weather.gc.ca/geomet`, layer `RADAR_1KM_RRAI` | Radar overlay, second source. Layer confirmed present in GetCapabilities Dec 9, 2026 (GET returned 200; a HEAD request returned 500, so HEAD is not used as a health check). Latest composite frame only — animation comes from RainViewer. |
-| Open-Meteo | `https://api.open-meteo.com/v1/forecast` | Current + 7-day + hourly for the 4 New Brunswick towns, plus sunrise/sunset/daylight_duration for all 8 towns. Clearly labelled supplementary model data — never presented as ECCC/NWS. Verified live for Edmundston Dec 9, 2026. Open-Meteo publishes no moonrise/moonset, so no moon times are shown anywhere. |
-| USGS Instantaneous Values | `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060` | Saint John River gauge near Fort Kent (gage height + discharge). Verified live Dec 9, 2026 (7.99 ft, 15,500 ft³/s at 3:30 PM ET). |
+| Open-Meteo | `https://api.open-meteo.com/v1/forecast` | Current + 7-day + hourly for the 4 New Brunswick towns, plus sunrise/sunset/daylight_duration for all 8 towns, and rain/snow totals + peak gusts for ALL 8 towns (the NWS hourly feed publishes no precipitation amounts — checked Dec 10, 2026: 156 hourly periods, 0 with an amount). Clearly labelled supplementary model data — never presented as ECCC/NWS. Verified live for Edmundston Dec 9, 2026; re-verified Dec 10, 2026 (Edmundston current 33.2°F, 17:00 AST, timezone America/Moncton). Open-Meteo publishes no moonrise/moonset, so no moon times are shown anywhere. |
+| USGS Instantaneous Values | `https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060` | Saint John River gauge near Fort Kent (gage height + discharge). Verified live Dec 9, 2026 (7.99 ft, 15,500 ft³/s at 3:30 PM ET); re-verified Dec 10, 2026 (7.23 ft, 12,300 ft³/s at 3:30 PM ET — falling). |
 | Leaflet 1.9.4 + OpenStreetMap | unpkg / tile.openstreetmap.org | Interactive maps. |
 
 ### Link-only (no CORS JSON feed usable from a static page — real outbound links)
 
 | Source | Link | Notes |
 |---|---|---|
-| NWS Caribou Zone Forecast (ZFP), MEZ001/MEZ002 | `https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0` | Verified HTTP 200 Dec 9, 2026. MEZ001 includes Madawaska + Frenchville; MEZ002 cross-check for Grand Isle. |
+| NWS Caribou Zone Forecast (ZFP), MEZ001/MEZ002 | `https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0` | Verified HTTP 200 Dec 9, 2026. Correction Dec 10, 2026: ALL four Maine towns are in MEZ001 (verified via the NWS points response for each town); MEZ002 is not a valley zone. Gridpoints: Madawaska CAR 57,195; Frenchville 56,191; Grand Isle 63,194; St. Agatha 58,190. |
 | NWS Caribou AFM, MEZ001 | `https://forecast.weather.gov/product.php?site=CHS&product=AFM&issuedby=CAR` | Area Forecast Matrix cross-check (Nov 29–Dec 5 week). |
 | ECCC weather.gc.ca (4 NB towns) | Edmundston `?coords=47.364,-68.336`; Baker-Brook `?coords=47.302,-68.509`; Rivière-Verte `?coords=47.32,-68.145`; Sainte-Anne-de-Madawaska `?coords=47.249%2C-68.023&wbdisable=true` | Official Canadian text forecasts. |
 | weather.com 10-day (8 towns) | Madawaska, Frenchville, Grand Isle, St. Agatha, Edmundston, Haut-Madawaska, Edmundston (Rivière-Verte), Vallée-des-Rivières — see `weekly.html` §10 | Used in the weekly reports. weather.com blocks automated checks (curl returns 404), so pages are linked, not scraped. |
 | The Weather Network, Edmundston 7-day | `https://www.theweathernetwork.com/en/city/ca/new-brunswick/edmundston/7-days` | NB cross-check in the weekly reports. |
 | WAGM / WeatherUSA / AccuWeather | `https://www.wagm.tv/weather/`, `https://www.weatherusa.com/`, `https://www.accuweather.com/` | Additional cross-checks named in the OWS reports; homepages linked (these sites block automated checks). |
-| FAA WeatherCams, KFVE Frenchville | `https://weathercams.faa.gov/map/-68.84278,46.02883,-67.77162,47.25445/station/KFVE/details/camera/12219/loop` | Live camera 12219 at Northern Aroostook Regional Airport, Frenchville. Verified HTTP 200 Dec 9, 2026. |
-| Four Seasons Trail, Madawaska Cam | `https://www.fourseasonstrail.org/web-cam-weather` | Madawaska webcam + weather, Four Seasons Trail Association. Verified HTTP 200 Dec 9, 2026. |
-| Windy webcam, Sainte-Anne-de-Madawaska | `https://www.windy.com/-Webcams-Sainte-Anne-Parish/webcams/1793884636?48.351,-68.040,5` | Webcam 1793884636, Sainte-Anne Parish. Verified HTTP 200 Dec 9, 2026. |
+| FAA WeatherCams, KFVE Frenchville | `https://weathercams.faa.gov/map/-68.84278,46.02883,-67.77162,47.25445/station/KFVE/details/camera/12219/loop` | Live camera 12219 at Northern Aroostook Regional Airport, Frenchville. Verified HTTP 200 Dec 9, 2026; re-verified Dec 10, 2026. |
+| Four Seasons Trail, Madawaska Cam | `https://www.fourseasonstrail.org/web-cam-weather` | Madawaska webcam + weather, Four Seasons Trail Association. Verified HTTP 200 Dec 9, 2026; re-verified Dec 10, 2026. |
+| Windy webcam, Sainte-Anne-de-Madawaska | `https://www.windy.com/-Webcams-Sainte-Anne-Parish/webcams/1793884636?48.351,-68.040,5` | Webcam 1793884636, Sainte-Anne Parish. Verified HTTP 200 Dec 9, 2026; re-verified Dec 10, 2026. |
 | ECCC alerts (Canada) | `https://weather.gc.ca/` | Official ECCC alert pages — linked as well as fetched live via the weather-alerts API above. |
 | USGS gauge page | `https://waterdata.usgs.gov/monitoring-location/01014000/` | ECCC hydrometric search: `https://wateroffice.ec.gc.ca/search/real_time_e.html` (verified 200). |
+
+## Always-accurate (Dec 10, 2026)
+
+Nothing that changes with the weather is hardcoded in HTML. Every live value comes from its API at page load and is re-fetched while the page is open: current conditions and alerts every 10 minutes, hourly/daily forecasts every 30 minutes, radar manifest every 10 minutes. Each live panel shows its source, observation/issue time, and age; data older than its normal refresh (observation >1 h, forecast issue >6 h, radar frame >30 min) is labelled STALE. A failed re-check keeps the last good value and marks it stale with a “could not refresh” note — never silently fresh, never invented. The homepage lead story and the Weekly Outlook “current week” are generated from the live 7-day feeds on load; the Dec 6–19 / Nov 29–Dec 5 material is a dated archive.
+
+Fixes in this rebuild (verified Dec 10, 2026, ~4:00 PM ET):
+- **Timezone bug:** New Brunswick used `America/Toronto` (Eastern) — NB times were shown 1 hour behind AST. Now `America/Moncton` everywhere (weather.js, radar frame times, ECCC alert times, Open-Meteo requests).
+- **Fresh-check correction:** Dec 10 NWS + Open-Meteo disagree with the Dec 6–19 archive on Dec 11 (no snow, not 0.5–0.6 in), Dec 15 (52–56°F, not 48–50°F) and Dec 16 (no snow, not 1.3–1.8 in). Noted on the homepage and Weekly Outlook page; the archive was not rewritten.
+- **Stations:** nearest NWS station for all four Maine towns is KFVE (Frenchville airport) — St. Agatha 2.9 mi, Frenchville 3.6 mi, Madawaska 4.9 mi, Grand Isle 7.7 mi. Each Maine town has its own NWS gridpoint, so live forecasts differ; the St. Agatha = Madawaska proxy applies only to the weather.com archive.
+- **Precipitation amounts:** NWS hourly publishes none, so rain/snow totals and peak gusts are Open-Meteo model estimates for all 8 towns, labelled as such. Open-Meteo showed 60 mph gusts for Tue Dec 15 vs NWS sustained 9–17 mph — both shown, disagreement flagged.
+- **New features:** precipitation/snow/wind table per town (Forecasts page), per-town sunrise/sunset/day-length table, 0–12/12–24/24–36 h panels with real time ranges, per-town Sources & Accuracy table and “How accuracy works” note (homepage + About), live-generated lead story and weekly preview, dynamic next-broadcast date (next Saturday, computed, not hardcoded).
 
 ## Honest limitations
 
