@@ -68,6 +68,7 @@ h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.15}
 .town-meta .src{font-size:10px;color:#8a99a5}
 .loading{color:var(--muted);font-size:13px}
 .error-box{background:#fdf0ee;border:1px solid #ecc9c4;border-radius:8px;padding:14px 16px;font-size:13px;margin-top:12px}
+.stale-badge{display:inline-block;background:#b45309;color:#fff;font-weight:700;font-size:11px;letter-spacing:.04em;border-radius:4px;padding:2px 7px;margin-left:6px;vertical-align:middle}
 /* selectors + buttons */
 .field-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 6px}
 .field-row label{font-weight:700;font-size:13px}
