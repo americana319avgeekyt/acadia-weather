@@ -43,6 +43,12 @@
     try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
     catch (e) { return iso; }
   }
+  function fmtCA(iso) {
+    /* ECCC times are Atlantic — America/Moncton, NOT Toronto (Eastern). */
+    if (!iso) return "—";
+    try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/Moncton", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " AST"; }
+    catch (e) { return iso; }
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -89,8 +95,8 @@
         '<span class="badge badge-info">ECCC</span>' +
         "<h3>" + esc(p.alert_name_en) + "</h3>" +
         '<div class="alert-meta">Area: ' + esc(p.feature_name_en || "—") + " (" + esc(p.province || "NB") + ")" +
-        "<br>Published: " + fmt(p.publication_datetime) + " · Expires: " + fmt(p.expiration_datetime) +
-        (p.event_end_datetime ? "<br>Event ends: " + fmt(p.event_end_datetime) : "") + "</div>" +
+        "<br>Published: " + fmtCA(p.publication_datetime) + " · Expires: " + fmtCA(p.expiration_datetime) +
+        (p.event_end_datetime ? "<br>Event ends: " + fmtCA(p.event_end_datetime) : "") + "</div>" +
         (p.alert_text_en ? '<p class="alert-desc">' + esc(p.alert_text_en) + "</p>" : "") +
         '<p class="alert-src">Found by: ECCC weather-alerts API, bbox ' + esc(AW.ECCC_ALERTS_BBOX) + ' (Upper Saint John Valley)</p>' +
         '<p><a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca &nearr;</a> · <a href="' + esc(AW.ECCC_ALERTS + "?f=json&bbox=" + AW.ECCC_ALERTS_BBOX) + '" target="_blank" rel="noopener">Original ECCC alert data &nearr;</a></p></article>';
@@ -108,6 +114,14 @@
   listEl.innerHTML = '<p class="loading">Checking the live National Weather Service alerts feed for Maine…</p>';
   if (caListEl) caListEl.innerHTML = '<p class="loading">Checking the live ECCC weather-alerts feed for New Brunswick…</p>';
 
+  /* --- Live checks, re-run every 10 min. On a failed re-check the last
+     good rendering stays, with a "could not refresh" note — never silently
+     shown as fresh. --- */
+  var lastCheckedEl = document.getElementById("alerts-checked");
+  function stampChecked(ok) {
+    if (lastCheckedEl) lastCheckedEl.textContent = "Last checked " + new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET" + (ok ? "" : " — this re-check failed; the alerts above are the last good data, not a fresh check.");
+  }
+  function loadAlerts() {
   /* --- U.S.: area + zones + per-town point queries, de-duplicated --- */
   var usQueries = [{ via: "alerts/active?area=ME", url: "https://api.weather.gov/alerts/active?area=ME" },
     { via: "alerts/active?zone=MEZ001", url: "https://api.weather.gov/alerts/active?zone=MEZ001" },
@@ -154,4 +168,8 @@
       if (caListEl) caListEl.innerHTML = '<div class="error-box"><strong>Could not load the live ECCC alerts feed.</strong> The ECCC weather-alerts API did not respond. This does not mean there are no Canadian alerts — check <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> directly.</div>';
       render();
     });
+  }
+  loadAlerts();
+  stampChecked(true);
+  setInterval(function () { if (!document.hidden) { loadAlerts(); stampChecked(true); } }, 10 * 60 * 1000);
 })();

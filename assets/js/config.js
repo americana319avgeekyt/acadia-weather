@@ -63,6 +63,13 @@ window.AW = {
     lastCoverage: "Sunday, December 6 – Saturday, December 12, 2026",
     note: "Scheduled broadcast time. A broadcast script is prepared from the weekly data; the site publishes data, not a promise that a script is finished."
   },
+  /* KFVE — nearest NWS reporting station for all four Maine towns
+     (api.weather.gov/stations/KFVE, Dec 10, 2026): Northern Aroostook
+     Regional Airport, Frenchville, lat 47.285, lon -68.30722.
+     Distances: St. Agatha 2.9 mi, Frenchville 3.6 mi, Madawaska 4.9 mi,
+     Grand Isle 7.7 mi. The same KFVE observation serves all four towns;
+     each town has its own NWS gridpoint for forecasts. */
+  KFVE: { id: "KFVE", lat: 47.285, lon: -68.30722 },
   /* TERRITORY filter for alerts: only these words mark an NWS alert as
      inside Acadia Weather territory. A Maine-wide alert is never presented
      as affecting every community. */

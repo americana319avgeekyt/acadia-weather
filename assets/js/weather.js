@@ -1,4 +1,10 @@
-/* Acadia Weather — live weather.
+/* Acadia Weather — live weather. ALWAYS-ACCURATE RULE (Dec 10, 2026):
+   Nothing that changes with the weather is hardcoded in HTML. Every live
+   value on this page comes from its API at page load and is re-fetched on
+   a timer: current conditions + alerts every 10 min, hourly/daily every
+   30 min, radar manifest every 10 min. If a fetch fails, the last good
+   value is kept and marked stale with its age — never silently shown as
+   fresh, never invented.
    Layout inspiration (style only, no branding copied): WAGM Presque Isle —
    lead story, big current block, Hourly / 3-Day / 7-Day / Weekend tabs,
    hourly table, panels grid; WeatherUSA — town temperature strip,
@@ -10,8 +16,25 @@
    from every NB town card. Sunrise/sunset/day length come from
    Open-Meteo daily data for every town (labelled). Open-Meteo has no
    moonrise/moonset, so no moon times are shown anywhere — they are
-   omitted rather than invented. Failures show an honest error state,
-   never invented numbers. */
+   omitted rather than invented.
+   TIMEZONES: Maine = America/New_York (ET). New Brunswick = America/Moncton
+   (AST, 1 hour ahead of ET). America/Toronto is Eastern time and must NOT
+   be used for New Brunswick — that bug showed NB times 1 hour behind AST.
+   STATIONS: the nearest NWS reporting station for ALL four Maine towns is
+   KFVE (Northern Aroostook Regional Airport, Frenchville), per the NWS
+   points/stations responses — 2.9 mi from St. Agatha, 3.6 mi from
+   Frenchville, 4.9 mi from Madawaska, 7.7 mi from Grand Isle (Dec 10,
+   2026). The same KFVE observation serves all four Maine towns; the page
+   says so and names the distance for each town. Each Maine town DOES have
+   its own NWS gridpoint (Madawaska CAR 57,195; Frenchville 56,191;
+   Grand Isle 63,194; St. Agatha 58,190; all zone MEZ001, radar KCBW),
+   so their forecasts differ even though their current observation is shared.
+   PRECIPITATION AMOUNTS: the NWS hourly feed returns NO quantitative
+   precipitation or snowfall amounts (checked Dec 10, 2026: 156 hourly
+   periods, 0 with a value). Precipitation/snow amounts therefore come
+   from Open-Meteo daily data for every town, labelled "Open-Meteo model
+   estimate" — never presented as an NWS amount. NWS probability of
+   precipitation is shown alongside. */
 (function () {
   var UA = { "Accept": "application/geo+json" };
   var WMO = { 0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
@@ -21,6 +44,14 @@
     77: "Snow grains", 80: "Slight rain showers", 81: "Rain showers", 82: "Violent rain showers",
     85: "Slight snow showers", 86: "Heavy snow showers", 95: "Thunderstorm",
     96: "Thunderstorm with slight hail", 99: "Thunderstorm with heavy hail" };
+  /* KFVE station location as reported by api.weather.gov/stations/KFVE. */
+  var KFVE = { id: "KFVE", name: "KFVE — Northern Aroostook Regional Airport, Frenchville", lat: 47.285, lon: -68.30722 };
+  function haversineMi(lat1, lon1, lat2, lon2) {
+    var R = 3958.8, p1 = lat1 * Math.PI / 180, p2 = lat2 * Math.PI / 180;
+    var dp = (lat2 - lat1) * Math.PI / 180, dl = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
   function dirName(d) {
     if (d == null) return "—";
     var dirs = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
@@ -34,8 +65,8 @@
     try { return new Date(iso).toLocaleString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" }); }
     catch (e) { return iso; }
   }
-  function fmtDay(iso) {
-    try { return new Date(iso).toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" }); }
+  function fmtDay(iso, tz) {
+    try { return new Date(iso).toLocaleDateString("en-US", { timeZone: tz || "America/New_York", weekday: "short", month: "short", day: "numeric" }); }
     catch (e) { return iso; }
   }
   function cToF(c) { return c == null ? null : c * 9 / 5 + 32; }
@@ -51,7 +82,38 @@
       return r.json();
     });
   }
-  function tzOf(town) { return town.country === "Canada" ? "America/Toronto" : "America/New_York"; }
+  function tzOf(town) { return town.country === "Canada" ? "America/Moncton" : "America/New_York"; }
+  function tzLabel(town) { return town.country === "Canada" ? "AST" : "ET"; }
+
+  /* --- Age / staleness. Obs >60 min old, forecast issue >6 h old = stale. --- */
+  function ageMin(iso) {
+    if (!iso) return null;
+    var t = new Date(iso).getTime();
+    if (isNaN(t)) return null;
+    return Math.max(0, Math.round((Date.now() - t) / 60000));
+  }
+  function ageText(iso) {
+    var m = ageMin(iso);
+    if (m == null) return "";
+    if (m < 1) return "just now";
+    if (m < 60) return m + " min ago";
+    var h = Math.floor(m / 60);
+    return h + "h " + (m % 60) + "m ago";
+  }
+  function staleBadge(iso, limitMin) {
+    var m = ageMin(iso);
+    if (m == null) return "";
+    return m > limitMin ? ' <span class="stale-badge">STALE — last updated ' + ageText(iso) + "</span>" : "";
+  }
+  function setLastChecked() {
+    var els = document.querySelectorAll("[data-last-checked]");
+    var s = "Last checked " + new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
+    els.forEach(function (el) { el.textContent = s; });
+  }
+  function setRefreshNote(msg) {
+    var el = document.getElementById("refresh-note");
+    if (el) el.textContent = msg;
+  }
 
   /* --- Fetchers --- */
   function nwsCurrent(town) {
@@ -75,19 +137,23 @@
   function omForecast(town) {
     var q = "latitude=" + town.lat + "&longitude=" + town.lon +
       "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m" +
-      "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,dew_point_2m" +
-      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,weather_code,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration" +
+      "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,dew_point_2m" +
+      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum,weather_code,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=" + encodeURIComponent(tzOf(town)) + "&forecast_days=7";
     return fetchJSON("https://api.open-meteo.com/v1/forecast?" + q);
   }
-  function omAstro(town) {
+  function omDaily(town) {
+    /* Precipitation/snow amounts + gusts for ANY town (incl. Maine), because
+       the NWS hourly feed publishes no amounts. Labelled model estimate. */
     var q = "latitude=" + town.lat + "&longitude=" + town.lon +
-      "&daily=sunrise,sunset,daylight_duration&timezone=" + encodeURIComponent(tzOf(town)) + "&forecast_days=1";
+      "&daily=precipitation_sum,snowfall_sum,precipitation_probability_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration" +
+      "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=" + encodeURIComponent(tzOf(town)) + "&forecast_days=7";
     return fetchJSON("https://api.open-meteo.com/v1/forecast?" + q);
   }
 
   /* --- Normalised town data (one shape for both sources) --- */
   var cache = {}; /* townId -> Promise of normalised data */
+  var lastGood = {}; /* townId -> { data, fetchedAt } : kept on refresh failure */
   function normCurrentNWS(res, town) {
     var p = res.obs;
     return {
@@ -99,7 +165,12 @@
       windMph: p.windSpeed.value == null ? null : kmhToMph(p.windSpeed.value),
       gustMph: p.windGust && p.windGust.value != null ? kmhToMph(p.windGust.value) : null,
       humidity: p.relativeHumidity.value, precipIn: null,
-      observed: p.timestamp, source: "National Weather Service, station " + res.station
+      observed: p.timestamp,
+      station: res.station,
+      stationDistMi: Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10,
+      source: "National Weather Service observation, station " + res.station + " (Northern Aroostook Regional Airport, Frenchville) — " +
+        Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10 + " mi from " + town.name +
+        ". The same KFVE observation is the nearest station for all four Maine towns."
     };
   }
   function normCurrentOM(d, town) {
@@ -111,14 +182,16 @@
       windDir: dirName(c.wind_direction_10m), windMph: c.wind_speed_10m,
       gustMph: c.wind_gusts_10m, humidity: c.relative_humidity_2m,
       precipIn: c.precipitation, observed: c.time,
-      source: "Open-Meteo (supplementary model data — not an ECCC observation)"
+      station: null, stationDistMi: null,
+      source: "Open-Meteo (supplementary model data for " + town.name + " — not an ECCC observation). Current time is the model's latest hourly step in " + tzLabel(town) + "."
     };
   }
-  function loadTown(town) {
+  function loadTown(town, force) {
+    if (force) delete cache[town.id];
     if (cache[town.id]) return cache[town.id];
     var p;
     if (town.source === "nws") {
-      p = Promise.all([nwsCurrent(town), nwsForecast(town), omAstro(town).catch(function () { return null; })]).then(function (res) {
+      p = Promise.all([nwsCurrent(town), nwsForecast(town), omDaily(town).catch(function () { return null; })]).then(function (res) {
         var cur = normCurrentNWS(res[0], town);
         var periods = res[1].daily.periods, days = [];
         for (var i = 0; i < periods.length; i += 2) {
@@ -138,40 +211,62 @@
             dewF: h.dewpoint ? cToF(h.dewpoint.value) : null,
             wind: h.windSpeed + (h.windDirection ? " " + h.windDirection : "") };
         });
-        var astro = res[2] && res[2].daily ? res[2].daily : null;
-        return { town: town, current: cur, daily: days, hourly: hourly,
-          astro: astro ? { sunrise: astro.sunrise[0], sunset: astro.sunset[0], dayLengthSec: astro.daylight_duration[0] } : null,
-          sourceNote: "Source: National Weather Service (api.weather.gov), forecast issued " + fmtTime(res[1].daily.generatedAt, "America/New_York") +
-            " ET. <a href=\"https://www.weather.gov/car/\" target=\"_blank\" rel=\"noopener\">NWS Caribou &nearr;</a> Sun times: Open-Meteo." };
+        var om = res[2] && res[2].daily ? res[2].daily : null;
+        var precipDaily = null, astroDaily = null;
+        if (om) {
+          precipDaily = om.time.map(function (t, i) {
+            return { date: t, precipIn: om.precipitation_sum[i], snowIn: om.snowfall_sum[i],
+              pop: om.precipitation_probability_max[i], gustMph: om.wind_gusts_10m_max[i] };
+          });
+          astroDaily = om.time.map(function (t, i) {
+            return { date: t, sunrise: om.sunrise[i], sunset: om.sunset[i], dayLengthSec: om.daylight_duration[i] };
+          });
+        }
+        var issued = res[1].daily.generatedAt;
+        return { town: town, current: cur, daily: days, hourly: hourly, precipDaily: precipDaily,
+          astro: astroDaily && astroDaily[0] ? astroDaily[0] : null, astroDaily: astroDaily,
+          issuedAt: issued, fetchedAt: new Date().toISOString(),
+          sourceNote: "Source: National Weather Service (api.weather.gov), forecast issued " + fmtTime(issued, "America/New_York") +
+            " ET" + staleBadge(issued, 360) + ". Precipitation/snow amounts are Open-Meteo model estimates (the NWS hourly feed publishes no amounts). " +
+            "<a href=\"https://www.weather.gov/car/\" target=\"_blank\" rel=\"noopener\">NWS Caribou &nearr;</a> Sun times: Open-Meteo." };
       });
     } else {
       p = omForecast(town).then(function (d) {
         var cur = normCurrentOM(d, town);
         var days = d.daily.time.map(function (t, i) {
-          return { date: t, name: fmtDay(t), high: d.daily.temperature_2m_max[i], low: d.daily.temperature_2m_min[i],
+          return { date: t, name: fmtDay(t, tzOf(town)), high: d.daily.temperature_2m_max[i], low: d.daily.temperature_2m_min[i],
             cond: WMO[d.daily.weather_code[i]] || "—",
             pop: d.daily.precipitation_probability_max[i],
             wind: "Wind up to " + Math.round(d.daily.wind_speed_10m_max[i]) + " mph, gusts " + Math.round(d.daily.wind_gusts_10m_max[i]) + " mph",
             detail: "Precip chance " + (d.daily.precipitation_probability_max[i] == null ? "—" : d.daily.precipitation_probability_max[i] + "%") +
-              " · " + (d.daily.precipitation_sum[i] || 0) + " in" +
+              " · " + (d.daily.precipitation_sum[i] || 0) + " in precip, " + (d.daily.snowfall_sum[i] || 0) + " in snow (Open-Meteo model)" +
               "<br>Wind up to " + Math.round(d.daily.wind_speed_10m_max[i]) + " mph, gusts " + Math.round(d.daily.wind_gusts_10m_max[i]) + " mph" };
         });
-        var hourly = [], now = Date.now() - 3600e3;
+        var hourly = [], nowMs = Date.now() - 3600e3;
         for (var i = 0; i < d.hourly.time.length && hourly.length < 48; i++) {
-          if (new Date(d.hourly.time[i]) < now) continue;
+          if (new Date(d.hourly.time[i] + ":00").getTime() < nowMs) continue;
           hourly.push({ time: d.hourly.time[i], temp: d.hourly.temperature_2m[i],
             cond: WMO[d.hourly.weather_code[i]] || "—",
             pop: d.hourly.precipitation_probability[i],
             dewF: d.hourly.dew_point_2m[i],
             wind: Math.round(d.hourly.wind_speed_10m[i]) + " mph" });
         }
-        return { town: town, current: cur, daily: days, hourly: hourly,
-          astro: { sunrise: d.daily.sunrise[0], sunset: d.daily.sunset[0], dayLengthSec: d.daily.daylight_duration[0] },
-          sourceNote: "Source: Open-Meteo (supplementary model data for New Brunswick — not an ECCC forecast). " +
+        var precipDaily = d.daily.time.map(function (t, i) {
+          return { date: t, precipIn: d.daily.precipitation_sum[i], snowIn: d.daily.snowfall_sum[i],
+            pop: d.daily.precipitation_probability_max[i], gustMph: d.daily.wind_gusts_10m_max[i] };
+        });
+        var astroDaily = d.daily.time.map(function (t, i) {
+          return { date: t, sunrise: d.daily.sunrise[i], sunset: d.daily.sunset[i], dayLengthSec: d.daily.daylight_duration[i] };
+        });
+        return { town: town, current: cur, daily: days, hourly: hourly, precipDaily: precipDaily,
+          astro: astroDaily[0], astroDaily: astroDaily,
+          issuedAt: d.current.time, fetchedAt: new Date().toISOString(),
+          sourceNote: "Source: Open-Meteo (supplementary model data for New Brunswick — not an ECCC forecast). Times in " + tzLabel(town) + ". " +
             "Official text forecast: <a href=\"" + town.eccc + "\" target=\"_blank\" rel=\"noopener\">ECCC " + town.name + " &nearr;</a>" };
       });
     }
     cache[town.id] = p;
+    p.then(function (d) { lastGood[town.id] = { data: d, fetchedAt: new Date().toISOString() }; }).catch(function () {});
     return p;
   }
 
@@ -201,7 +296,7 @@
   }
   function renderHourlyTable(container, town, hourly, limit) {
     var rows = hourly.slice(0, limit || 24);
-    container.innerHTML = '<div class="table-wrap"><table><caption>Hourly — ' + town.name + '</caption>' +
+    container.innerHTML = '<div class="table-wrap"><table><caption>Hourly — ' + town.name + ' (times ' + tzLabel(town) + ')</caption>' +
       "<thead><tr><th>Time</th><th>Temp</th><th>Desc</th><th>Precip %</th><th>Dew</th><th>Wind</th></tr></thead><tbody>" +
       rows.map(function (h) {
         return "<tr><td>" + fmtTime(h.time, tzOf(town)) + '</td><td class="num">' + tempHtml(h.temp) + "</td><td>" + h.cond +
@@ -209,13 +304,40 @@
       }).join("") + "</tbody></table></div>";
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
   }
+  function renderPrecipTable(container, d) {
+    if (!container) return;
+    var rows = d.daily.map(function (day, i) {
+      var pd = d.precipDaily ? d.precipDaily[i] : null;
+      var pop = day.pop == null ? "—" : day.pop + "%";
+      var rain = pd ? pd.precipIn.toFixed(2) + " in" : "—";
+      var snow = pd ? (pd.snowIn > 0 ? pd.snowIn.toFixed(2) + " in" : "0.00 in — none") : "—";
+      var gust = pd && pd.gustMph != null ? Math.round(pd.gustMph) + " mph" : "—";
+      return "<tr><td><strong>" + day.name + "</strong></td><td>" + day.cond + "</td><td>" + pop + "</td><td>" + rain + "</td><td>" + snow + "</td><td>" + day.wind + "</td><td>" + gust + "</td></tr>";
+    }).join("");
+    container.innerHTML = '<div class="table-wrap"><table><caption>Precipitation, snow &amp; wind — ' + d.town.name + ' (next 7 days)</caption>' +
+      "<thead><tr><th>Day</th><th>Conditions</th><th>Precip chance</th><th>Rain total</th><th>Snow total</th><th>Wind</th><th>Peak gust</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+      '<p class="data-note">Rain/snow totals and peak gusts are Open-Meteo model estimates for ' + d.town.name + ' — the NWS hourly feed publishes no precipitation amounts, so no NWS amount exists to show. Precip chance is ' +
+      (d.town.source === "nws" ? "the NWS probability of precipitation." : "the Open-Meteo daily maximum probability.") +
+      " “0.00 in — none” means the model forecasts no accumulation that day, not that snow is impossible.</p>";
+    if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
+  }
+  function renderAstroAll(container, allData) {
+    if (!container) return;
+    var rows = allData.map(function (d) {
+      var a = d.astro;
+      return "<tr><td><strong>" + d.town.name + "</strong></td><td>" + (a ? fmtTimeShort(a.sunrise, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? fmtTimeShort(a.sunset, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? dayLengthHtml(a.dayLengthSec) : "—") + "</td></tr>";
+    }).join("");
+    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all eight towns</caption>' +
+      "<thead><tr><th>Town</th><th>Sunrise</th><th>Sunset</th><th>Day length</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
+      '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine, AST for New Brunswick). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
+  }
   function hourlySliceSummary(hourly, from, to) {
     var s = hourly.slice(from, to);
     if (!s.length) return null;
     var hi = Math.max.apply(null, s.map(function (h) { return h.temp; }));
     var lo = Math.min.apply(null, s.map(function (h) { return h.temp; }));
     var pop = Math.max.apply(null, s.map(function (h) { return h.pop == null ? 0 : h.pop; }));
-    return { cond: s[0].cond, hi: hi, lo: lo, pop: pop };
+    return { cond: s[0].cond, hi: hi, lo: lo, pop: pop, from: s[0].time, to: s[s.length - 1].time };
   }
 
   /* --- Town strip (WeatherUSA-style, live temps, clickable) --- */
@@ -236,12 +358,46 @@
           b.querySelector(".tc-cond").textContent = d.current.cond;
           if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
           updateDewPanels();
+          renderLeadStory();
+          renderWeeklyPreview();
+          renderAstroAll(document.getElementById("astro-all"), AW.TOWNS.map(function (t) { return stripData[t.id]; }).filter(Boolean));
         }).catch(function () {
           b.querySelector(".tc-temp").textContent = "—";
           b.querySelector(".tc-cond").textContent = "Unavailable";
         });
       });
     });
+  }
+
+  /* --- Lead story + weekly preview, derived from the LIVE forecast --- */
+  function dayLabel(d, town) { return fmtDay(d.date, tzOf(town)); }
+  function renderLeadStory() {
+    var titleEl = document.getElementById("lead-title");
+    var bodyEl = document.getElementById("lead-body");
+    var updEl = document.getElementById("lead-updated");
+    if (!titleEl || !bodyEl) return;
+    var m = stripData.madawaska, e = stripData.edmundston;
+    if (!m || !e) return;
+    var days = m.daily;
+    var warmest = days.reduce(function (a, b) { return b.high > a.high ? b : a; });
+    var coldest = days.reduce(function (a, b) { return b.high < a.high ? b : a; });
+    var wettest = days.reduce(function (a, b) { return (b.pop || 0) > (a.pop || 0) ? b : a; });
+    var rainDays = days.filter(function (x) { return (x.pop || 0) >= 50; });
+    titleEl.textContent = "ACADIA WEATHER OUTLOOK: " + (rainDays.length ? "Rain " + dayLabel(rainDays[0], m.town) + " (" + rainDays[0].high + "°F), then colder" : "Cold and mainly dry ahead");
+    bodyEl.textContent = "Warmest day in the live 7-day forecast is " + dayLabel(warmest, m.town) + " at " + warmest.high + "°F in Madawaska (" + warmest.cond + ", " + (warmest.pop == null ? "no precip chance given" : warmest.pop + "% precip") + "). " +
+      (rainDays.length ? "Rain is expected " + rainDays.map(function (x) { return dayLabel(x, m.town); }).join(" and ") + ". " : "No day in the next 7 reaches a 50% precipitation chance. ") +
+      "Coldest day is " + dayLabel(coldest, m.town) + " at " + coldest.high + "°F. Edmundston (Open-Meteo) peaks at " + Math.max.apply(null, e.daily.map(function (x) { return x.high; })) + "°F in the same period. Full day-by-day detail is on the Forecasts and Weekly Outlook pages — both built from the same live feeds.";
+    if (updEl) updEl.textContent = "Derived live from the NWS 7-day forecast for Madawaska (issued " + fmtTime(m.issuedAt, "America/New_York") + " ET) and the Open-Meteo 7-day for Edmundston. Updated when this page loads and every 30 minutes — it is never a stored headline.";
+  }
+  function renderWeeklyPreview() {
+    var el = document.getElementById("weekly-preview-live");
+    if (!el) return;
+    var m = stripData.madawaska, e = stripData.edmundston;
+    if (!m || !e) return;
+    el.innerHTML = "<strong>Live 7-day outlook: " + dayLabel(m.daily[0], m.town) + " – " + dayLabel(m.daily[m.daily.length - 1], m.town) + ".</strong> " +
+      "Madawaska highs " + Math.min.apply(null, m.daily.map(function (x) { return x.high; })) + "–" + Math.max.apply(null, m.daily.map(function (x) { return x.high; })) + "°F; Edmundston highs " +
+      Math.min.apply(null, e.daily.map(function (x) { return x.high; })) + "–" + Math.max.apply(null, e.daily.map(function (x) { return x.high; })) + "°F. " +
+      "This section is generated from the live NWS + Open-Meteo feeds on every page load. The Dec 6–19 data pack is kept as a dated archive on the Weekly Outlook page — it is not the current forecast.";
   }
 
   /* --- Big current block + Details + Astronomy (homepage) --- */
@@ -253,14 +409,16 @@
   function renderBig(d) {
     if (!bigEl) return;
     var c = d.current, t = d.town;
+    var stale = staleBadge(c.observed, 60);
     bigEl.innerHTML =
       '<div class="bc-head"><h2>' + t.name + ", " + t.state + '</h2><span class="status-pill"><span class="live-dot"></span> ' + (t.source === "nws" ? "NWS" : "OPEN-METEO") + "</span></div>" +
       '<div class="bc-temp">' + tempHtml(c.tempF) + ' <small>feels ' + tempHtml(c.feelsF) + "</small></div>" +
-      '<div class="bc-cond">' + c.cond + "</div>" +
+      '<div class="bc-cond">' + c.cond + (stale ? "<br>" + stale : "") + "</div>" +
       '<table class="details-table"><caption style="display:none">Current details</caption><thead><tr><th>Dewpoint</th><th>Humidity</th><th>Feels like</th><th>Wind</th><th>Pressure</th></tr></thead>' +
       "<tbody><tr><td>" + tempHtml(c.dewF) + "</td><td>" + (c.humidity == null ? "—" : Math.round(c.humidity) + "%") + "</td><td>" + tempHtml(c.feelsF) +
       "</td><td>" + windHtml(c) + "</td><td>" + pressureHtml(c) + "</td></tr></tbody></table>" +
-      '<p class="bc-obs">Observed ' + fmtTime(c.observed, tzOf(t)) + " &middot; Source: " + c.source +
+      '<p class="bc-obs">Observed ' + fmtTime(c.observed, tzOf(t)) + " " + tzLabel(t) + " (" + ageText(c.observed) + ")" + stale +
+      " &middot; Source: " + c.source +
       (t.source === "openmeteo" ? ' &middot; <a href="' + t.eccc + '" target="_blank" rel="noopener">Official ECCC forecast &nearr;</a>' : "") +
       ' &middot; <a href="' + t.wxcom + '" target="_blank" rel="noopener">weather.com 10-day &nearr;</a></p>';
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
@@ -270,10 +428,10 @@
     var a = d.astro, tz = tzOf(d.town);
     if (!a) { astroEl.innerHTML = '<p class="loading">Sunrise/sunset times are unavailable right now — the sun-times feed did not respond. No times are estimated.</p>'; return; }
     astroEl.innerHTML =
-      '<article class="astro-card"><span class="lbl">Sunrise</span><div class="big">' + fmtTimeShort(a.sunrise, tz) + '</div><p>Today, ' + d.town.name + "</p></article>" +
-      '<article class="astro-card"><span class="lbl">Sunset</span><div class="big">' + fmtTimeShort(a.sunset, tz) + '</div><p>Today, ' + d.town.name + "</p></article>" +
+      '<article class="astro-card"><span class="lbl">Sunrise</span><div class="big">' + fmtTimeShort(a.sunrise, tz) + '</div><p>Today, ' + d.town.name + " (" + tzLabel(d.town) + ")</p></article>" +
+      '<article class="astro-card"><span class="lbl">Sunset</span><div class="big">' + fmtTimeShort(a.sunset, tz) + '</div><p>Today, ' + d.town.name + " (" + tzLabel(d.town) + ")</p></article>" +
       '<article class="astro-card"><span class="lbl">Day length</span><div class="big">' + dayLengthHtml(a.dayLengthSec) + '</div><p>Sunrise to sunset today</p></article>' +
-      '<article class="astro-card"><span class="lbl">Source</span><div class="big" style="font-size:16px">Open-Meteo</div><p>Sun times from the Open-Meteo daily feed. No moonrise/moonset is published by this source, so none is shown.</p></article>';
+      '<article class="astro-card"><span class="lbl">Source</span><div class="big" style="font-size:16px">Open-Meteo</div><p>Sun times from the Open-Meteo daily feed, per town. No moonrise/moonset is published by this source, so none is shown.</p></article>';
   }
   function renderTab(d) {
     if (!tabPanel) return;
@@ -298,10 +456,11 @@
   function updateDewPanels() {
     var tempsEl = document.getElementById("panel-temps");
     var dewEl = document.getElementById("panel-dew");
+    var noteEl = document.getElementById("panel-source-note");
     if (tempsEl) {
       tempsEl.innerHTML = AW.TOWNS.map(function (t) {
         var d = stripData[t.id];
-        return "<div>" + t.name + ": <strong>" + (d ? tempHtml(d.current.tempF) : "—") + "</strong></div>";
+        return "<div>" + t.name + ": <strong>" + (d ? tempHtml(d.current.tempF) : "—") + "</strong>" + (d ? ' <span class="data-note">(' + ageText(d.current.observed) + ")</span>" : "") + "</div>";
       }).join("");
     }
     if (dewEl) {
@@ -310,6 +469,10 @@
         return "<div>" + t.name + ": <strong>" + (d ? tempHtml(d.current.dewF) : "—") + "</strong></div>";
       }).join("");
     }
+    if (noteEl) {
+      var any = AW.TOWNS.map(function (t) { return stripData[t.id]; }).filter(Boolean)[0];
+      noteEl.textContent = any ? "Maine towns: NWS, nearest station " + KFVE.id + " (Frenchville airport). New Brunswick towns: Open-Meteo model data. Times shown are each town's own observation time — see the big current block for the source and age of the selected town." : "";
+    }
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
   }
   function updateHourlyPanels(d) {
@@ -317,12 +480,21 @@
       var el = document.getElementById(cfg[0]);
       if (!el) return;
       var s = hourlySliceSummary(d.hourly, cfg[1], cfg[2]);
-      el.innerHTML = s ? '<div class="panel-val">' + tempHtml(s.lo) + " – " + tempHtml(s.hi) + "</div><p>" + s.cond + " &middot; up to " + s.pop + "% precip</p>" :
+      el.innerHTML = s ? '<div class="panel-val">' + tempHtml(s.lo) + " – " + tempHtml(s.hi) + "</div><p>" + s.cond + " &middot; up to " + s.pop + "% precip</p><p class=\"data-note\">" + fmtTime(s.from, tzOf(d.town)) + " – " + fmtTime(s.to, tzOf(d.town)) + " " + tzLabel(d.town) + ", " + d.town.name + "</p>" :
         "<p>Hourly data unavailable for this window.</p>";
     });
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
   }
-  function selectTown(id) {
+  function renderTownExtras(d) {
+    renderPrecipTable(document.getElementById("forecast-precip"), d);
+    var dailyEl = document.getElementById("forecast-daily");
+    if (dailyEl) renderDaily(dailyEl, currentTab === "3day" ? d.daily.slice(0, 3) : currentTab === "weekend" ? d.daily.filter(function (x) { var wd = new Date(x.date).getDay(); return wd === 0 || wd === 6; }) : d.daily);
+    var hourlyEl = document.getElementById("forecast-hourly");
+    if (hourlyEl) renderHourlyTable(hourlyEl, d.town, d.hourly, 24);
+    var noteEl = document.getElementById("forecast-note");
+    if (noteEl) noteEl.innerHTML = d.sourceNote;
+  }
+  function selectTown(id, force) {
     var town = AW.TOWNS.find(function (t) { return t.id === id; }) || AW.TOWNS[0];
     selectedTown = town;
     document.querySelectorAll(".town-chip").forEach(function (b) {
@@ -334,18 +506,18 @@
     if (titleEl) titleEl.textContent = town.name + ", " + town.state + ", " + town.country;
     if (bigEl) bigEl.innerHTML = '<p class="loading">Loading live conditions for ' + town.name + "&hellip;</p>";
     if (tabPanel) tabPanel.innerHTML = '<p class="loading">Loading forecast for ' + town.name + "&hellip;</p>";
-    loadTown(town).then(function (d) {
-      renderBig(d); renderAstro(d); renderTab(d); updateHourlyPanels(d);
-      /* Forecast-page targets, when present */
-      var dailyEl = document.getElementById("forecast-daily");
-      if (dailyEl) renderDaily(dailyEl, currentTab === "3day" ? d.daily.slice(0, 3) : currentTab === "weekend" ? d.daily.filter(function (x) { var wd = new Date(x.date).getDay(); return wd === 0 || wd === 6; }) : d.daily);
-      var hourlyEl = document.getElementById("forecast-hourly");
-      if (hourlyEl) renderHourlyTable(hourlyEl, town, d.hourly, 24);
-      var noteEl = document.getElementById("forecast-note");
-      if (noteEl) noteEl.innerHTML = d.sourceNote;
+    loadTown(town, force).then(function (d) {
+      renderBig(d); renderAstro(d); renderTab(d); updateHourlyPanels(d); renderTownExtras(d);
+      setLastChecked();
     }).catch(function () {
-      if (bigEl) bigEl.innerHTML = errHtml("Live data did not respond for " + town.name + ".", town.source === "nws" ? "https://www.weather.gov/car/" : town.eccc, town.source === "nws" ? "NWS Caribou" : "Official ECCC forecast");
-      if (tabPanel) tabPanel.innerHTML = "";
+      var lg = lastGood[town.id];
+      if (lg) {
+        renderBig(lg.data); renderAstro(lg.data); renderTab(lg.data); updateHourlyPanels(lg.data); renderTownExtras(lg.data);
+        setRefreshNote("Could not refresh just now — showing the last good data, fetched " + ageText(lg.fetchedAt) + ". Nothing here is a new reading.");
+      } else {
+        if (bigEl) bigEl.innerHTML = errHtml("Live data did not respond for " + town.name + ".", town.source === "nws" ? "https://www.weather.gov/car/" : town.eccc, town.source === "nws" ? "NWS Caribou" : "Official ECCC forecast");
+        if (tabPanel) tabPanel.innerHTML = "";
+      }
     });
   }
   document.querySelectorAll(".tab-btn").forEach(function (b) {
@@ -365,10 +537,34 @@
     });
   });
 
+  /* --- Auto-refresh: current every 10 min, full forecast every 30 min. --- */
+  setInterval(function () {
+    if (!document.hidden) {
+      loadTown(selectedTown, true).then(function (d) {
+        renderBig(d); renderAstro(d); renderTab(d); updateHourlyPanels(d); renderTownExtras(d);
+        setLastChecked(); setRefreshNote("");
+      }).catch(function () {
+        var lg = lastGood[selectedTown.id];
+        setRefreshNote(lg ? "Could not refresh just now — showing the last good data, fetched " + ageText(lg.fetchedAt) + "." : "Could not refresh just now — no earlier data to fall back on.");
+      });
+      /* Refresh the strip + panels in the background, keeping last good. */
+      AW.TOWNS.forEach(function (t) {
+        loadTown(t, true).then(function (d) {
+          stripData[t.id] = d; updateDewPanels(); renderLeadStory(); renderWeeklyPreview();
+          document.querySelectorAll('.town-chip[data-town="' + t.id + '"] .tc-temp').forEach(function (el) { el.innerHTML = tempHtml(d.current.tempF); });
+          document.querySelectorAll('.town-chip[data-town="' + t.id + '"] .tc-cond').forEach(function (el) { el.textContent = d.current.cond; });
+        }).catch(function () {});
+      });
+    }
+  }, 10 * 60 * 1000);
+  setInterval(function () {
+    if (!document.hidden) { setLastChecked(); }
+  }, 30 * 60 * 1000);
+
   /* --- Homepage alert banner (WAGM-style lead alert) --- */
   var banner = document.getElementById("alert-banner");
-  if (banner) {
-    banner.innerHTML = '<h2>Checking alerts…</h2><p>Checking the live National Weather Service and ECCC feeds for the Upper Saint John Valley.</p>';
+  function loadBanner() {
+    if (!banner) return;
     var checks = [];
     checks.push(fetch("https://api.weather.gov/alerts/active?area=ME", { headers: { "Accept": "application/geo+json" } })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -400,10 +596,16 @@
       }
     });
   }
+  if (banner) {
+    banner.innerHTML = '<h2>Checking alerts…</h2><p>Checking the live National Weather Service and ECCC feeds for the Upper Saint John Valley.</p>';
+    loadBanner();
+    setInterval(function () { if (!document.hidden) loadBanner(); }, 10 * 60 * 1000);
+  }
 
   /* --- Init --- */
   buildStrip();
   updateDewPanels();
+  setLastChecked();
   var sel = document.getElementById("forecast-town");
   if (sel) {
     AW.TOWNS.forEach(function (t) { var o = document.createElement("option"); o.value = t.id; o.textContent = t.name + ", " + t.state; sel.appendChild(o); });
@@ -412,4 +614,8 @@
   var homeSel = document.getElementById("home-forecast-town");
   if (homeSel) { homeSel.style.display = "none"; }
   if (bigEl || tabPanel || sel) selectTown(AW.TOWNS[0].id);
+
+  /* Exposed for the Weekly Outlook page, which builds its live section
+     from the same loaders instead of duplicating the API calls. */
+  window.AWLive = { loadTown: loadTown, stripData: stripData, tzOf: tzOf, tzLabel: tzLabel, fmtDay: fmtDay, ageText: ageText };
 })();

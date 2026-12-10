@@ -47,8 +47,9 @@
   function fmtFrame(ts) {
     try {
       var et = new Date(ts * 1000).toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-      var ast = new Date(ts * 1000).toLocaleString("en-US", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit" });
-      return et + " ET (" + ast + " AST)";
+      var ast = new Date(ts * 1000).toLocaleString("en-US", { timeZone: "America/Moncton", hour: "numeric", minute: "2-digit" });
+      var ageMin = Math.max(0, Math.round((Date.now() - ts * 1000) / 60000));
+      return et + " ET (" + ast + " AST) — " + ageMin + " min old" + (ageMin > 30 ? " — STALE, older than 30 min" : "");
     } catch (e) { return new Date(ts * 1000).toUTCString(); }
   }
 
@@ -108,9 +109,12 @@
     }
   }
 
-  /* Load RainViewer manifest */
-  setStatus("Loading the live RainViewer radar manifest…");
-  fetch(AW.RAINVIEWER_MANIFEST)
+  /* Load RainViewer manifest — re-fetched every 10 min (auto-refresh).
+     Frames are timestamped with their age; a latest frame older than
+     30 min is labelled STALE instead of being shown as live. */
+  function loadManifest() {
+    rvLayers.forEach(function (l) { map.removeLayer(l); });
+    fetch(AW.RAINVIEWER_MANIFEST)
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (d) {
       rvHost = d.host; rvFrames = (d.radar && d.radar.past) || [];
@@ -132,6 +136,10 @@
       if (radarVisible) geomet.addTo(map);
       setStatus("RainViewer animation is unavailable right now (its manifest did not respond), so this page is showing the latest ECCC GeoMet composite frame instead. No animation is faked. Try Refresh, or use the official NWS radar viewer linked below.");
     });
+  }
+  setStatus("Loading the live RainViewer radar manifest…");
+  loadManifest();
+  setInterval(function () { if (!document.hidden && source === "rainviewer") loadManifest(); }, 10 * 60 * 1000);
 
   if (playBtn) playBtn.addEventListener("click", function () {
     if (source !== "rainviewer" || !rvFrames.length) return;
