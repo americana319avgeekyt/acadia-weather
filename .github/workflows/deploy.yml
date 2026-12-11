@@ -10,15 +10,16 @@ permissions:
   pages: write
   id-token: write
 
+# Never cancel a deploy that is already running. With snapshot pushes
+# every 45 minutes, cancelling in-progress deploys was generating
+# "Run failed" emails. Queue instead (GitHub's recommended setting
+# for production Pages deploys).
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,6 +30,26 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # deploy-pages intermittently fails fetching the artifact metadata
+      # ("No artifacts named 'github-pages' were found") even though the
+      # artifact uploaded fine. Retry once in the same run instead of
+      # failing the whole run and emailing a failure notice.
+      - name: Wait before deploy retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
