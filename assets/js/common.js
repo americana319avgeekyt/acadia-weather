@@ -1,5 +1,21 @@
 /* Acadia Weather — shared UI: mobile nav, footer year, °F/°C toggle. */
 (function () {
+  /* YOwen sites bar: same cross-links as Books / 3D / Photography.
+     Inserted here (not in each HTML file) so all 8 Acadia pages get it. */
+  (function () {
+    if (document.querySelector(".yowen-sites-bar")) return;
+    var bar = document.createElement("nav");
+    bar.className = "yowen-sites-bar";
+    bar.setAttribute("aria-label", "More YOwen sites");
+    bar.innerHTML = '<span>MORE FROM YOWEN:</span>' +
+      '<a href="https://americana319avgeekyt.github.io/">YOwen Books</a>' +
+      '<a href="https://americana319avgeekyt.github.io/yowen-3d/">YOwen 3D</a>' +
+      '<a href="https://americana319avgeekyt.github.io/acadia-weather/" class="current" aria-current="page">Acadia Weather</a>' +
+      '<a href="https://americana319avgeekyt.github.io/yowen-photographie/">YOwen Photography</a>';
+    var header = document.querySelector(".site-header");
+    if (header && header.parentNode) header.parentNode.insertBefore(bar, header);
+  })();
+
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
