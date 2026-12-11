@@ -189,13 +189,20 @@
     if (p.textDescription) return p.textDescription;
     var pw = (p.presentWeather || []).map(function (w) { return w.weather; }).filter(Boolean);
     if (pw.length) return pw.join(", ").replace(/^./, function (c) { return c.toUpperCase(); });
+    var names = { CLR: "Clear", SKC: "Clear", FEW: "Few clouds", SCT: "Scattered clouds",
+                  BKN: "Mostly cloudy", OVC: "Overcast", VV: "Obscured" };
     var layers = p.cloudLayers || [];
-    if (layers.length) {
-      var amt = layers[layers.length - 1].amount;
-      var names = { CLR: "Clear", SKC: "Clear", FEW: "Few clouds", SCT: "Scattered clouds",
-                    BKN: "Mostly cloudy", OVC: "Overcast", VV: "Obscured" };
-      if (names[amt]) return names[amt];
-    }
+    if (layers.length && names[layers[layers.length - 1].amount]) return names[layers[layers.length - 1].amount];
+    /* NWS sometimes sends textDescription "", presentWeather [] and
+       cloudLayers [] for the same KFVE observation that another fetch
+       returns complete (Dec 11, 2026, 2:53 AM ET) — the sky-cover token
+       is still in the observation's own rawMessage METAR
+       ("KFVE 110753Z AUTO 00000KT 10SM CLR ..."). Parse the last
+       sky-cover token before RMK; that is the station's reported
+       condition, not an invented one. */
+    var raw = (p.rawMessage || "").split(" RMK")[0];
+    var toks = raw.match(/\b(CLR|SKC|FEW|SCT|BKN|OVC|VV)\d{0,3}\b/g);
+    if (toks && toks.length) return names[toks[toks.length - 1].replace(/\d/g, "")];
     return "—";
   }
   function normCurrentNWS(res, town) {
