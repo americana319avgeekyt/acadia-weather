@@ -183,7 +183,7 @@
   function normCurrentNWS(res, town) {
     var p = res.obs;
     return {
-      tempF: cToF(p.temperature.value), feelsF: p.windChill && p.windChill.value != null ? cToF(p.windChill.value) : (p.heatIndex && p.heatIndex.value != null ? cToF(p.heatIndex.value) : null),
+      tempF: cToF(p.temperature.value), feelsF: p.windChill && p.windChill.value != null ? cToF(p.windChill.value) : (p.heatIndex && p.heatIndex.value != null ? cToF(p.heatIndex.value) : cToF(p.temperature.value)), /* calm/mild: NWS sends neither windChill nor heatIndex — feels-like is the actual temperature, not "—" */
       dewF: p.dewpoint ? cToF(p.dewpoint.value) : null,
       pressureInHg: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 3386.39 : null,
       pressureHpa: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 100 : null,
@@ -316,6 +316,7 @@
   /* --- Render helpers --- */
   function windHtml(cur) {
     if (cur.windMph == null) return "—";
+    if (Math.round(cur.windMph) === 0) return "Calm";
     return cur.windDir + ' <span data-wind-mph="' + Math.round(cur.windMph) + '">' + Math.round(cur.windMph) + " mph</span>" +
       (cur.gustMph != null ? " gusts " + Math.round(cur.gustMph) + " mph" : "");
   }
