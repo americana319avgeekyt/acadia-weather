@@ -157,7 +157,7 @@
   function normCurrentNWS(res, town) {
     var p = res.obs;
     return {
-      tempF: cToF(p.temperature.value), feelsF: p.feelsLike ? cToF(p.feelsLike.value) : null,
+      tempF: cToF(p.temperature.value), feelsF: p.windChill && p.windChill.value != null ? cToF(p.windChill.value) : (p.heatIndex && p.heatIndex.value != null ? cToF(p.heatIndex.value) : null),
       dewF: p.dewpoint ? cToF(p.dewpoint.value) : null,
       pressureInHg: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 3386.39 : null,
       pressureHpa: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 100 : null,
