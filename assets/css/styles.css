@@ -283,9 +283,3 @@ tbody tr:nth-child(even){background:#fafcfd}
   .brand-logo img{width:112px;max-width:112px;height:32px}
 }
 
-/* YOwen sites bar — cross-links to Books / 3D / Photography, same on every page (injected by common.js) */
-.yowen-sites-bar{background:#0b1e30;color:#8aa5b5;font:600 12px "DM Sans",sans-serif;padding:8px clamp(20px,6vw,88px);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.yowen-sites-bar span{letter-spacing:1px;font-size:10px;font-weight:700}
-.yowen-sites-bar a{color:#fff;text-decoration:none}
-.yowen-sites-bar a:hover{color:#8ee0e8;text-decoration:none}
-.yowen-sites-bar a.current{color:#8ee0e8;border-bottom:2px solid #8ee0e8}
