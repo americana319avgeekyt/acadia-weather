@@ -111,7 +111,10 @@
   function tzOf(town) { return town.country === "Canada" ? "America/Moncton" : "America/New_York"; }
   function tzLabel(town) { return town.country === "Canada" ? "AST" : "ET"; }
 
-  /* --- Age / staleness. Obs >60 min old, forecast issue >6 h old = stale. --- */
+  /* --- Age / staleness. Obs >90 min old, forecast issue >6 h old = stale.
+     KFVE reports hourly and NWS ingestion lags, so a 60-min badge fired
+     during the normal hourly gap (Dec 10-11, 2026). 90 min still flags
+     genuine delays; the obs age itself is always shown either way. --- */
   function ageMin(iso) {
     if (!iso) return null;
     var t = new Date(iso).getTime();
@@ -478,7 +481,7 @@
   function renderBig(d) {
     if (!bigEl) return;
     var c = d.current, t = d.town;
-    var stale = staleBadge(c.observed, 60);
+    var stale = staleBadge(c.observed, 90);
     bigEl.innerHTML =
       '<div class="bc-head"><h2>' + t.name + ", " + t.state + '</h2><span class="status-pill"><span class="live-dot"></span> ' + (t.source === "nws" ? "NWS" : "OPEN-METEO") + "</span></div>" +
       '<div class="bc-temp">' + tempHtml(c.tempF) + ' <small>feels ' + tempHtml(c.feelsF) + "</small></div>" +
