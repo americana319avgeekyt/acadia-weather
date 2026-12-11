@@ -66,8 +66,34 @@
     catch (e) { return iso; }
   }
   function fmtDay(iso, tz) {
-    try { return new Date(iso).toLocaleDateString("en-US", { timeZone: tz || "America/New_York", weekday: "short", month: "short", day: "numeric" }); }
+    try {
+      /* Date-only strings ("2026-12-13") are calendar dates, not UTC
+         instants: new Date() reads them as UTC midnight, which formats a
+         day early in any western-hemisphere timezone. Format them in UTC. */
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+      if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
+      return new Date(iso).toLocaleDateString("en-US", { timeZone: tz || "America/New_York", weekday: "short", month: "short", day: "numeric" });
+    }
     catch (e) { return iso; }
+  }
+  /* Open-Meteo returns naive local times (no offset) in the requested
+     timezone. new Date() on those parses them as the VIEWER's local time,
+     which shifted NB times +1 h for ET viewers (Dec 10, 2026). Attach the
+     feed's own UTC offset so every timestamp is unambiguous. */
+  function utcOffsetStr(sec) {
+    if (sec == null) return "";
+    var sign = sec < 0 ? "-" : "+", a = Math.abs(sec);
+    var h = Math.floor(a / 3600), m = Math.floor((a % 3600) / 60);
+    return sign + (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+  function withOffset(naive, sec) { return naive ? naive + utcOffsetStr(sec) : naive; }
+  /* Weekday of a calendar date ("2026-12-13" or an ISO timestamp), computed
+     from the date itself — not from new Date().getDay(), which depends on
+     the viewer's timezone and moved weekend days a day late (Dec 10, 2026). */
+  function weekdayOf(dateStr) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(dateStr || "");
+    if (!m) return new Date(dateStr).getDay();
+    return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay();
   }
   function cToF(c) { return c == null ? null : c * 9 / 5 + 32; }
   function kmhToMph(k) { return k * 0.621371; }
@@ -181,7 +207,7 @@
       pressureHpa: c.pressure_msl, cond: WMO[c.weather_code] || "—",
       windDir: dirName(c.wind_direction_10m), windMph: c.wind_speed_10m,
       gustMph: c.wind_gusts_10m, humidity: c.relative_humidity_2m,
-      precipIn: c.precipitation, observed: c.time,
+      precipIn: c.precipitation, observed: withOffset(c.time, d.utc_offset_seconds),
       station: null, stationDistMi: null,
       source: "Open-Meteo (supplementary model data for " + town.name + " — not an ECCC observation). Current time is the model's latest hourly step in " + tzLabel(town) + "."
     };
@@ -194,8 +220,24 @@
       p = Promise.all([nwsCurrent(town), nwsForecast(town), omDaily(town).catch(function () { return null; })]).then(function (res) {
         var cur = normCurrentNWS(res[0], town);
         var periods = res[1].daily.periods, days = [];
-        for (var i = 0; i < periods.length; i += 2) {
+        /* NWS periods alternate day/night. When a run happens in the
+           evening, periods[0] is a night period ("Tonight"); pairing it
+           as a day put the night low in the high slot and the next day's
+           high under "Low" (Dec 10, 2026). Emit a night-only first card,
+           then pair each day period with the following night. */
+        var startIdx = 0;
+        if (periods.length && !periods[0].isDaytime) {
+          var tn = periods[0];
+          days.push({ date: tn.startTime, name: tn.name, high: tn.temperature,
+            low: tn.temperature, cond: tn.shortForecast,
+            pop: tn.probabilityOfPrecipitation && tn.probabilityOfPrecipitation.value != null ? tn.probabilityOfPrecipitation.value : null,
+            wind: "Wind " + tn.windSpeed + (tn.windDirection ? " " + tn.windDirection : ""),
+            detail: "Night: " + tn.shortForecast + ", low " + tn.temperature + "°F" });
+          startIdx = 1;
+        }
+        for (var i = startIdx; i < periods.length; i += 2) {
           var day = periods[i], night = periods[i + 1];
+          if (!day || !day.isDaytime) break;
           days.push({ date: day.startTime, name: day.name, high: day.temperature,
             low: night ? night.temperature : day.temperature, cond: day.shortForecast,
             pop: day.probabilityOfPrecipitation && day.probabilityOfPrecipitation.value != null ? day.probabilityOfPrecipitation.value : null,
@@ -212,6 +254,7 @@
             wind: h.windSpeed + (h.windDirection ? " " + h.windDirection : "") };
         });
         var om = res[2] && res[2].daily ? res[2].daily : null;
+        var omOff = res[2] ? res[2].utc_offset_seconds : null;
         var precipDaily = null, astroDaily = null;
         if (om) {
           precipDaily = om.time.map(function (t, i) {
@@ -219,7 +262,7 @@
               pop: om.precipitation_probability_max[i], gustMph: om.wind_gusts_10m_max[i] };
           });
           astroDaily = om.time.map(function (t, i) {
-            return { date: t, sunrise: om.sunrise[i], sunset: om.sunset[i], dayLengthSec: om.daylight_duration[i] };
+            return { date: t, sunrise: withOffset(om.sunrise[i], omOff), sunset: withOffset(om.sunset[i], omOff), dayLengthSec: om.daylight_duration[i] };
           });
         }
         var issued = res[1].daily.generatedAt;
@@ -244,8 +287,8 @@
         });
         var hourly = [], nowMs = Date.now() - 3600e3;
         for (var i = 0; i < d.hourly.time.length && hourly.length < 48; i++) {
-          if (new Date(d.hourly.time[i] + ":00").getTime() < nowMs) continue;
-          hourly.push({ time: d.hourly.time[i], temp: d.hourly.temperature_2m[i],
+          if (new Date(withOffset(d.hourly.time[i], d.utc_offset_seconds) + ":00").getTime() < nowMs) continue;
+          hourly.push({ time: withOffset(d.hourly.time[i], d.utc_offset_seconds), temp: d.hourly.temperature_2m[i],
             cond: WMO[d.hourly.weather_code[i]] || "—",
             pop: d.hourly.precipitation_probability[i],
             dewF: d.hourly.dew_point_2m[i],
@@ -256,11 +299,11 @@
             pop: d.daily.precipitation_probability_max[i], gustMph: d.daily.wind_gusts_10m_max[i] };
         });
         var astroDaily = d.daily.time.map(function (t, i) {
-          return { date: t, sunrise: d.daily.sunrise[i], sunset: d.daily.sunset[i], dayLengthSec: d.daily.daylight_duration[i] };
+          return { date: t, sunrise: withOffset(d.daily.sunrise[i], d.utc_offset_seconds), sunset: withOffset(d.daily.sunset[i], d.utc_offset_seconds), dayLengthSec: d.daily.daylight_duration[i] };
         });
         return { town: town, current: cur, daily: days, hourly: hourly, precipDaily: precipDaily,
           astro: astroDaily[0], astroDaily: astroDaily,
-          issuedAt: d.current.time, fetchedAt: new Date().toISOString(),
+          issuedAt: withOffset(d.current.time, d.utc_offset_seconds), fetchedAt: new Date().toISOString(),
           sourceNote: "Source: Open-Meteo (supplementary model data for New Brunswick — not an ECCC forecast). Times in " + tzLabel(town) + ". " +
             "Official text forecast: <a href=\"" + town.eccc + "\" target=\"_blank\" rel=\"noopener\">ECCC " + town.name + " &nearr;</a>" };
       });
@@ -443,7 +486,7 @@
       renderDaily(tabPanel, d.daily);
     } else if (currentTab === "weekend") {
       var wk = d.daily.filter(function (x) {
-        var wd = new Date(x.date).getDay();
+        var wd = weekdayOf(x.date);
         return wd === 0 || wd === 6;
       });
       if (!wk.length) wk = d.daily.slice(-2);
@@ -488,7 +531,7 @@
   function renderTownExtras(d) {
     renderPrecipTable(document.getElementById("forecast-precip"), d);
     var dailyEl = document.getElementById("forecast-daily");
-    if (dailyEl) renderDaily(dailyEl, currentTab === "3day" ? d.daily.slice(0, 3) : currentTab === "weekend" ? d.daily.filter(function (x) { var wd = new Date(x.date).getDay(); return wd === 0 || wd === 6; }) : d.daily);
+    if (dailyEl) renderDaily(dailyEl, currentTab === "3day" ? d.daily.slice(0, 3) : currentTab === "weekend" ? d.daily.filter(function (x) { var wd = weekdayOf(x.date); return wd === 0 || wd === 6; }) : d.daily);
     var hourlyEl = document.getElementById("forecast-hourly");
     if (hourlyEl) renderHourlyTable(hourlyEl, d.town, d.hourly, 24);
     var noteEl = document.getElementById("forecast-note");
@@ -529,7 +572,7 @@
         var dailyEl = document.getElementById("forecast-daily");
         if (dailyEl) {
           if (currentTab === "hourly") { dailyEl.style.display = "none"; }
-          else { dailyEl.style.display = ""; renderDaily(dailyEl, currentTab === "3day" ? d.daily.slice(0, 3) : currentTab === "weekend" ? d.daily.filter(function (x) { var wd = new Date(x.date).getDay(); return wd === 0 || wd === 6; }) : d.daily); }
+          else { dailyEl.style.display = ""; renderDaily(dailyEl, currentTab === "3day" ? d.daily.slice(0, 3) : currentTab === "weekend" ? d.daily.filter(function (x) { var wd = weekdayOf(x.date); return wd === 0 || wd === 6; }) : d.daily); }
         }
         var hourlyWrap = document.getElementById("forecast-hourly-wrap");
         if (hourlyWrap) hourlyWrap.style.display = currentTab === "hourly" ? "" : "none";
