@@ -40,12 +40,18 @@
     });
     if (!out.height && !out.flow) throw new Error("no values");
     var h = out.height, f = out.flow;
-    var when = h ? h.dateTime : (f ? f.dateTime : null);
-    var ageMin = when ? Math.max(0, Math.round((Date.now() - new Date(when).getTime()) / 60000)) : null;
-    var stale = ageMin != null && ageMin > 60 ? ' <span class="stale-badge">STALE — last updated ' + ageText(when) + "</span>" : "";
+    /* STALE badge per card, from that card's own observation time —
+       flow and gage height can carry different timestamps, and a stale
+       discharge must not look fresh just because the height card is
+       labelled (Dec 11, 2026). */
+    function staleFor(v) {
+      if (!v) return "";
+      var m = Math.max(0, Math.round((Date.now() - new Date(v.dateTime).getTime()) / 60000));
+      return m > 60 ? ' <span class="stale-badge">STALE — last updated ' + ageText(v.dateTime) + "</span>" : "";
+    }
     var html =
-      '<article class="gauge-card"><span class="lbl">Gage height</span><div class="big">' + (h ? h.value + " ft" : "—") + '</div><p class="data-note">' + (h ? "Observed " + fmt(h.dateTime) + " ET (" + ageText(h.dateTime) + ")" + stale : "No current reading") + '</p></article>' +
-      '<article class="gauge-card"><span class="lbl">Discharge (streamflow)</span><div class="big">' + (f ? Number(f.value).toLocaleString("en-US") + " ft&sup3;/s" : "—") + '</div><p class="data-note">' + (f ? "Observed " + fmt(f.dateTime) + " ET (" + ageText(f.dateTime) + ")" : "No current reading") + '</p></article>' +
+      '<article class="gauge-card"><span class="lbl">Gage height</span><div class="big">' + (h ? h.value + " ft" : "—") + '</div><p class="data-note">' + (h ? "Observed " + fmt(h.dateTime) + " ET (" + ageText(h.dateTime) + ")" + staleFor(h) : "No current reading") + '</p></article>' +
+      '<article class="gauge-card"><span class="lbl">Discharge (streamflow)</span><div class="big">' + (f ? Number(f.value).toLocaleString("en-US") + " ft&sup3;/s" : "—") + '</div><p class="data-note">' + (f ? "Observed " + fmt(f.dateTime) + " ET (" + ageText(f.dateTime) + ")" + staleFor(f) : "No current reading") + '</p></article>' +
       '<article class="gauge-card"><span class="lbl">Gauge</span><div class="big" style="font-size:18px;line-height:1.4">' + g.name + '</div><p class="data-note">USGS site ' + g.site + ' &middot; <a href="' + g.pageUrl + '" target="_blank" rel="noopener">Gauge page &nearr;</a><br>Values are provisional USGS data, subject to revision. Re-checked every 10 minutes while this page is open.</p></article>';
     cards.innerHTML = html;
     lastGoodHtml = html; lastGoodAt = new Date().toISOString();

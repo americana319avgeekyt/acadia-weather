@@ -180,6 +180,24 @@
   /* --- Normalised town data (one shape for both sources) --- */
   var cache = {}; /* townId -> Promise of normalised data */
   var lastGood = {}; /* townId -> { data, fetchedAt } : kept on refresh failure */
+  function nwsCond(p) {
+    /* textDescription is normally "Clear"/"Mostly Cloudy"/etc., but NWS
+       sometimes sends it empty for an otherwise complete observation
+       (seen Dec 11, 2026, 2:53 AM ET KFVE obs: condition showed "—"
+       while cloudLayers said CLR). Fall back to the observation's own
+       presentWeather / cloudLayers fields — never invent a condition. */
+    if (p.textDescription) return p.textDescription;
+    var pw = (p.presentWeather || []).map(function (w) { return w.weather; }).filter(Boolean);
+    if (pw.length) return pw.join(", ").replace(/^./, function (c) { return c.toUpperCase(); });
+    var layers = p.cloudLayers || [];
+    if (layers.length) {
+      var amt = layers[layers.length - 1].amount;
+      var names = { CLR: "Clear", SKC: "Clear", FEW: "Few clouds", SCT: "Scattered clouds",
+                    BKN: "Mostly cloudy", OVC: "Overcast", VV: "Obscured" };
+      if (names[amt]) return names[amt];
+    }
+    return "—";
+  }
   function normCurrentNWS(res, town) {
     var p = res.obs;
     return {
@@ -187,7 +205,7 @@
       dewF: p.dewpoint ? cToF(p.dewpoint.value) : null,
       pressureInHg: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 3386.39 : null,
       pressureHpa: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 100 : null,
-      cond: p.textDescription || "—", windDir: dirName(p.windDirection.value),
+      cond: nwsCond(p), windDir: dirName(p.windDirection.value),
       windMph: p.windSpeed.value == null ? null : kmhToMph(p.windSpeed.value),
       gustMph: p.windGust && p.windGust.value != null ? kmhToMph(p.windGust.value) : null,
       humidity: p.relativeHumidity.value, precipIn: null,
