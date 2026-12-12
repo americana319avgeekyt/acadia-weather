@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-12T13:48:31Z",
-  "checked_at_et": "2026-12-12 8:48 AM EST",
+  "checked_at_utc": "2026-12-12T14:36:09Z",
+  "checked_at_et": "2026-12-12 09:36 AM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -36,37 +36,37 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 57,195",
-      "forecast_updated": null,
+      "forecast_updated": "2026-12-12T10:29:53+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-12T12:53:00+00:00",
-        "temperature_c": -1.1,
-        "temperature_f": 30.0,
-        "condition": "Cloudy",
-        "dew_point_c": -4.4,
-        "dew_point_f": 24.1,
-        "wind_speed_kmh": 20.52,
-        "wind_speed_mph": 12.8,
+        "observed_at": "2026-12-12T14:05:00+00:00",
+        "temperature_c": 0,
+        "temperature_f": 32.0,
+        "condition": "Mostly Cloudy",
+        "dew_point_c": -4,
+        "dew_point_f": 24.8,
+        "wind_speed_kmh": 20.376,
+        "wind_speed_mph": 12.7,
         "wind_direction_deg": 290,
         "wind_direction": "WNW",
-        "pressure_pa": 100980,
-        "pressure_inhg": 29.82,
-        "pressure_hpa": 1009.8,
-        "wind_chill_c": -6.688940152628334,
+        "pressure_pa": 101083.7,
+        "pressure_inhg": 29.85,
+        "pressure_hpa": 1010.8,
+        "wind_chill_c": -5.277876227941111,
         "heat_index_c": null,
-        "feels_like_c": -6.688940152628334,
-        "feels_like_f": 20.0,
-        "humidity_pct": 78.283528232184,
+        "feels_like_c": -5.277876227941111,
+        "feels_like_f": 22.5,
+        "humidity_pct": 74.5,
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 4.9,
         "note": "Nearest reporting station; same KFVE observation serves all four Maine towns."
       },
-      "today_high_f": 32,
-      "today_short_forecast": "Mostly Cloudy",
       "tonight_low_f": 14,
       "tonight_short_forecast": "Partly Cloudy",
-      "today_high_low_note": "Checked 2026-12-12 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_f": 32,
+      "today_short_forecast": "Mostly Cloudy",
+      "today_high_low_note": "Checked 09:36 AM EST Dec 12; NWS forecast periods start at Today, so the current forecast values are the Today high and the Tonight low.",
       "periods": [
         {
           "name": "Today",
@@ -74,8 +74,7 @@
           "temperature_f": 32,
           "short_forecast": "Mostly Cloudy",
           "wind": "10 mph NW",
-          "precip_chance_pct": 11,
-          "is_daytime": true
+          "precip_chance_pct": 11
         },
         {
           "name": "Tonight",
@@ -83,8 +82,7 @@
           "temperature_f": 14,
           "short_forecast": "Partly Cloudy",
           "wind": "1 to 8 mph W",
-          "precip_chance_pct": 4,
-          "is_daytime": false
+          "precip_chance_pct": 4
         },
         {
           "name": "Sunday",
@@ -92,8 +90,7 @@
           "temperature_f": 32,
           "short_forecast": "Mostly Sunny",
           "wind": "0 to 7 mph S",
-          "precip_chance_pct": 0,
-          "is_daytime": true
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
@@ -101,8 +98,7 @@
           "temperature_f": 28,
           "short_forecast": "Mostly Cloudy then Chance Light Snow",
           "wind": "7 mph S",
-          "precip_chance_pct": 41,
-          "is_daytime": false
+          "precip_chance_pct": 41
         },
         {
           "name": "Monday",
@@ -110,8 +106,7 @@
           "temperature_f": 42,
           "short_forecast": "Chance Rain And Snow then Patchy Fog",
           "wind": "6 mph S",
-          "precip_chance_pct": 75,
-          "is_daytime": true
+          "precip_chance_pct": 75
         },
         {
           "name": "Monday Night",
@@ -119,8 +114,7 @@
           "temperature_f": 42,
           "short_forecast": "Light Rain",
           "wind": "7 to 14 mph S",
-          "precip_chance_pct": 88,
-          "is_daytime": false
+          "precip_chance_pct": 88
         },
         {
           "name": "Tuesday",
@@ -128,8 +122,7 @@
           "temperature_f": 54,
           "short_forecast": "Light Rain Likely",
           "wind": "7 to 14 mph S",
-          "precip_chance_pct": 68,
-          "is_daytime": true
+          "precip_chance_pct": 68
         },
         {
           "name": "Tuesday Night",
@@ -137,8 +130,7 @@
           "temperature_f": 30,
           "short_forecast": "Chance Light Rain then Chance Rain And Snow",
           "wind": "6 mph W",
-          "precip_chance_pct": 44,
-          "is_daytime": false
+          "precip_chance_pct": 44
         },
         {
           "name": "Wednesday",
@@ -146,8 +138,7 @@
           "temperature_f": 34,
           "short_forecast": "Chance Rain And Snow",
           "wind": "6 to 12 mph NW",
-          "precip_chance_pct": 40,
-          "is_daytime": true
+          "precip_chance_pct": 40
         },
         {
           "name": "Wednesday Night",
@@ -155,8 +146,7 @@
           "temperature_f": 18,
           "short_forecast": "Slight Chance Light Snow then Mostly Cloudy",
           "wind": "12 mph NW",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         },
         {
           "name": "Thursday",
@@ -164,8 +154,7 @@
           "temperature_f": 26,
           "short_forecast": "Partly Sunny",
           "wind": "3 to 9 mph W",
-          "precip_chance_pct": 6,
-          "is_daytime": true
+          "precip_chance_pct": 6
         },
         {
           "name": "Thursday Night",
@@ -173,8 +162,7 @@
           "temperature_f": 16,
           "short_forecast": "Partly Cloudy",
           "wind": "2 mph S",
-          "precip_chance_pct": 6,
-          "is_daytime": false
+          "precip_chance_pct": 6
         },
         {
           "name": "Friday",
@@ -182,8 +170,7 @@
           "temperature_f": 28,
           "short_forecast": "Partly Sunny then Slight Chance Light Snow",
           "wind": "3 mph SE",
-          "precip_chance_pct": 15,
-          "is_daytime": true
+          "precip_chance_pct": 15
         },
         {
           "name": "Friday Night",
@@ -191,8 +178,7 @@
           "temperature_f": 19,
           "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
           "wind": "3 mph N",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         }
       ]
     },
@@ -202,37 +188,37 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 56,191",
-      "forecast_updated": null,
+      "forecast_updated": "2026-12-12T10:29:53+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-12T12:53:00+00:00",
-        "temperature_c": -1.1,
-        "temperature_f": 30.0,
-        "condition": "Cloudy",
-        "dew_point_c": -4.4,
-        "dew_point_f": 24.1,
-        "wind_speed_kmh": 20.52,
-        "wind_speed_mph": 12.8,
+        "observed_at": "2026-12-12T14:05:00+00:00",
+        "temperature_c": 0,
+        "temperature_f": 32.0,
+        "condition": "Mostly Cloudy",
+        "dew_point_c": -4,
+        "dew_point_f": 24.8,
+        "wind_speed_kmh": 20.376,
+        "wind_speed_mph": 12.7,
         "wind_direction_deg": 290,
         "wind_direction": "WNW",
-        "pressure_pa": 100980,
-        "pressure_inhg": 29.82,
-        "pressure_hpa": 1009.8,
-        "wind_chill_c": -6.688940152628334,
+        "pressure_pa": 101083.7,
+        "pressure_inhg": 29.85,
+        "pressure_hpa": 1010.8,
+        "wind_chill_c": -5.277876227941111,
         "heat_index_c": null,
-        "feels_like_c": -6.688940152628334,
-        "feels_like_f": 20.0,
-        "humidity_pct": 78.283528232184,
+        "feels_like_c": -5.277876227941111,
+        "feels_like_f": 22.5,
+        "humidity_pct": 74.5,
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 3.6,
         "note": "Nearest reporting station; same KFVE observation serves all four Maine towns."
       },
-      "today_high_f": 33,
-      "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 15,
       "tonight_short_forecast": "Partly Cloudy",
-      "today_high_low_note": "Checked 2026-12-12 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_f": 33,
+      "today_short_forecast": "Partly Sunny",
+      "today_high_low_note": "Checked 09:36 AM EST Dec 12; NWS forecast periods start at Today, so the current forecast values are the Today high and the Tonight low.",
       "periods": [
         {
           "name": "Today",
@@ -240,8 +226,7 @@
           "temperature_f": 33,
           "short_forecast": "Partly Sunny",
           "wind": "12 mph NW",
-          "precip_chance_pct": 11,
-          "is_daytime": true
+          "precip_chance_pct": 11
         },
         {
           "name": "Tonight",
@@ -249,8 +234,7 @@
           "temperature_f": 15,
           "short_forecast": "Partly Cloudy",
           "wind": "2 to 9 mph W",
-          "precip_chance_pct": 4,
-          "is_daytime": false
+          "precip_chance_pct": 4
         },
         {
           "name": "Sunday",
@@ -258,8 +242,7 @@
           "temperature_f": 32,
           "short_forecast": "Mostly Sunny",
           "wind": "1 to 8 mph S",
-          "precip_chance_pct": 0,
-          "is_daytime": true
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
@@ -267,8 +250,7 @@
           "temperature_f": 29,
           "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
           "wind": "8 mph S",
-          "precip_chance_pct": 38,
-          "is_daytime": false
+          "precip_chance_pct": 38
         },
         {
           "name": "Monday",
@@ -276,8 +258,7 @@
           "temperature_f": 43,
           "short_forecast": "Light Rain Likely",
           "wind": "8 mph S",
-          "precip_chance_pct": 73,
-          "is_daytime": true
+          "precip_chance_pct": 73
         },
         {
           "name": "Monday Night",
@@ -285,8 +266,7 @@
           "temperature_f": 43,
           "short_forecast": "Light Rain",
           "wind": "8 to 16 mph S",
-          "precip_chance_pct": 88,
-          "is_daytime": false
+          "precip_chance_pct": 88
         },
         {
           "name": "Tuesday",
@@ -294,8 +274,7 @@
           "temperature_f": 55,
           "short_forecast": "Light Rain Likely",
           "wind": "8 to 16 mph S",
-          "precip_chance_pct": 65,
-          "is_daytime": true
+          "precip_chance_pct": 65
         },
         {
           "name": "Tuesday Night",
@@ -303,8 +282,7 @@
           "temperature_f": 31,
           "short_forecast": "Chance Light Rain then Chance Rain And Snow",
           "wind": "7 mph W",
-          "precip_chance_pct": 45,
-          "is_daytime": false
+          "precip_chance_pct": 45
         },
         {
           "name": "Wednesday",
@@ -312,8 +290,7 @@
           "temperature_f": 34,
           "short_forecast": "Chance Rain And Snow",
           "wind": "7 to 14 mph NW",
-          "precip_chance_pct": 41,
-          "is_daytime": true
+          "precip_chance_pct": 41
         },
         {
           "name": "Wednesday Night",
@@ -321,8 +298,7 @@
           "temperature_f": 18,
           "short_forecast": "Slight Chance Light Snow then Mostly Cloudy",
           "wind": "10 to 14 mph NW",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         },
         {
           "name": "Thursday",
@@ -330,8 +306,7 @@
           "temperature_f": 27,
           "short_forecast": "Partly Sunny",
           "wind": "5 to 10 mph W",
-          "precip_chance_pct": 5,
-          "is_daytime": true
+          "precip_chance_pct": 5
         },
         {
           "name": "Thursday Night",
@@ -339,8 +314,7 @@
           "temperature_f": 17,
           "short_forecast": "Partly Cloudy",
           "wind": "3 mph S",
-          "precip_chance_pct": 5,
-          "is_daytime": false
+          "precip_chance_pct": 5
         },
         {
           "name": "Friday",
@@ -348,8 +322,7 @@
           "temperature_f": 28,
           "short_forecast": "Partly Sunny then Slight Chance Light Snow",
           "wind": "5 mph SE",
-          "precip_chance_pct": 15,
-          "is_daytime": true
+          "precip_chance_pct": 15
         },
         {
           "name": "Friday Night",
@@ -357,8 +330,7 @@
           "temperature_f": 20,
           "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
           "wind": "5 mph N",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         }
       ]
     },
@@ -368,46 +340,45 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 63,194",
-      "forecast_updated": null,
+      "forecast_updated": "2026-12-12T10:29:53+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-12T12:53:00+00:00",
-        "temperature_c": -1.1,
-        "temperature_f": 30.0,
-        "condition": "Cloudy",
-        "dew_point_c": -4.4,
-        "dew_point_f": 24.1,
-        "wind_speed_kmh": 20.52,
-        "wind_speed_mph": 12.8,
+        "observed_at": "2026-12-12T14:05:00+00:00",
+        "temperature_c": 0,
+        "temperature_f": 32.0,
+        "condition": "Mostly Cloudy",
+        "dew_point_c": -4,
+        "dew_point_f": 24.8,
+        "wind_speed_kmh": 20.376,
+        "wind_speed_mph": 12.7,
         "wind_direction_deg": 290,
         "wind_direction": "WNW",
-        "pressure_pa": 100980,
-        "pressure_inhg": 29.82,
-        "pressure_hpa": 1009.8,
-        "wind_chill_c": -6.688940152628334,
+        "pressure_pa": 101083.7,
+        "pressure_inhg": 29.85,
+        "pressure_hpa": 1010.8,
+        "wind_chill_c": -5.277876227941111,
         "heat_index_c": null,
-        "feels_like_c": -6.688940152628334,
-        "feels_like_f": 20.0,
-        "humidity_pct": 78.283528232184,
+        "feels_like_c": -5.277876227941111,
+        "feels_like_f": 22.5,
+        "humidity_pct": 74.5,
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 7.7,
         "note": "Nearest reporting station; same KFVE observation serves all four Maine towns."
       },
-      "today_high_f": 33,
-      "today_short_forecast": "Mostly Cloudy",
       "tonight_low_f": 16,
       "tonight_short_forecast": "Partly Cloudy",
-      "today_high_low_note": "Checked 2026-12-12 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_f": 33,
+      "today_short_forecast": "Mostly Cloudy",
+      "today_high_low_note": "Checked 09:36 AM EST Dec 12; NWS forecast periods start at Today, so the current forecast values are the Today high and the Tonight low.",
       "periods": [
         {
           "name": "Today",
           "start": "2026-12-12",
           "temperature_f": 33,
           "short_forecast": "Mostly Cloudy",
-          "wind": "7 to 10 mph NW",
-          "precip_chance_pct": 8,
-          "is_daytime": true
+          "wind": "10 mph NW",
+          "precip_chance_pct": 8
         },
         {
           "name": "Tonight",
@@ -415,8 +386,7 @@
           "temperature_f": 16,
           "short_forecast": "Partly Cloudy",
           "wind": "2 to 8 mph W",
-          "precip_chance_pct": 5,
-          "is_daytime": false
+          "precip_chance_pct": 5
         },
         {
           "name": "Sunday",
@@ -424,8 +394,7 @@
           "temperature_f": 32,
           "short_forecast": "Mostly Sunny",
           "wind": "0 to 7 mph S",
-          "precip_chance_pct": 0,
-          "is_daytime": true
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
@@ -433,8 +402,7 @@
           "temperature_f": 29,
           "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
           "wind": "7 mph S",
-          "precip_chance_pct": 42,
-          "is_daytime": false
+          "precip_chance_pct": 42
         },
         {
           "name": "Monday",
@@ -442,8 +410,7 @@
           "temperature_f": 43,
           "short_forecast": "Light Rain",
           "wind": "7 mph S",
-          "precip_chance_pct": 75,
-          "is_daytime": true
+          "precip_chance_pct": 75
         },
         {
           "name": "Monday Night",
@@ -451,8 +418,7 @@
           "temperature_f": 43,
           "short_forecast": "Light Rain",
           "wind": "7 to 15 mph S",
-          "precip_chance_pct": 88,
-          "is_daytime": false
+          "precip_chance_pct": 88
         },
         {
           "name": "Tuesday",
@@ -460,8 +426,7 @@
           "temperature_f": 55,
           "short_forecast": "Light Rain Likely",
           "wind": "7 to 15 mph S",
-          "precip_chance_pct": 72,
-          "is_daytime": true
+          "precip_chance_pct": 72
         },
         {
           "name": "Tuesday Night",
@@ -469,8 +434,7 @@
           "temperature_f": 32,
           "short_forecast": "Chance Light Rain then Chance Rain And Snow",
           "wind": "7 mph W",
-          "precip_chance_pct": 47,
-          "is_daytime": false
+          "precip_chance_pct": 47
         },
         {
           "name": "Wednesday",
@@ -478,8 +442,7 @@
           "temperature_f": 35,
           "short_forecast": "Chance Rain And Snow",
           "wind": "6 to 13 mph NW",
-          "precip_chance_pct": 43,
-          "is_daytime": true
+          "precip_chance_pct": 43
         },
         {
           "name": "Wednesday Night",
@@ -487,8 +450,7 @@
           "temperature_f": 19,
           "short_forecast": "Slight Chance Light Snow then Mostly Cloudy",
           "wind": "12 mph NW",
-          "precip_chance_pct": 18,
-          "is_daytime": false
+          "precip_chance_pct": 18
         },
         {
           "name": "Thursday",
@@ -496,8 +458,7 @@
           "temperature_f": 27,
           "short_forecast": "Partly Sunny",
           "wind": "3 to 9 mph W",
-          "precip_chance_pct": 6,
-          "is_daytime": true
+          "precip_chance_pct": 6
         },
         {
           "name": "Thursday Night",
@@ -505,8 +466,7 @@
           "temperature_f": 17,
           "short_forecast": "Partly Cloudy",
           "wind": "3 mph S",
-          "precip_chance_pct": 6,
-          "is_daytime": false
+          "precip_chance_pct": 6
         },
         {
           "name": "Friday",
@@ -514,8 +474,7 @@
           "temperature_f": 29,
           "short_forecast": "Partly Sunny then Slight Chance Light Snow",
           "wind": "3 mph E",
-          "precip_chance_pct": 15,
-          "is_daytime": true
+          "precip_chance_pct": 15
         },
         {
           "name": "Friday Night",
@@ -523,8 +482,7 @@
           "temperature_f": 20,
           "short_forecast": "Slight Chance Light Snow",
           "wind": "3 mph N",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         }
       ]
     },
@@ -534,37 +492,37 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 58,190",
-      "forecast_updated": null,
+      "forecast_updated": "2026-12-12T10:29:53+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-12T12:53:00+00:00",
-        "temperature_c": -1.1,
-        "temperature_f": 30.0,
-        "condition": "Cloudy",
-        "dew_point_c": -4.4,
-        "dew_point_f": 24.1,
-        "wind_speed_kmh": 20.52,
-        "wind_speed_mph": 12.8,
+        "observed_at": "2026-12-12T14:05:00+00:00",
+        "temperature_c": 0,
+        "temperature_f": 32.0,
+        "condition": "Mostly Cloudy",
+        "dew_point_c": -4,
+        "dew_point_f": 24.8,
+        "wind_speed_kmh": 20.376,
+        "wind_speed_mph": 12.7,
         "wind_direction_deg": 290,
         "wind_direction": "WNW",
-        "pressure_pa": 100980,
-        "pressure_inhg": 29.82,
-        "pressure_hpa": 1009.8,
-        "wind_chill_c": -6.688940152628334,
+        "pressure_pa": 101083.7,
+        "pressure_inhg": 29.85,
+        "pressure_hpa": 1010.8,
+        "wind_chill_c": -5.277876227941111,
         "heat_index_c": null,
-        "feels_like_c": -6.688940152628334,
-        "feels_like_f": 20.0,
-        "humidity_pct": 78.283528232184,
+        "feels_like_c": -5.277876227941111,
+        "feels_like_f": 22.5,
+        "humidity_pct": 74.5,
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 2.9,
         "note": "Nearest reporting station; same KFVE observation serves all four Maine towns."
       },
-      "today_high_f": 32,
-      "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 14,
       "tonight_short_forecast": "Partly Cloudy",
-      "today_high_low_note": "Checked 2026-12-12 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_f": 32,
+      "today_short_forecast": "Partly Sunny",
+      "today_high_low_note": "Checked 09:36 AM EST Dec 12; NWS forecast periods start at Today, so the current forecast values are the Today high and the Tonight low.",
       "periods": [
         {
           "name": "Today",
@@ -572,8 +530,7 @@
           "temperature_f": 32,
           "short_forecast": "Partly Sunny",
           "wind": "9 to 13 mph NW",
-          "precip_chance_pct": 9,
-          "is_daytime": true
+          "precip_chance_pct": 9
         },
         {
           "name": "Tonight",
@@ -581,8 +538,7 @@
           "temperature_f": 14,
           "short_forecast": "Partly Cloudy",
           "wind": "2 to 9 mph W",
-          "precip_chance_pct": 3,
-          "is_daytime": false
+          "precip_chance_pct": 3
         },
         {
           "name": "Sunday",
@@ -590,8 +546,7 @@
           "temperature_f": 31,
           "short_forecast": "Mostly Sunny",
           "wind": "1 to 8 mph S",
-          "precip_chance_pct": 0,
-          "is_daytime": true
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
@@ -599,8 +554,7 @@
           "temperature_f": 28,
           "short_forecast": "Mostly Cloudy then Chance Light Snow",
           "wind": "8 mph S",
-          "precip_chance_pct": 38,
-          "is_daytime": false
+          "precip_chance_pct": 38
         },
         {
           "name": "Monday",
@@ -608,8 +562,7 @@
           "temperature_f": 42,
           "short_forecast": "Light Rain Likely",
           "wind": "8 mph S",
-          "precip_chance_pct": 72,
-          "is_daytime": true
+          "precip_chance_pct": 72
         },
         {
           "name": "Monday Night",
@@ -617,8 +570,7 @@
           "temperature_f": 42,
           "short_forecast": "Light Rain",
           "wind": "8 to 16 mph S",
-          "precip_chance_pct": 88,
-          "is_daytime": false
+          "precip_chance_pct": 88
         },
         {
           "name": "Tuesday",
@@ -626,8 +578,7 @@
           "temperature_f": 54,
           "short_forecast": "Light Rain Likely",
           "wind": "9 to 16 mph S",
-          "precip_chance_pct": 66,
-          "is_daytime": true
+          "precip_chance_pct": 66
         },
         {
           "name": "Tuesday Night",
@@ -635,8 +586,7 @@
           "temperature_f": 31,
           "short_forecast": "Chance Light Rain then Chance Rain And Snow",
           "wind": "8 mph W",
-          "precip_chance_pct": 46,
-          "is_daytime": false
+          "precip_chance_pct": 46
         },
         {
           "name": "Wednesday",
@@ -644,8 +594,7 @@
           "temperature_f": 33,
           "short_forecast": "Chance Rain And Snow",
           "wind": "6 to 14 mph NW",
-          "precip_chance_pct": 42,
-          "is_daytime": true
+          "precip_chance_pct": 42
         },
         {
           "name": "Wednesday Night",
@@ -653,8 +602,7 @@
           "temperature_f": 18,
           "short_forecast": "Slight Chance Light Snow then Mostly Cloudy",
           "wind": "13 mph NW",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         },
         {
           "name": "Thursday",
@@ -662,8 +610,7 @@
           "temperature_f": 26,
           "short_forecast": "Partly Sunny",
           "wind": "3 to 9 mph W",
-          "precip_chance_pct": 5,
-          "is_daytime": true
+          "precip_chance_pct": 5
         },
         {
           "name": "Thursday Night",
@@ -671,8 +618,7 @@
           "temperature_f": 17,
           "short_forecast": "Partly Cloudy",
           "wind": "3 mph S",
-          "precip_chance_pct": 5,
-          "is_daytime": false
+          "precip_chance_pct": 5
         },
         {
           "name": "Friday",
@@ -680,8 +626,7 @@
           "temperature_f": 28,
           "short_forecast": "Partly Sunny then Slight Chance Light Snow",
           "wind": "5 mph SE",
-          "precip_chance_pct": 15,
-          "is_daytime": true
+          "precip_chance_pct": 15
         },
         {
           "name": "Friday Night",
@@ -689,8 +634,7 @@
           "temperature_f": 19,
           "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
           "wind": "5 mph N",
-          "precip_chance_pct": 17,
-          "is_daytime": false
+          "precip_chance_pct": 17
         }
       ]
     },
@@ -699,51 +643,51 @@
       "state": "New Brunswick",
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
-      "observed_at": "2026-12-12T09:45:00-04:00",
-      "observed_at_local": "2026-12-12T09:45 AST",
-      "temperature_c": 0.5,
-      "temperature_f": 32.9,
+      "observed_at": "2026-12-12T10:30:00-04:00",
+      "observed_at_local": "2026-12-12T10:30 AST",
+      "temperature_c": 0.8,
+      "temperature_f": 33.4,
       "feels_like_c": -3.3,
       "feels_like_f": 26.1,
       "condition": "Overcast",
       "weather_code": 3,
-      "dew_point_c": -2.1,
-      "dew_point_f": 28.2,
-      "wind_speed_kmh": 9.9,
-      "wind_speed_mph": 6.2,
-      "wind_direction_deg": 307,
+      "dew_point_c": -1.9,
+      "dew_point_f": 28.6,
+      "wind_speed_kmh": 11.7,
+      "wind_speed_mph": 7.3,
+      "wind_direction_deg": 306,
       "wind_direction": "NW",
-      "wind_gust_kmh": 31.7,
-      "wind_gust_mph": 19.7,
-      "pressure_hpa": 1012.6,
-      "pressure_inhg": 29.9,
-      "humidity_pct": 84,
+      "wind_gust_kmh": 36.4,
+      "wind_gust_mph": 22.6,
+      "pressure_hpa": 1011.6,
+      "pressure_inhg": 29.87,
+      "humidity_pct": 82,
       "precipitation_mm": 0.0,
-      "today_high_c": 1.7,
-      "today_high_f": 35.1,
-      "today_low_c": -1.5,
-      "today_low_f": 29.3,
+      "today_high_c": 1.8,
+      "today_high_f": 35.2,
+      "today_low_c": -1.7,
+      "today_low_f": 28.9,
       "today": "2026-12-12",
       "sunrise": "2026-12-12T08:11",
       "sunset": "2026-12-12T16:42",
       "daily": [
         {
           "date": "2026-12-12",
-          "high_c": 1.7,
-          "low_c": -1.5,
-          "high_f": 35.1,
-          "low_f": 29.3,
-          "weather_code": 71,
+          "high_c": 1.8,
+          "low_c": -1.7,
+          "high_f": 35.2,
+          "low_f": 28.9,
+          "weather_code": 3,
           "precip_prob_max_pct": 2,
-          "precip_mm": 0.1,
-          "snow_mm": 0.07
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
         },
         {
           "date": "2026-12-13",
-          "high_c": 0.6,
-          "low_c": -6.0,
-          "high_f": 33.1,
-          "low_f": 21.2,
+          "high_c": 1.1,
+          "low_c": -2.3,
+          "high_f": 34.0,
+          "low_f": 27.9,
           "weather_code": 3,
           "precip_prob_max_pct": 7,
           "precip_mm": 0.0,
@@ -752,13 +696,13 @@
         {
           "date": "2026-12-14",
           "high_c": 7.6,
-          "low_c": -0.0,
+          "low_c": 0.7,
           "high_f": 45.7,
-          "low_f": 32.0,
-          "weather_code": 71,
+          "low_f": 33.3,
+          "weather_code": 73,
           "precip_prob_max_pct": 92,
-          "precip_mm": 7.0,
-          "snow_mm": 0.07
+          "precip_mm": 8.53,
+          "snow_mm": 0.32
         },
         {
           "date": "2026-12-15",
@@ -811,40 +755,40 @@
       "state": "New Brunswick",
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
-      "observed_at": "2026-12-12T09:45:00-04:00",
-      "observed_at_local": "2026-12-12T09:45 AST",
-      "temperature_c": 0.1,
-      "temperature_f": 32.2,
-      "feels_like_c": -4.0,
-      "feels_like_f": 24.8,
+      "observed_at": "2026-12-12T10:30:00-04:00",
+      "observed_at_local": "2026-12-12T10:30 AST",
+      "temperature_c": 0.3,
+      "temperature_f": 32.5,
+      "feels_like_c": -4.1,
+      "feels_like_f": 24.6,
       "condition": "Overcast",
       "weather_code": 3,
-      "dew_point_c": -2.4,
-      "dew_point_f": 27.7,
-      "wind_speed_kmh": 11.4,
-      "wind_speed_mph": 7.1,
-      "wind_direction_deg": 301,
+      "dew_point_c": -2.6,
+      "dew_point_f": 27.3,
+      "wind_speed_kmh": 13.4,
+      "wind_speed_mph": 8.3,
+      "wind_direction_deg": 302,
       "wind_direction": "WNW",
-      "wind_gust_kmh": 31.0,
-      "wind_gust_mph": 19.3,
-      "pressure_hpa": 1012.6,
-      "pressure_inhg": 29.9,
-      "humidity_pct": 83,
+      "wind_gust_kmh": 36.0,
+      "wind_gust_mph": 22.4,
+      "pressure_hpa": 1011.7,
+      "pressure_inhg": 29.88,
+      "humidity_pct": 81,
       "precipitation_mm": 0.0,
-      "today_high_c": 1.3,
-      "today_high_f": 34.3,
-      "today_low_c": -2.1,
-      "today_low_f": 28.2,
+      "today_high_c": 1.6,
+      "today_high_f": 34.9,
+      "today_low_c": -2.3,
+      "today_low_f": 27.9,
       "today": "2026-12-12",
       "sunrise": "2026-12-12T08:10",
       "sunset": "2026-12-12T16:43",
       "daily": [
         {
           "date": "2026-12-12",
-          "high_c": 1.3,
-          "low_c": -2.1,
-          "high_f": 34.3,
-          "low_f": 28.2,
+          "high_c": 1.6,
+          "low_c": -2.3,
+          "high_f": 34.9,
+          "low_f": 27.9,
           "weather_code": 3,
           "precip_prob_max_pct": 3,
           "precip_mm": 0.0,
@@ -852,10 +796,10 @@
         },
         {
           "date": "2026-12-13",
-          "high_c": -0.1,
-          "low_c": -6.5,
-          "high_f": 31.8,
-          "low_f": 20.3,
+          "high_c": 0.4,
+          "low_c": -2.6,
+          "high_f": 32.7,
+          "low_f": 27.3,
           "weather_code": 3,
           "precip_prob_max_pct": 6,
           "precip_mm": 0.0,
@@ -864,13 +808,13 @@
         {
           "date": "2026-12-14",
           "high_c": 7.6,
-          "low_c": -0.5,
+          "low_c": 0.2,
           "high_f": 45.7,
-          "low_f": 31.1,
-          "weather_code": 53,
+          "low_f": 32.4,
+          "weather_code": 71,
           "precip_prob_max_pct": 89,
-          "precip_mm": 5.0,
-          "snow_mm": 0.0
+          "precip_mm": 6.45,
+          "snow_mm": 0.14
         },
         {
           "date": "2026-12-15",
@@ -923,40 +867,40 @@
       "state": "New Brunswick",
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
-      "observed_at": "2026-12-12T09:45:00-04:00",
-      "observed_at_local": "2026-12-12T09:45 AST",
-      "temperature_c": 0.4,
-      "temperature_f": 32.7,
-      "feels_like_c": -3.6,
-      "feels_like_f": 25.5,
-      "condition": "Overcast",
-      "weather_code": 3,
-      "dew_point_c": -2.2,
-      "dew_point_f": 28.0,
-      "wind_speed_kmh": 11.2,
-      "wind_speed_mph": 7.0,
-      "wind_direction_deg": 294,
+      "observed_at": "2026-12-12T10:30:00-04:00",
+      "observed_at_local": "2026-12-12T10:30 AST",
+      "temperature_c": 1.1,
+      "temperature_f": 34.0,
+      "feels_like_c": -3.2,
+      "feels_like_f": 26.2,
+      "condition": "Partly cloudy",
+      "weather_code": 2,
+      "dew_point_c": -2.1,
+      "dew_point_f": 28.2,
+      "wind_speed_kmh": 12.8,
+      "wind_speed_mph": 8.0,
+      "wind_direction_deg": 299,
       "wind_direction": "WNW",
-      "wind_gust_kmh": 33.1,
-      "wind_gust_mph": 20.6,
-      "pressure_hpa": 1012.8,
-      "pressure_inhg": 29.91,
-      "humidity_pct": 83,
+      "wind_gust_kmh": 37.4,
+      "wind_gust_mph": 23.2,
+      "pressure_hpa": 1011.9,
+      "pressure_inhg": 29.88,
+      "humidity_pct": 79,
       "precipitation_mm": 0.0,
-      "today_high_c": 1.9,
-      "today_high_f": 35.4,
-      "today_low_c": -1.7,
-      "today_low_f": 28.9,
+      "today_high_c": 2.2,
+      "today_high_f": 36.0,
+      "today_low_c": -2.0,
+      "today_low_f": 28.4,
       "today": "2026-12-12",
       "sunrise": "2026-12-12T08:11",
       "sunset": "2026-12-12T16:43",
       "daily": [
         {
           "date": "2026-12-12",
-          "high_c": 1.9,
-          "low_c": -1.7,
-          "high_f": 35.4,
-          "low_f": 28.9,
+          "high_c": 2.2,
+          "low_c": -2.0,
+          "high_f": 36.0,
+          "low_f": 28.4,
           "weather_code": 3,
           "precip_prob_max_pct": 3,
           "precip_mm": 0.0,
@@ -964,10 +908,10 @@
         },
         {
           "date": "2026-12-13",
-          "high_c": 0.4,
-          "low_c": -6.3,
-          "high_f": 32.7,
-          "low_f": 20.7,
+          "high_c": 1.0,
+          "low_c": -3.8,
+          "high_f": 33.8,
+          "low_f": 25.2,
           "weather_code": 3,
           "precip_prob_max_pct": 7,
           "precip_mm": 0.0,
@@ -976,13 +920,13 @@
         {
           "date": "2026-12-14",
           "high_c": 8.4,
-          "low_c": 0.0,
+          "low_c": 0.5,
           "high_f": 47.1,
-          "low_f": 32.0,
-          "weather_code": 71,
+          "low_f": 32.9,
+          "weather_code": 53,
           "precip_prob_max_pct": 92,
-          "precip_mm": 6.0,
-          "snow_mm": 0.07
+          "precip_mm": 6.72,
+          "snow_mm": 0.0
         },
         {
           "date": "2026-12-15",
@@ -1035,40 +979,40 @@
       "state": "New Brunswick",
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
-      "observed_at": "2026-12-12T09:45:00-04:00",
-      "observed_at_local": "2026-12-12T09:45 AST",
-      "temperature_c": 0.3,
-      "temperature_f": 32.5,
-      "feels_like_c": -3.7,
-      "feels_like_f": 25.3,
+      "observed_at": "2026-12-12T10:30:00-04:00",
+      "observed_at_local": "2026-12-12T10:30 AST",
+      "temperature_c": 0.7,
+      "temperature_f": 33.3,
+      "feels_like_c": -3.5,
+      "feels_like_f": 25.7,
       "condition": "Overcast",
       "weather_code": 3,
-      "dew_point_c": -2.0,
-      "dew_point_f": 28.4,
-      "wind_speed_kmh": 11.0,
-      "wind_speed_mph": 6.8,
-      "wind_direction_deg": 299,
+      "dew_point_c": -2.1,
+      "dew_point_f": 28.2,
+      "wind_speed_kmh": 12.1,
+      "wind_speed_mph": 7.5,
+      "wind_direction_deg": 300,
       "wind_direction": "WNW",
-      "wind_gust_kmh": 35.3,
-      "wind_gust_mph": 21.9,
-      "pressure_hpa": 1012.7,
-      "pressure_inhg": 29.91,
-      "humidity_pct": 85,
+      "wind_gust_kmh": 34.2,
+      "wind_gust_mph": 21.3,
+      "pressure_hpa": 1011.8,
+      "pressure_inhg": 29.88,
+      "humidity_pct": 82,
       "precipitation_mm": 0.0,
-      "today_high_c": 1.8,
-      "today_high_f": 35.2,
-      "today_low_c": -1.7,
-      "today_low_f": 28.9,
+      "today_high_c": 2.1,
+      "today_high_f": 35.8,
+      "today_low_c": -1.9,
+      "today_low_f": 28.6,
       "today": "2026-12-12",
       "sunrise": "2026-12-12T08:10",
       "sunset": "2026-12-12T16:43",
       "daily": [
         {
           "date": "2026-12-12",
-          "high_c": 1.8,
-          "low_c": -1.7,
-          "high_f": 35.2,
-          "low_f": 28.9,
+          "high_c": 2.1,
+          "low_c": -1.9,
+          "high_f": 35.8,
+          "low_f": 28.6,
           "weather_code": 3,
           "precip_prob_max_pct": 3,
           "precip_mm": 0.0,
@@ -1076,10 +1020,10 @@
         },
         {
           "date": "2026-12-13",
-          "high_c": 0.5,
-          "low_c": -5.4,
-          "high_f": 32.9,
-          "low_f": 22.3,
+          "high_c": 0.9,
+          "low_c": -3.5,
+          "high_f": 33.6,
+          "low_f": 25.7,
           "weather_code": 3,
           "precip_prob_max_pct": 7,
           "precip_mm": 0.0,
@@ -1088,13 +1032,13 @@
         {
           "date": "2026-12-14",
           "high_c": 8.8,
-          "low_c": 0.4,
+          "low_c": 0.6,
           "high_f": 47.8,
-          "low_f": 32.7,
-          "weather_code": 53,
+          "low_f": 33.1,
+          "weather_code": 71,
           "precip_prob_max_pct": 87,
-          "precip_mm": 4.7,
-          "snow_mm": 0.0
+          "precip_mm": 5.88,
+          "snow_mm": 0.14
         },
         {
           "date": "2026-12-15",
@@ -1176,7 +1120,7 @@
       "events": [],
       "source": "ECCC api.weather.gc.ca/collections/weather-alerts/items?bbox=-69.5,46.8,-67.5,47.6"
     },
-    "checked_at_utc": "2026-12-12T13:48:31Z"
+    "checked_at_utc": "2026-12-12T14:36:09Z"
   },
   "river": {
     "site": "01014000",
@@ -1189,8 +1133,8 @@
     "gage_height_observed_at": "2026-12-12T08:30:00.000-05:00"
   },
   "rainviewer": {
-    "latest_frame_unix": 1797082800,
-    "latest_frame_utc": "2026-12-12T13:40:00Z",
+    "latest_frame_unix": 1797085800,
+    "latest_frame_utc": "2026-12-12T14:30:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
