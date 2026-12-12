@@ -208,23 +208,58 @@
     if (toks && toks.length) return names[toks[toks.length - 1].replace(/\d/g, "")];
     return "—";
   }
+  /* NWS sometimes returns an observation whose parsed fields are all
+     null (qualityControl "Z") while the station's own rawMessage METAR
+     carries the values (Dec 12, 2026, 12:02 PM ET KFVE: temperature,
+     dewpoint, wind, pressure, humidity all null, METAR "31009KT ...
+     01/M04 A2988 RMK AO2 T00061044"). Parse the METAR as a fallback so
+     Maine panels never show "—" for a reporting station. These are the
+     station's reported values, not invented ones. */
+  function metarFallback(p) {
+    var raw = p.rawMessage || "", body = raw.split(" RMK")[0], out = {};
+    var w = body.match(/\b(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/);
+    if (w) { out.windDirDeg = w[1] === "VRB" ? null : +w[1]; out.windMph = +w[2] * 1.15078; out.gustMph = w[3] ? +w[3] * 1.15078 : null; }
+    var td = body.match(/\b(M?\d{2})\/(M?\d{2})\b/);
+    if (td) { out.tempC = (td[1][0] === "M" ? -1 : 1) * +td[1].replace("M", ""); out.dewC = (td[2][0] === "M" ? -1 : 1) * +td[2].replace("M", ""); }
+    var tg = raw.match(/\bT([01]\d{3})([01]\d{3})\b/); /* precise temp/dewpoint, tenths °C */
+    if (tg) { out.tempC = (tg[1][0] === "1" ? -1 : 1) * +tg[1].slice(1) / 10; out.dewC = (tg[2][0] === "1" ? -1 : 1) * +tg[2].slice(1) / 10; }
+    var alt = body.match(/\bA(\d{4})\b/);
+    if (alt) out.pressureInHg = +alt[1] / 100;
+    return out;
+  }
   function normCurrentNWS(res, town) {
-    var p = res.obs;
+    var p = res.obs, m = metarFallback(p);
+    var tempC = p.temperature.value != null ? p.temperature.value : (m.tempC != null ? m.tempC : null);
+    var dewC = p.dewpoint && p.dewpoint.value != null ? p.dewpoint.value : (m.dewC != null ? m.dewC : null);
+    var windMph = p.windSpeed.value != null ? kmhToMph(p.windSpeed.value) : (m.windMph != null ? m.windMph : null);
+    var tempF = cToF(tempC);
+    var feelsF = p.windChill && p.windChill.value != null ? cToF(p.windChill.value)
+      : (p.heatIndex && p.heatIndex.value != null ? cToF(p.heatIndex.value)
+      : (tempF != null && tempF <= 50 && windMph != null && windMph > 3
+          ? 35.74 + 0.6215 * tempF - 35.75 * Math.pow(windMph, 0.16) + 0.4275 * tempF * Math.pow(windMph, 0.16) /* NWS wind-chill formula */
+          : tempF)); /* calm/mild: feels-like is the actual temperature, not "—" */
+    var humidity = p.relativeHumidity.value;
+    if (humidity == null && tempC != null && dewC != null) {
+      var es = function (t) { return Math.exp(17.625 * t / (243.04 + t)); }; /* Magnus */
+      humidity = 100 * es(dewC) / es(tempC);
+    }
+    var usedMetar = p.temperature.value == null && m.tempC != null;
     return {
-      tempF: cToF(p.temperature.value), feelsF: p.windChill && p.windChill.value != null ? cToF(p.windChill.value) : (p.heatIndex && p.heatIndex.value != null ? cToF(p.heatIndex.value) : cToF(p.temperature.value)), /* calm/mild: NWS sends neither windChill nor heatIndex — feels-like is the actual temperature, not "—" */
-      dewF: p.dewpoint ? cToF(p.dewpoint.value) : null,
-      pressureInHg: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 3386.39 : null,
-      pressureHpa: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 100 : null,
-      cond: nwsCond(p), windDir: dirName(p.windDirection.value),
-      windMph: p.windSpeed.value == null ? null : kmhToMph(p.windSpeed.value),
-      gustMph: p.windGust && p.windGust.value != null ? kmhToMph(p.windGust.value) : null,
-      humidity: p.relativeHumidity.value, precipIn: null,
+      tempF: tempF, feelsF: feelsF,
+      dewF: cToF(dewC),
+      pressureInHg: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 3386.39 : (m.pressureInHg != null ? m.pressureInHg : null),
+      pressureHpa: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 100 : (m.pressureInHg != null ? m.pressureInHg * 33.8639 : null),
+      cond: nwsCond(p), windDir: dirName(p.windDirection.value != null ? p.windDirection.value : m.windDirDeg),
+      windMph: windMph,
+      gustMph: p.windGust && p.windGust.value != null ? kmhToMph(p.windGust.value) : (m.gustMph != null ? m.gustMph : null),
+      humidity: humidity, precipIn: null,
       observed: p.timestamp,
       station: res.station,
       stationDistMi: Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10,
       source: "National Weather Service observation, station " + res.station + " (Northern Aroostook Regional Airport, Frenchville) — " +
         Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10 + " mi from " + town.name +
-        ". The same KFVE observation is the nearest station for all four Maine towns."
+        ". The same KFVE observation is the nearest station for all four Maine towns." +
+        (usedMetar ? " NWS returned this observation's parsed fields as null, so values are read from the station's own METAR report (" + (p.rawMessage || "") + ")." : "")
     };
   }
   function normCurrentOM(d, town) {
