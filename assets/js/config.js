@@ -49,7 +49,7 @@ window.AW = {
   NWS_ALERTS_ME: "https://api.weather.gov/alerts/active?area=ME",
   NWS_ZFP_CAR: "https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0",
   USGS_GAUGE: { site: "01014000", name: "St. John River below Fish River, near Fort Kent, Maine",
-    ivUrl: "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060",
+    ivUrl: "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060&period=P1D",
     pageUrl: "https://waterdata.usgs.gov/monitoring-location/01014000/" },
   /* Weekly broadcast — historical / configurable schedule, not a permanent
      promise. Broadcasts are Saturdays at 8:30 PM ET, covering Sun–Sat.

@@ -33,8 +33,10 @@
     var out = {};
     series.forEach(function (t) {
       var name = t.variable.variableName || "";
-      var v = (t.values[0].value || [])[0];
+      var vals = t.values[0].value || [];
+      var v = vals[vals.length - 1];
       if (!v) return;
+      v._first = vals[0];
       if (name.indexOf("Gage height") !== -1) out.height = v;
       if (name.indexOf("Streamflow") !== -1) out.flow = v;
     });
@@ -49,9 +51,16 @@
       var m = Math.max(0, Math.round((Date.now() - new Date(v.dateTime).getTime()) / 60000));
       return m > 60 ? ' <span class="stale-badge">STALE — last updated ' + ageText(v.dateTime) + "</span>" : "";
     }
+    function trend(v, unit, digits) {
+      if (!v || !v._first || v._first === v) return "";
+      var diff = Number(v.value) - Number(v._first.value);
+      if (isNaN(diff)) return "";
+      var arrow = diff > 0 ? "rising" : (diff < 0 ? "falling" : "steady");
+      return "<br>24-hour trend: " + arrow + " (" + (diff > 0 ? "+" : "") + diff.toFixed(digits) + " " + unit + " since " + fmt(v._first.dateTime) + " ET)";
+    }
     var html =
-      '<article class="gauge-card"><span class="lbl">Gage height</span><div class="big">' + (h ? h.value + " ft" : "—") + '</div><p class="data-note">' + (h ? "Observed " + fmt(h.dateTime) + " ET (" + ageText(h.dateTime) + ")" + staleFor(h) : "No current reading") + '</p></article>' +
-      '<article class="gauge-card"><span class="lbl">Discharge (streamflow)</span><div class="big">' + (f ? Number(f.value).toLocaleString("en-US") + " ft&sup3;/s" : "—") + '</div><p class="data-note">' + (f ? "Observed " + fmt(f.dateTime) + " ET (" + ageText(f.dateTime) + ")" + staleFor(f) : "No current reading") + '</p></article>' +
+      '<article class="gauge-card"><span class="lbl">Gage height</span><div class="big">' + (h ? h.value + " ft" : "—") + '</div><p class="data-note">' + (h ? "Observed " + fmt(h.dateTime) + " ET (" + ageText(h.dateTime) + ")" + staleFor(h) + trend(h, "ft", 2) : "No current reading") + '</p></article>' +
+      '<article class="gauge-card"><span class="lbl">Discharge (streamflow)</span><div class="big">' + (f ? Number(f.value).toLocaleString("en-US") + " ft&sup3;/s" : "—") + '</div><p class="data-note">' + (f ? "Observed " + fmt(f.dateTime) + " ET (" + ageText(f.dateTime) + ")" + staleFor(f) + trend(f, "ft&sup3;/s", 0) : "No current reading") + '</p></article>' +
       '<article class="gauge-card"><span class="lbl">Gauge</span><div class="big" style="font-size:18px;line-height:1.4">' + g.name + '</div><p class="data-note">USGS site ' + g.site + ' &middot; <a href="' + g.pageUrl + '" target="_blank" rel="noopener">Gauge page &nearr;</a><br>Values are provisional USGS data, subject to revision. Re-checked every 10 minutes while this page is open.</p></article>';
     cards.innerHTML = html;
     lastGoodHtml = html; lastGoodAt = new Date().toISOString();
