@@ -525,6 +525,7 @@
       "</td><td>" + windHtml(c) + "</td><td>" + pressureHtml(c) + "</td></tr></tbody></table>" +
       '<p class="bc-obs">Observed ' + fmtTime(c.observed, tzOf(t)) + " " + tzLabel(t) + " (" + ageText(c.observed) + ")" + stale +
       " &middot; Source: " + c.source +
+      (t.officialUrl ? ' &middot; <a href="' + t.officialUrl + '" target="_blank" rel="noopener">' + t.officialLabel + ' &nearr;</a>' : "") +
       (t.eccc ? ' &middot; <a href="' + t.eccc + '" target="_blank" rel="noopener">Official ECCC forecast &nearr;</a>' : "") +
       (t.wxcom ? ' &middot; <a href="' + t.wxcom + '" target="_blank" rel="noopener">weather.com 10-day &nearr;</a>' : "") + '</p>';
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
