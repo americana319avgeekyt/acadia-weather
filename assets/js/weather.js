@@ -490,7 +490,7 @@
     var coldest = days.reduce(function (a, b) { return b.high < a.high ? b : a; });
     var wettest = days.reduce(function (a, b) { return (b.pop || 0) > (a.pop || 0) ? b : a; });
     var rainDays = days.filter(function (x) { return (x.pop || 0) >= 50; });
-    titleEl.textContent = "ACADIA WEATHER OUTLOOK: " + (rainDays.length ? "Rain " + dayLabel(rainDays[0], m.town) + " (" + rainDays[0].high + "°F), then colder" : "Cold and mainly dry ahead");
+    titleEl.textContent = "VALLEY OUTLOOK: " + (rainDays.length ? "Rain " + dayLabel(rainDays[0], m.town) + " (" + rainDays[0].high + "°F), then colder" : "Cold and mainly dry ahead");
     bodyEl.textContent = "Warmest day in the live 7-day forecast is " + dayLabel(warmest, m.town) + " at " + warmest.high + "°F in Madawaska (" + warmest.cond + ", " + (warmest.pop == null ? "no precip chance given" : warmest.pop + "% precip") + "). " +
       (rainDays.length ? "Rain is expected " + rainDays.map(function (x) { return dayLabel(x, m.town); }).join(" and ") + ". " : "No day in the next 7 reaches a 50% precipitation chance. ") +
       "Coldest day is " + dayLabel(coldest, m.town) + " at " + coldest.high + "°F. Edmundston (Open-Meteo) peaks at " + Math.max.apply(null, e.daily.map(function (x) { return x.high; })) + "°F in the same period. Full day-by-day detail is on the Forecasts and Weekly Outlook pages — both built from the same live feeds.";
