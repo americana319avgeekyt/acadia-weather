@@ -146,6 +146,35 @@
 
   /* --- Fetchers --- */
   function nwsCurrent(town) {
+    /* Pinned local stations (Owen, Dec 13, 2026): Estcourt Station uses
+       ESCM1 (Estcourt Station 4ESE MAWS, HADS) and Clayton Lake uses
+       K40B (Clayton Lake TG, NonFedAWOS) — their own stations, not a
+       distant airport. ESCM1 sometimes reports no temperature in the
+       NWS feed; then fall back to the named fallback station and say
+       so, rather than showing a blank. */
+    if (town.station) {
+      return fetchJSON("https://api.weather.gov/stations/" + town.station + "/observations/latest")
+        .then(function (o) {
+          var p = o.properties;
+          if (p.temperature && p.temperature.value != null) {
+            return { obs: p, station: town.station, stationName: town.stationName };
+          }
+          if (!town.fallbackStation) return { obs: p, station: town.station, stationName: town.stationName };
+          return fetchJSON("https://api.weather.gov/stations/" + town.fallbackStation + "/observations/latest")
+            .then(function (o2) {
+              return { obs: o2.properties, station: town.fallbackStation, stationName: town.fallbackName,
+                       fellBackFrom: town.station + " (" + town.stationName + ") reported no temperature in its latest NWS observation" };
+            });
+        })
+        .catch(function () {
+          if (!town.fallbackStation) throw new Error("station feed failed");
+          return fetchJSON("https://api.weather.gov/stations/" + town.fallbackStation + "/observations/latest")
+            .then(function (o2) {
+              return { obs: o2.properties, station: town.fallbackStation, stationName: town.fallbackName,
+                       fellBackFrom: town.station + " (" + town.stationName + ") feed did not respond" };
+            });
+        });
+    }
     return fetchJSON("https://api.weather.gov/points/" + town.lat + "," + town.lon)
       .then(function (pt) { return fetchJSON(pt.properties.observationStations); })
       .then(function (st) {
@@ -256,9 +285,11 @@
       observed: p.timestamp,
       station: res.station,
       stationDistMi: Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10,
-      source: "National Weather Service observation, station " + res.station + " (Northern Aroostook Regional Airport, Frenchville) — " +
-        Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10 + " mi from " + town.name +
-        ". The same KFVE observation is the nearest station for all four Maine towns." +
+      source: "National Weather Service observation, station " + res.station +
+        (res.stationName ? " (" + res.stationName + ")" : " (Northern Aroostook Regional Airport, Frenchville) — " +
+          Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10 + " mi from " + town.name +
+          ". The same KFVE observation is the nearest station for the four valley Maine towns") + "." +
+        (res.fellBackFrom ? " Note: " + res.fellBackFrom + ", so this fallback station is shown instead — it is not a " + town.name + " reading." : "") +
         (usedMetar ? " NWS returned this observation's parsed fields as null, so values are read from the station's own METAR report (" + (p.rawMessage || "") + ")." : "")
     };
   }
