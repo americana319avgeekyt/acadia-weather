@@ -465,7 +465,6 @@
           b.querySelector(".tc-cond").textContent = d.current.cond;
           if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
           updateDewPanels();
-          renderLeadStory();
           renderWeeklyPreview();
           renderAstroAll(document.getElementById("astro-all"), AW.TOWNS.map(function (t) { return stripData[t.id]; }).filter(Boolean));
         }).catch(function () {
@@ -478,24 +477,9 @@
 
   /* --- Lead story + weekly preview, derived from the LIVE forecast --- */
   function dayLabel(d, town) { return fmtDay(d.date, tzOf(town)); }
-  function renderLeadStory() {
-    var titleEl = document.getElementById("lead-title");
-    var bodyEl = document.getElementById("lead-body");
-    var updEl = document.getElementById("lead-updated");
-    if (!titleEl || !bodyEl) return;
-    var m = stripData.madawaska, e = stripData.edmundston;
-    if (!m || !e) return;
-    var days = m.daily;
-    var warmest = days.reduce(function (a, b) { return b.high > a.high ? b : a; });
-    var coldest = days.reduce(function (a, b) { return b.high < a.high ? b : a; });
-    var wettest = days.reduce(function (a, b) { return (b.pop || 0) > (a.pop || 0) ? b : a; });
-    var rainDays = days.filter(function (x) { return (x.pop || 0) >= 50; });
-    titleEl.textContent = "VALLEY OUTLOOK: " + (rainDays.length ? "Rain " + dayLabel(rainDays[0], m.town) + " (" + rainDays[0].high + "°F), then colder" : "Cold and mainly dry ahead");
-    bodyEl.textContent = "Warmest day in the live 7-day forecast is " + dayLabel(warmest, m.town) + " at " + warmest.high + "°F in Madawaska (" + warmest.cond + ", " + (warmest.pop == null ? "no precip chance given" : warmest.pop + "% precip") + "). " +
-      (rainDays.length ? "Rain is expected " + rainDays.map(function (x) { return dayLabel(x, m.town); }).join(" and ") + ". " : "No day in the next 7 reaches a 50% precipitation chance. ") +
-      "Coldest day is " + dayLabel(coldest, m.town) + " at " + coldest.high + "°F. Edmundston (Open-Meteo) peaks at " + Math.max.apply(null, e.daily.map(function (x) { return x.high; })) + "°F in the same period. Full day-by-day detail is on the Forecasts and Weekly Outlook pages — both built from the same live feeds.";
-    if (updEl) updEl.textContent = "Derived live from the NWS 7-day forecast for Madawaska (issued " + fmtTime(m.issuedAt, "America/New_York") + " ET) and the Open-Meteo 7-day for Edmundston. Updated when this page loads and every 30 minutes — it is never a stored headline.";
-  }
+  /* Valley Outlook is the dated Acadia Weather Outlook (CFWF format,
+     Meteorologist Jarvis, updated daily 8 PM ET) written into index.html
+     between VALLEY-OUTLOOK markers — JS must not overwrite it. */
   function renderWeeklyPreview() {
     var el = document.getElementById("weekly-preview-live");
     if (!el) return;
@@ -657,7 +641,7 @@
       /* Refresh the strip + panels in the background, keeping last good. */
       AW.TOWNS.forEach(function (t) {
         loadTown(t, true).then(function (d) {
-          stripData[t.id] = d; updateDewPanels(); renderLeadStory(); renderWeeklyPreview();
+          stripData[t.id] = d; updateDewPanels(); renderWeeklyPreview();
           document.querySelectorAll('.town-chip[data-town="' + t.id + '"] .tc-temp').forEach(function (el) { el.innerHTML = tempHtml(d.current.tempF); });
           document.querySelectorAll('.town-chip[data-town="' + t.id + '"] .tc-cond').forEach(function (el) { el.textContent = d.current.cond; });
         }).catch(function () {});
