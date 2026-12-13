@@ -26,16 +26,52 @@ to load. The logo is a local file — it is not hotlinked from anywhere.
 - **New Brunswick, Canada:** Edmundston, Rivière-Verte, Baker Brook,
   Sainte-Anne-de-Madawaska
 - **Features:** Saint John River (Fleuve Saint-Jean), Long Lake,
-  Québec border region
+  Saint Agatha, Québec border region
 
 Sainte-Anne-de-Madawaska is in New Brunswick; Madawaska is in Maine.
 
 ## History
 
 Cyr Family Weather Forecast (CFWF) → Owen Weather Service (OWS) →
-**Acadia Weather**. CFWF and OWS are historical identities only. The current
+**Acadia Weather**.
+
+**Official merger, effective December 12, 2026:** Baby Delta Weather
+Service (BDWS) joins CFWF, and CFWF subsequently merges into Acadia
+Weather. Acadia Weather is the unified regional weather organization,
+inheriting CFWF's forecasting traditions, writing style, and source
+register, while incorporating BDWS's operations and identity. BDWS's
+historical identity and weather-project material are preserved in the
+organizational family; its former independent identity is not to be
+confused with the main Acadia Weather regional forecasting operation.
+Full text: `ACADIA-WEATHER-MERGER-AND-STYLE.md` in this repo.
+
+CFWF, BDWS, and OWS are historical identities only. The current
 name is exactly **Acadia Weather** — never "Acadia Weather Service", "AWS",
-or "Acadia Weather Network".
+or "Acadia Weather Network". Tagline: "CFWF's legacy. BDWS's integration.
+Acadia Weather's future."
+
+## Forecasting style & source register (Dec 12, 2026)
+
+Acadia Weather MUST preserve the original CFWF writing style:
+professional and meteorological; detailed but understandable; organized
+into clearly labeled forecast periods; complete descriptive paragraphs
+supplemented with specific meteorological bullet points; temperatures in
+both °F and °C. Avoid overly casual language, unnecessary emojis, and
+excessively shortened forecasts. Standard forecast format, standards
+(time zones EDT/EST Maine, ADT/AST New Brunswick; wind gusts; precipitation
+timing/type; hazards; forecast vs. observed; never issue an official
+government warning for NWS/ECCC; flag uncertainty/disagreement; correct
+geographic forecast per community) and the worked example are in
+`ACADIA-WEATHER-MERGER-AND-STYLE.md`.
+
+Official source register — Maine, USA: 1. National Weather Service (NWS)
+– Caribou, 2. WeatherUSA, 3. WAGM, 4. The Weather Channel. New Brunswick,
+Canada: 1. Environment and Climate Change Canada (ECCC), 2. AccuWeather,
+3. The Weather Channel. Government agencies (NWS, ECCC) are the primary
+authorities for official watches, warnings, and advisories; commercial
+services and local media supplement. Never invent observations, forecasts,
+warnings, or source information. Note: the Weather Channel Morning Brief
+email set to East Side, RI is still never a source for local numbers.
 
 ## Pages
 
@@ -47,7 +83,7 @@ or "Acadia Weather Network".
 | `radar.html` | Acadia Weather Radar — animated RainViewer primary (play/pause, frame scrubber, speed, frame timestamps) + ECCC GeoMet composite as second source, valley-only view |
 | `alerts.html` | Live NWS alerts (area + zone + per-town point queries, de-duplicated, each labelled with its query) + live ECCC weather-alerts for the NB towns |
 | `river.html` | Live USGS Saint John River gauge + flood-alert status |
-| `cameras.html` | 3 live external cameras (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska) + 1 planned Long Lake slot, no fake feeds |
+| `cameras.html` | 3 live external cameras (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska) + 1 planned Long Lake, Saint Agatha slot, no fake feeds |
 | `about.html` | History, official logo, coverage, broadcast schedule, full data-source table |
 
 ## Data sources — connected vs. link-only
@@ -104,8 +140,8 @@ Fixes in this rebuild (verified Dec 10, 2026, ~4:00 PM ET):
 - **Radar products:** only the verified RainViewer and GeoMet composites
   are shown. NWS RIDGE2 / NEXRAD KCBW products are linked, not embedded
   as live layers (no working KCBW tile URL was verified for a static page).
-- **Cameras:** 3 live external cameras are linked (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska); they are hosted by their owners, not embedded here. Long Lake is still a planned slot only.
-- **Long Lake:** no verified live gauge is connected; no level is shown.
+- **Cameras:** 3 live external cameras are linked (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska); they are hosted by their owners, not embedded here. Long Lake, Saint Agatha is still a planned slot only.
+- **Long Lake, Saint Agatha:** no verified live gauge is connected; no level is shown.
 - **Weekly Outlook pages are archived snapshots** (Dec 6–19 and Nov 29–Dec 5,
   2026), date-stamped as such. Dec 6–9 have already happened; the Dec 6–19
   pack is the forecast as pulled Dec 4 and Dec 9, not a live recheck. Live
