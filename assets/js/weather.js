@@ -156,8 +156,25 @@
       /* Always this station (Owen, Dec 13, 2026: "Use that always").
          No fallback substitute — if ESCM1/K40B reports no temperature,
          the panel shows no temperature rather than another town's. */
-      return fetchJSON("https://api.weather.gov/stations/" + town.station + "/observations/latest")
-        .then(function (o) { return { obs: o.properties, station: town.station, stationName: town.stationName }; });
+      /* ESCM1 often reports dewpoint/wind with temperature blank in
+         the newest observation (Dec 13, 2026: no temperature since
+         3:07 AM ET). Use the station's most recent observation that
+         actually reports a temperature, with its real observed time
+         and STALE badge — still ESCM1/K40B always, never a substitute
+         town, and never presented as fresher than it is. */
+      return fetchJSON("https://api.weather.gov/stations/" + town.station + "/observations?limit=50")
+        .then(function (o) {
+          var feats = o.features || [];
+          var pick = null;
+          for (var i = 0; i < feats.length; i++) {
+            var pr = feats[i].properties;
+            if (pr.temperature && pr.temperature.value != null) { pick = pr; break; }
+          }
+          if (!pick && feats.length) pick = feats[0].properties;
+          return { obs: pick, station: town.station, stationName: town.stationName,
+                   lastTempNote: pick && feats.length && pick.timestamp !== feats[0].properties.timestamp
+                     ? " Latest temperature this station reported; newer observations from it had no temperature." : "" };
+        });
     }
     return fetchJSON("https://api.weather.gov/points/" + town.lat + "," + town.lon)
       .then(function (pt) { return fetchJSON(pt.properties.observationStations); })
@@ -273,7 +290,7 @@
         (res.stationName ? " (" + res.stationName + ")" : " (Northern Aroostook Regional Airport, Frenchville) — " +
           Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10 + " mi from " + town.name +
           ". The same KFVE observation is the nearest station for the four valley Maine towns") + "." +
-"" +
+(res.lastTempNote || "") +
         (usedMetar ? " NWS returned this observation's parsed fields as null, so values are read from the station's own METAR report (" + (p.rawMessage || "") + ")." : "")
     };
   }
