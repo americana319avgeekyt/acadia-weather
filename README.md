@@ -77,6 +77,7 @@ email set to East Side, RI is still never a source for local numbers.
 
 | Page | What it does |
 |---|---|
+| `daily.html` | Daily forecast bulletin in CFWF style, from Meteorologist Jarvis — generated and published every evening at 8:00 PM ET for the next day; bulletin HTML lives between `DAILY-BULLETIN-START/END` markers, homepage summary panel between `DAILY-PANEL-START/END` markers in `index.html` |
 | `index.html` | Lead story, live alert banner, 8-town temperature strip, big current block with Details table, Hourly / 3-Day / 7-Day / Weekend tabs, hourly table, Astronomy, panels grid, weekly preview, coverage map |
 | `forecast.html` | Town strip + big current block + the same tabs, full 7-day + hourly (with dew point), Astronomy |
 | `weekly.html` | Weekly Outlook: the current week is GENERATED LIVE from the NWS + Open-Meteo 7-day feeds on every page load (10 sections), with a dated Dec 10, 2026 fresh-check correction note. Below it, the combined Dec 6–19, 2026 archive (14 days: Week 1 issued Dec 4, broadcast Dec 5; Week 2 pulled Dec 9, broadcast Dec 12) + archive week Nov 29–Dec 5, 2026, clearly date-stamped. Data only — no broadcast script, no video. |
