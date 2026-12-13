@@ -434,7 +434,7 @@
       var a = d.astro;
       return "<tr><td><strong>" + d.town.name + "</strong></td><td>" + (a ? fmtTimeShort(a.sunrise, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? fmtTimeShort(a.sunset, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? dayLengthHtml(a.dayLengthSec) : "—") + "</td></tr>";
     }).join("");
-    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all eight towns</caption>' +
+    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all ten communities</caption>' +
       "<thead><tr><th>Town</th><th>Sunrise</th><th>Sunset</th><th>Day length</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
       '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine, AST for New Brunswick). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
   }
@@ -502,7 +502,7 @@
     var c = d.current, t = d.town;
     var stale = staleBadge(c.observed, 90);
     bigEl.innerHTML =
-      '<div class="bc-head"><h2>' + t.name + ", " + t.state + '</h2><span class="status-pill"><span class="live-dot"></span> ' + (t.source === "nws" ? "NWS" : "OPEN-METEO") + "</span></div>" +
+      '<div class="bc-head"><h2>' + t.name + ", " + t.state + '</h2><span class="status-pill"><span class="live-dot"></span> ' + (t.dual ? "NWS + ECCC" : (t.source === "nws" ? "NWS" : "OPEN-METEO")) + "</span></div>" +
       '<div class="bc-temp">' + tempHtml(c.tempF) + ' <small>feels ' + tempHtml(c.feelsF) + "</small></div>" +
       '<div class="bc-cond">' + c.cond + (stale ? "<br>" + stale : "") + "</div>" +
       '<table class="details-table"><caption style="display:none">Current details</caption><thead><tr><th>Dewpoint</th><th>Humidity</th><th>Feels like</th><th>Wind</th><th>Pressure</th></tr></thead>' +
@@ -510,8 +510,8 @@
       "</td><td>" + windHtml(c) + "</td><td>" + pressureHtml(c) + "</td></tr></tbody></table>" +
       '<p class="bc-obs">Observed ' + fmtTime(c.observed, tzOf(t)) + " " + tzLabel(t) + " (" + ageText(c.observed) + ")" + stale +
       " &middot; Source: " + c.source +
-      (t.source === "openmeteo" ? ' &middot; <a href="' + t.eccc + '" target="_blank" rel="noopener">Official ECCC forecast &nearr;</a>' : "") +
-      ' &middot; <a href="' + t.wxcom + '" target="_blank" rel="noopener">weather.com 10-day &nearr;</a></p>';
+      (t.eccc ? ' &middot; <a href="' + t.eccc + '" target="_blank" rel="noopener">Official ECCC forecast &nearr;</a>' : "") +
+      (t.wxcom ? ' &middot; <a href="' + t.wxcom + '" target="_blank" rel="noopener">weather.com 10-day &nearr;</a>' : "") + '</p>';
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
   }
   function renderAstro(d) {

@@ -12,6 +12,10 @@ window.AW = {
       wxcom: "https://weather.com/us/me/city/grand-isle/tenday" },
     { id: "st-agatha",  name: "St. Agatha", state: "Maine", country: "USA",   lat: 47.2436, lon: -68.3153, source: "nws",
       wxcom: "https://weather.com/us/maine/city/st-agatha/tenday" },
+    { id: "estcourt-station", name: "Estcourt Station", state: "Maine", country: "USA", lat: 47.4561, lon: -69.2275, source: "nws", dual: true,
+      eccc: "https://weather.gc.ca/en/location/index.html?coords=47.456,-69.228" },
+    { id: "clayton-lake", name: "Clayton Lake", state: "Maine", country: "USA", lat: 46.6108, lon: -69.5222, source: "nws", dual: true,
+      eccc: "https://weather.gc.ca/en/location/index.html?coords=46.611,-69.522" },
     { id: "edmundston", name: "Edmundston", state: "New Brunswick", country: "Canada", lat: 47.3737, lon: -68.3251, source: "openmeteo",
       wxcom: "https://weather.com/ca/nb/city/edmundston/tenday",
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.364,-68.336" },
@@ -27,7 +31,7 @@ window.AW = {
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.249%2C-68.023&wbdisable=true" }
   ],
   LONG_LAKE: { lat: 47.194, lon: -68.25 },
-  VALLEY_BOUNDS: [[46.35, -69.35], [47.15, -67.35]],
+  VALLEY_BOUNDS: [[46.35, -69.75], [47.60, -67.35]],
   RIVER_POINTS: [[47.40, -68.40], [47.37, -68.34], [47.35, -68.29], [47.33, -68.24], [47.30, -68.19], [47.28, -68.14]],
   GEOMET_URL: "https://geo.weather.gc.ca/geomet",
   GEOMET_LAYER: "RADAR_1KM_RRAI",
@@ -45,7 +49,7 @@ window.AW = {
      publication_datetime, expiration_datetime, event_end_datetime,
      alert_text_en. No key. */
   ECCC_ALERTS: "https://api.weather.gc.ca/collections/weather-alerts/items",
-  ECCC_ALERTS_BBOX: "-69.5,46.8,-67.5,47.6", /* valley: all 8 towns + Long Lake, Saint Agatha */
+  ECCC_ALERTS_BBOX: "-69.8,46.4,-67.5,47.6", /* coverage: all 10 communities + Long Lake, Saint Agatha (expanded Dec 13, 2026 for Estcourt Station + Clayton Lake) */
   NWS_ALERTS_ME: "https://api.weather.gov/alerts/active?area=ME",
   NWS_ZFP_CAR: "https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0",
   USGS_GAUGE: { site: "01014000", name: "St. John River below Fish River, near Fort Kent, Maine",
@@ -74,5 +78,5 @@ window.AW = {
      inside Acadia Weather territory. A Maine-wide alert is never presented
      as affecting every community. */
   TERRITORY_WORDS: ["madawaska", "frenchville", "grand isle", "st. agatha", "st agatha",
-    "aroostook", "northwest aroostook", "northeast aroostook", "fort kent"]
+    "aroostook", "northwest aroostook", "northeast aroostook", "fort kent", "estcourt", "clayton lake"]
 };
