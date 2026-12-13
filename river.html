@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243b">
-<meta name="description" content="Live Saint John River gauge readings from USGS, flood-alert status, and authoritative monitoring links. No invented levels.">
+<meta name="description" content="Live Saint John River gauge readings from USGS, Long Lake, Saint Agatha satellite lake level, flood-alert status, and authoritative monitoring links. No invented levels.">
 <title>River Monitoring | Acadia Weather</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -31,7 +31,7 @@
   <p class="section-intro">Water-level information for the Saint John River (Fleuve Saint-Jean) and Long Lake in the Upper Saint John Valley. <strong>No river levels are invented here.</strong> The reading below is the live USGS gauge near Fort Kent; if the feed fails, no level is shown at all.</p>
   <h2>Live gauge &mdash; Saint John River</h2>
   <div id="gauge-cards"><p class="loading">Loading the latest USGS gauge reading&hellip;</p></div>
-  <p class="data-note">Gauge 01014000 — St. John River below Fish River, near Fort Kent, Maine. This is the nearest verified live USGS gauge on the Saint John River upstream of Madawaska. Values are provisional and subject to USGS revision. There is no verified live USGS gauge on Long Lake; Long Lake levels are not shown rather than estimated.</p>
+  <p class="data-note">Gauge 01014000 — St. John River below Fish River, near Fort Kent, Maine. This is the nearest verified live USGS gauge on the Saint John River upstream of Madawaska. Values are provisional and subject to USGS revision. Long Lake, Saint Agatha has no public dock or dam gauge; its level below is NASA SWOT satellite altimetry, dated by satellite pass &mdash; never presented as a live gauge reading.</p>
   <div id="flood-status"><p class="loading">Checking flood-related alerts&hellip;</p></div>
   <h2 style="margin-top:36px">How to read the gauge</h2>
   <ul>
@@ -46,9 +46,15 @@
     <li><a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data — search for other gauges &nearr;</a></li>
     <li><a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou — flood watches, warnings &amp; river forecasts &nearr;</a></li>
     <li><a href="https://wateroffice.ec.gc.ca/search/real_time_e.html" target="_blank" rel="noopener">ECCC hydrometric real-time data (Canada) &nearr;</a></li>
+    <li><a href="https://lakeglance.com/lake/long-lake-aroostook-me/water" target="_blank" rel="noopener">Long Lake, Saint Agatha (Aroostook County) water level &mdash; NASA SWOT satellite passes via LakeGlance &nearr;</a></li>
   </ul>
-  <div class="callout warn"><h3>Long Lake</h3>
-  <p>Long Lake (Maine) is part of the coverage territory, but no live public gauge for it is connected to this page. When a verified gauge or monitoring source is available, it will be listed here with its reading and timestamp &mdash; not before.</p></div>
+  <h2 style="margin-top:36px">Long Lake, Saint Agatha &mdash; lake level</h2>
+  <!-- LONG-LAKE-LEVEL-START -->
+  <div class="callout"><h3>Latest satellite reading: 579.87 ft</h3>
+  <p><strong>Long Lake, Saint Agatha</strong> (Aroostook County, surface elevation about 581 ft) has no public level gauge, so its water level is measured by NASA's SWOT satellite altimetry on each pass, usually every 10&ndash;21 days, accurate to about half a foot. Latest pass found December 12, 2026: <strong>579.87 ft above sea level (EGM2008) on Thursday, November 12, 2026</strong>, up 0.03 ft since the prior pass and up 0.34 ft over the past 30 days. This is a dated satellite reading, not a live gauge &mdash; check the source for the newest pass.</p>
+  <p><a class="small-button link-button" href="https://lakeglance.com/lake/long-lake-aroostook-me/water" target="_blank" rel="noopener">Long Lake, Saint Agatha water level &nearr;</a></p>
+  <p class="data-note">Do not confuse this with Long Lake in Cumberland County (Naples / Bridgton, about 264 ft) &mdash; that is a different lake in southern Maine, and its readings do not apply here.</p></div>
+  <!-- LONG-LAKE-LEVEL-END -->
 </section>
 </main>
 <footer class="site-footer">

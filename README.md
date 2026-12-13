@@ -142,7 +142,7 @@ Fixes in this rebuild (verified Dec 10, 2026, ~4:00 PM ET):
   are shown. NWS RIDGE2 / NEXRAD KCBW products are linked, not embedded
   as live layers (no working KCBW tile URL was verified for a static page).
 - **Cameras:** 3 live external cameras are linked (Madawaska, KFVE Frenchville, Sainte-Anne-de-Madawaska); they are hosted by their owners, not embedded here. Long Lake, Saint Agatha is still a planned slot only.
-- **Long Lake, Saint Agatha:** no verified live gauge is connected; no level is shown.
+- **Long Lake, Saint Agatha:** no public dock/dam gauge exists. Level is NASA SWOT satellite altimetry (pass every 10–21 days, ~±0.5 ft) via https://lakeglance.com/lake/long-lake-aroostook-me/water — River page shows a dated snapshot between `LONG-LAKE-LEVEL-START/END` markers (579.87 ft EGM2008, pass Nov 12, 2026, checked Dec 12, 2026). NEVER use lakebrief.com/lake/long-lake-me — that is Long Lake in Cumberland County (Naples/Bridgton, ~264 ft, 44.03°N), a different lake; Saint Agatha's Long Lake is ~581 ft at 47.2°N.
 - **Weekly Outlook pages are archived snapshots** (Dec 6–19 and Nov 29–Dec 5,
   2026), date-stamped as such. Dec 6–9 have already happened; the Dec 6–19
   pack is the forecast as pulled Dec 4 and Dec 9, not a live recheck. Live
