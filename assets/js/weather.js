@@ -152,6 +152,34 @@
        distant airport. ESCM1 sometimes reports no temperature in the
        NWS feed; then fall back to the named fallback station and say
        so, rather than showing a blank. */
+    if (town.station && town.iemNetwork) {
+      /* ESCM1 via Iowa Environmental Mesonet currents (ME_DCP):
+         api.weather.gov drops ESCM1 temperature after 3:07 AM ET
+         Dec 13, 2026, while the station itself reported 21°F,
+         wind E 3 mph, pressure 30.50 inHg at 10:07 AM ET (Owen,
+         from the NWS WRH time series). IEM carries the same ESCM1
+         observation with temperature (verified Dec 13, 2026:
+         20.66°F, dewpoint 15.6°F, wind 92° at 2.3 kt, 1027.34 mb,
+         10:07 AM ET; CORS *). Same station, always — fuller feed. */
+      return fetchJSON("https://mesonet.agron.iastate.edu/api/1/currents.json?network=" + town.iemNetwork)
+        .then(function (d) {
+          var row = (d.data || []).filter(function (r) { return r.station === town.station; })[0];
+          if (!row) throw new Error("station not in IEM currents");
+          function f2c(f) { return f == null ? null : (f - 32) * 5 / 9; }
+          return { obs: {
+              timestamp: row.utc_valid, textDescription: "",
+              temperature: { value: f2c(row.tmpf) },
+              dewpoint: { value: f2c(row.dwpf) },
+              windSpeed: { value: row.sknt == null ? null : row.sknt * 1.852 },
+              windDirection: { value: row.drct },
+              windGust: { value: row.gust == null ? null : row.gust * 1.852 },
+              barometricPressure: { value: row.pres == null ? null : row.pres * 100 },
+              relativeHumidity: { value: row.relh },
+              windChill: { value: null }, heatIndex: { value: null },
+              presentWeather: [], cloudLayers: [], rawMessage: ""
+            }, station: town.station, stationName: town.stationName + ", via Iowa Environmental Mesonet" };
+        });
+    }
     if (town.station) {
       /* Always this station (Owen, Dec 13, 2026: "Use that always").
          No fallback substitute — if ESCM1/K40B reports no temperature,
