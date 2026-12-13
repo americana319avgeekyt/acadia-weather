@@ -163,7 +163,7 @@
          10:07 AM ET; CORS *). Same station, always — fuller feed. */
       return fetchJSON("https://mesonet.agron.iastate.edu/api/1/currents.json?network=" + town.iemNetwork)
         .then(function (d) {
-          var row = (d.data || []).filter(function (r) { return r.station === town.station; })[0];
+          var row = (d.data || []).filter(function (r) { return r.station === (town.iemStation || town.station); })[0];
           if (!row) throw new Error("station not in IEM currents");
           function f2c(f) { return f == null ? null : (f - 32) * 5 / 9; }
           return { obs: {
@@ -307,7 +307,7 @@
       dewF: cToF(dewC),
       pressureInHg: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 3386.39 : (m.pressureInHg != null ? m.pressureInHg : null),
       pressureHpa: p.barometricPressure && p.barometricPressure.value != null ? p.barometricPressure.value / 100 : (m.pressureInHg != null ? m.pressureInHg * 33.8639 : null),
-      cond: nwsCond(p), windDir: dirName(p.windDirection.value != null ? p.windDirection.value : m.windDirDeg),
+      cond: nwsCond(p) === "—" && town.station ? "Station reports no sky condition" : nwsCond(p), windDir: dirName(p.windDirection.value != null ? p.windDirection.value : m.windDirDeg),
       windMph: windMph,
       gustMph: p.windGust && p.windGust.value != null ? kmhToMph(p.windGust.value) : (m.gustMph != null ? m.gustMph : null),
       humidity: humidity, precipIn: null,
