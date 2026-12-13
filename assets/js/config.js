@@ -12,7 +12,7 @@ window.AW = {
       wxcom: "https://weather.com/us/me/city/grand-isle/tenday" },
     { id: "st-agatha",  name: "St. Agatha", state: "Maine", country: "USA",   lat: 47.2436, lon: -68.3153, source: "nws",
       wxcom: "https://weather.com/us/maine/city/st-agatha/tenday" },
-    { id: "estcourt-station", name: "Estcourt Station", state: "Maine", country: "USA", lat: 47.4561, lon: -69.2275, source: "nws", dual: true, station: "ESCM1", iemNetwork: "ME_DCP", stationName: "Estcourt Station 4ESE MAWS (HADS network)", officialUrl: "https://www.weather.gov/wrh/timeseries?site=ESCM1&hours=72", officialLabel: "NWS ESCM1 station history (72 h)",
+    { id: "estcourt-station", name: "Estcourt Station", state: "Maine", country: "USA", lat: 47.4561, lon: -69.2275, source: "nws", dual: true, station: "ESCM1", iemNetwork: "ME_DCP", stationName: "Estcourt Station 4ESE MAWS (HADS network)", officialUrl: "https://www.weather.gov/wrh/timeseries?site=ESCM1&hours=72", officialLabel: "NWS ESCM1 Station History",
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.456,-69.228" },
     { id: "clayton-lake", name: "Clayton Lake", state: "Maine", country: "USA", lat: 46.6108, lon: -69.5222, source: "nws", dual: true, station: "K40B", stationName: "Clayton Lake TG (NonFedAWOS)", officialUrl: "https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215", officialLabel: "NWS Clayton Lake forecast",
       eccc: "https://weather.gc.ca/en/location/index.html?coords=46.611,-69.522" },
