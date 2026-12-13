@@ -197,10 +197,11 @@ Sun & Moon:
 	•	Sunrise: ~6:21 AM / Sunset: ~6:56 PM
 	•	Moon: Waxing Gibbous (rises ~12:41 PM, sets ~4:07 AM))
 
-9. DAILY BULLETIN (added December 12, 2026)
+9. ACADIA WEATHER OUTLOOK — DAILY BULLETIN (added December 12, 2026)
 
-Every evening at 8:00 PM ET, Meteorologist Jarvis generates the daily
-Acadia Weather bulletin in the CFWF format above, for the next day, and
+Every evening at 8:00 PM ET, Meteorologist Jarvis issues the Acadia
+Weather Outlook — the daily bulletin in the CFWF format above, headed
+"ACADIA WEATHER OUTLOOK" — for the next day, and
 publishes it on the website at daily.html (homepage summary panel updated
 at the same time), then delivers it in chat. The bulletin is a dated
 forecast with its issue time and sources shown; live conditions elsewhere
