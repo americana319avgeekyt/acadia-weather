@@ -28,7 +28,7 @@
         .bindPopup("<strong>" + t.name + ", " + t.state + "</strong><br>" + t.country);
     });
     L.marker([AW.LONG_LAKE.lat, AW.LONG_LAKE.lon], { icon: townIcon() }).addTo(map)
-      .bindPopup("<strong>Long Lake</strong><br>Maine, USA");
+      .bindPopup("<strong>Long Lake, Saint Agatha</strong><br>Maine, USA");
     var river = L.polyline(AW.RIVER_POINTS, { color: "#269ab5", weight: 4, opacity: 0.75, dashArray: "7 5" }).addTo(map);
     river.bindPopup("Saint John River (Fleuve Saint-Jean) — the Maine / New Brunswick border");
     return map;
