@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243b">
-<meta name="description" content="Seven-day and hourly forecasts for Madawaska, Frenchville, Grand Isle, St. Agatha, Edmundston, Rivière-Verte, Baker Brook and Sainte-Anne-de-Madawaska.">
+<meta name="description" content="Seven-day and hourly forecasts for Madawaska, Frenchville, Grand Isle, St. Agatha, Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska, Estcourt Station and Clayton Lake.">
 <title>Forecasts | Acadia Weather</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -23,12 +23,12 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
-<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Estcourt Station</span><span>Clayton Lake</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
 
 <main>
 <section class="section">
   <p class="eyebrow">FORECASTS</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">Forecasts for the Upper Saint John Valley</h1>
-  <p class="section-intro">Seven-day and hourly forecasts for all eight coverage communities. Maine towns are forecast by the National Weather Service; New Brunswick towns use Open-Meteo model data, clearly labelled, with the official ECCC text forecast linked. Use the &deg;F / &deg;C switch in the header to convert temperatures (and mph / km/h for wind).</p>
+  <p class="section-intro">Seven-day and hourly forecasts for all ten coverage communities. Maine towns are forecast by the National Weather Service; Estcourt Station and Clayton Lake use NWS and ECCC at the same time; New Brunswick towns use Open-Meteo model data, clearly labelled, with the official ECCC text forecast linked. Use the &deg;F / &deg;C switch in the header to convert temperatures (and mph / km/h for wind).</p>
   <div class="town-strip" data-town-strip aria-label="Current temperatures by town" style="padding-left:0;padding-right:0"></div>
   <div class="big-current" id="big-current"><p class="loading">Loading live conditions&hellip;</p></div>
   <div class="tabs" role="group" aria-label="Forecast view">
@@ -50,7 +50,7 @@
   <div id="forecast-precip"><p class="loading">Loading precipitation, snow and wind data…</p></div>
   <h2 style="margin-top:36px">Astronomy</h2>
   <div class="astro-grid" id="astronomy"><p class="loading">Loading sunrise and sunset times&hellip;</p></div>
-  <h2 style="margin-top:36px">Sunrise &amp; sunset — all eight towns today</h2>
+  <h2 style="margin-top:36px">Sunrise &amp; sunset — all ten communities today</h2>
   <div id="astro-all"><p class="loading">Loading sun times for all towns…</p></div>
   <div class="callout"><h3>About these forecasts</h3>
   <p>Forecasts are live data from the sources above, fetched when this page loads. They are not Acadia Weather's own model output, and Acadia Weather does not guarantee a forecast. For the official word, see <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a> (Maine) and <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> (New Brunswick).</p>

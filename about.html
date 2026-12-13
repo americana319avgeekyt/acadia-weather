@@ -23,7 +23,7 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
-<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Estcourt Station</span><span>Clayton Lake</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
 
 <main>
 <section class="section">
@@ -46,7 +46,7 @@
 
   <h2>Coverage territory</h2>
   <div class="coverage-grid">
-  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li></ul></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li><li>Estcourt Station (NWS + ECCC)</li><li>Clayton Lake (NWS + ECCC)</li></ul></article>
   <article class="coverage-card"><span class="country-code">CANADA</span><h3>New Brunswick</h3><ul><li>Edmundston</li><li>Rivi&egrave;re-Verte</li><li>Baker Brook</li><li>Sainte-Anne-de-Madawaska</li></ul></article>
   <article class="coverage-card coverage-card-wide"><span class="country-code">GEOGRAPHIC FEATURES</span><h3>Across the border region</h3><ul class="feature-list"><li>Saint John River (Fleuve Saint-Jean)</li><li>Long Lake, Saint Agatha</li><li>Qu&eacute;bec border region</li></ul></article>
 </div>
@@ -64,12 +64,12 @@
 <tr><td>ECCC GeoMet WMS — geo.weather.gc.ca/geomet</td><td>Radar overlay, layer RADAR_1KM_RRAI (verified in GetCapabilities Dec 9, 2026; service still responding 200 on Dec 10, 2026 — the capabilities file is ~40 MB and slow to download)</td><td><strong>Live</strong> — latest composite frame; animation comes from RainViewer (below)</td></tr>
 <tr><td>RainViewer — api.rainviewer.com</td><td>Animated radar composite (13 past frames, 10 min apart)</td><td><strong>Live</strong> — free, no key, CORS *; re-verified Dec 10, 2026 (13 past frames, latest 10 min old). Attribution: &ldquo;Weather data by RainViewer&rdquo;</td></tr>
 <tr><td>ECCC weather-alerts API — api.weather.gc.ca</td><td>Canadian alerts for the NB towns (collection &ldquo;weather-alerts&rdquo;, valley bbox)</td><td><strong>Live</strong> — no key, CORS *; re-verified Dec 10, 2026 (0 alerts in the valley at check time)</td></tr>
-<tr><td>Open-Meteo — api.open-meteo.com</td><td>Current + 7-day + hourly for the 4 New Brunswick towns (supplementary model data); rain/snow totals and peak gusts for <em>all 8 towns</em>, because the NWS hourly feed publishes no precipitation amounts</td><td><strong>Live</strong> — clearly labelled, never presented as ECCC/NWS</td></tr>
+<tr><td>Open-Meteo — api.open-meteo.com</td><td>Current + 7-day + hourly for the 4 New Brunswick towns (supplementary model data); rain/snow totals and peak gusts for <em>all 10 communities</em>, because the NWS hourly feed publishes no precipitation amounts</td><td><strong>Live</strong> — clearly labelled, never presented as ECCC/NWS</td></tr>
 <tr><td>USGS Instantaneous Values — waterservices.usgs.gov</td><td>Saint John River gauge 01014000 (gage height &amp; discharge, near Fort Kent)</td><td><strong>Live</strong> on the River page</td></tr>
 <tr><td>NASA SWOT satellite altimetry via LakeGlance — lakeglance.com/lake/long-lake-aroostook-me/water</td><td>Long Lake, Saint Agatha water level (Aroostook County; no public gauge exists, satellite pass every 10&ndash;21 days, dated by pass)</td><td><strong>Link + dated snapshot</strong> on the River page</td></tr>
 <tr><td>Leaflet 1.9.4 + OpenStreetMap</td><td>Interactive coverage &amp; radar maps</td><td><strong>Live</strong></td></tr>
-<tr><td>ECCC weather.gc.ca location pages</td><td>Official Canadian text forecasts for Edmundston, Baker Brook, Rivi&egrave;re-Verte, Sainte-Anne-de-Madawaska</td><td><strong>Link-only</strong> — no CORS JSON alerts/forecast feed for client-side use</td></tr>
-<tr><td>weather.com 10-day pages</td><td>Per-town 10-day cross-checks for all 8 towns (used in the weekly reports)</td><td><strong>Link-only</strong> — see Weekly Outlook &sect;10</td></tr>
+<tr><td>ECCC weather.gc.ca location pages</td><td>Official Canadian text forecasts for Edmundston, Baker Brook, Rivi&egrave;re-Verte, Sainte-Anne-de-Madawaska, plus Estcourt Station and Clayton Lake (dual NWS + ECCC, added Dec 13, 2026)</td><td><strong>Link-only</strong> — no CORS JSON alerts/forecast feed for client-side use</td></tr>
+<tr><td>weather.com 10-day pages</td><td>Per-town 10-day cross-checks for all 10 communities (used in the weekly reports)</td><td><strong>Link-only</strong> — see Weekly Outlook &sect;10</td></tr>
 <tr><td>The Weather Network — Edmundston 7-day</td><td>New Brunswick cross-check in the weekly reports</td><td><strong>Link-only</strong> — <a href="https://www.theweathernetwork.com/en/city/ca/new-brunswick/edmundston/7-days" target="_blank" rel="noopener">TWN Edmundston &nearr;</a></td></tr>
 <tr><td>WAGM, WeatherUSA, AccuWeather</td><td>Additional cross-checks named in the OWS weekly reports</td><td><strong>Link-only</strong> — <a href="https://www.wagm.tv/weather/" target="_blank" rel="noopener">WAGM</a> &middot; <a href="https://www.weatherusa.com/" target="_blank" rel="noopener">WeatherUSA</a> &middot; <a href="https://www.accuweather.com/" target="_blank" rel="noopener">AccuWeather</a></td></tr>
 <tr><td>ECCC weather alerts (Canada) — weather.gc.ca</td><td>Canadian warnings for the NB towns</td><td><strong>Live</strong> — via the ECCC weather-alerts API above; see also <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a></td></tr>

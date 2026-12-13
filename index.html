@@ -23,7 +23,7 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
-<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Estcourt Station</span><span>Clayton Lake</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
 <main>
 <section class="hero" style="min-height:0;padding-top:56px;padding-bottom:56px">
   <div class="hero-copy">
@@ -107,12 +107,12 @@
     <!-- DAILY-PANEL-START --><a class="panel-card" href="daily.html"><span class="panel-kicker">ACADIA WEATHER OUTLOOK &middot; METEOROLOGIST JARVIS</span><h3>Sunday, December 13</h3><p>Mostly sunny, high near 31&ndash;33&deg;F (-1 to 1&deg;C). Light snow/rain mix tonight; Monday rain and patchy fog, high near 46&deg;F. Updated late Sunday morning.</p><p class="panel-note">Read the Outlook &nearr;</p></a><!-- DAILY-PANEL-END -->
     <a class="panel-card" href="radar.html"><span class="panel-kicker">SATELLITE &amp; RADAR</span><h3>Animated radar</h3><p>RainViewer animation plus the ECCC GeoMet composite, centred on the valley.</p><p class="panel-note">Radar &nearr;</p></a>
     <a class="panel-card" href="#current"><span class="panel-kicker">RIGHT NOW</span><h3>Current conditions</h3><p>Live temperature, wind, humidity, dew point and pressure for the selected town, above.</p><p class="panel-note">Back to current &nearr;</p></a>
-    <a class="panel-card" href="forecast.html"><span class="panel-kicker">7-DAY FORECAST</span><h3>Seven days ahead</h3><p>Full 7-day and hourly forecasts for all eight towns, with the same tabs.</p><p class="panel-note">Forecasts &nearr;</p></a>
+    <a class="panel-card" href="forecast.html"><span class="panel-kicker">7-DAY FORECAST</span><h3>Seven days ahead</h3><p>Full 7-day and hourly forecasts for all ten communities, with the same tabs.</p><p class="panel-note">Forecasts &nearr;</p></a>
     <article class="panel-card"><span class="panel-kicker">0–12 HOUR FORECAST</span><h3>Next 12 hours</h3><div id="panel-0-12"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">12–24 HOUR FORECAST</span><h3>12–24 hours out</h3><div id="panel-12-24"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">24–36 HOUR FORECAST</span><h3>24–36 hours out</h3><div id="panel-24-36"><p class="loading">Loading…</p></div></article>
-    <article class="panel-card"><span class="panel-kicker">CURRENT TEMPERATURES</span><h3>All eight towns</h3><div id="panel-temps" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
-    <article class="panel-card"><span class="panel-kicker">CURRENT DEW POINTS</span><h3>All eight towns</h3><div id="panel-dew" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
+    <article class="panel-card"><span class="panel-kicker">CURRENT TEMPERATURES</span><h3>All ten communities</h3><div id="panel-temps" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
+    <article class="panel-card"><span class="panel-kicker">CURRENT DEW POINTS</span><h3>All ten communities</h3><div id="panel-dew" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">SOURCES &amp; ACCURACY</span><h3>Where each number comes from</h3><p id="panel-source-note" class="panel-note">Loading sources…</p><p class="panel-note"><a href="#accuracy">How accuracy works &nearr;</a></p></article>
     <a class="panel-card" href="weekly.html"><span class="panel-kicker">WEEKLY OUTLOOK</span><h3>Dec 6–19 data pack</h3><p>Fourteen days in the 10-section OWS format, plus the Nov 29–Dec 5 archive.</p><p class="panel-note">Weekly Outlook &nearr;</p></a>
     <a class="panel-card" href="river.html"><span class="panel-kicker">RIVER MONITORING</span><h3>Saint John River</h3><p>Live USGS gauge below Fish River, near Fort Kent, plus the Long Lake, Saint Agatha satellite lake level.</p><p class="panel-note">River monitoring &nearr;</p></a>
@@ -130,6 +130,8 @@
   <tr><td><strong>Frenchville, ME</strong></td><td>NWS observation, station KFVE, 3.6 mi away</td><td>NWS gridpoint CAR 56,191, zone MEZ001</td><td>Station is in Frenchville itself; forecast is its own gridpoint</td></tr>
   <tr><td><strong>Grand Isle, ME</strong></td><td>NWS observation, station KFVE, 7.7 mi away</td><td>NWS gridpoint CAR 63,194, zone MEZ001</td><td>Farthest Maine town from KFVE; forecast is its own gridpoint</td></tr>
   <tr><td><strong>St. Agatha, ME</strong></td><td>NWS observation, station KFVE, 2.9 mi away</td><td>NWS gridpoint CAR 58,190, zone MEZ001</td><td>Live forecast is its own gridpoint — NOT a Madawaska copy. The Madawaska-proxy note applies only to the weather.com-based Dec 6–19 archive</td></tr>
+  <tr><td><strong>Estcourt Station, ME</strong></td><td>NWS observation (nearest station) + ECCC official forecast linked</td><td>NWS gridpoint CAR 28,194, zone MEZ001 + ECCC</td><td>Dual-source: Maine community surrounded by Canada (Poh&eacute;n&eacute;gamook, Qu&eacute;bec) &mdash; NWS and ECCC both used</td></tr>
+  <tr><td><strong>Clayton Lake, ME</strong></td><td>NWS observation (nearest station) + ECCC official forecast linked</td><td>NWS gridpoint CAR 26,153, zone MEZ001 + ECCC</td><td>Dual-source: Maine community surrounded by Canada &mdash; NWS and ECCC both used</td></tr>
   <tr><td><strong>Edmundston, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation. Official ECCC text forecast linked from the town block</td></tr>
   <tr><td><strong>Rivière-Verte, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation; tracks Edmundston closely in the model, as it did on weather.com</td></tr>
   <tr><td><strong>Baker Brook, NB</strong></td><td>Open-Meteo model, latest hourly step (AST)</td><td>Open-Meteo 7-day model (AST)</td><td>Model data, not an ECCC observation</td></tr>
@@ -157,9 +159,9 @@
 
 <section class="section" id="coverage">
   <div class="section-heading"><div><p class="eyebrow">OUR REGION</p><h2>One valley. Two countries.</h2></div></div>
-  <p class="section-intro">Acadia Weather serves exactly these eight communities &mdash; four in Maine, four in New Brunswick &mdash; along the Saint John River and Long Lake, Saint Agatha. Sainte-Anne-de-Madawaska is in New Brunswick; Madawaska is in Maine. The map below is centred on the valley only, not on all of Maine or all of New Brunswick.</p>
+  <p class="section-intro">Acadia Weather serves exactly these ten communities &mdash; six in Maine, four in New Brunswick. Estcourt Station and Clayton Lake, Maine communities surrounded by Canada, are covered with <strong>both NWS and ECCC</strong> at the same time (added December 13, 2026) &mdash; along the Saint John River and Long Lake, Saint Agatha. Sainte-Anne-de-Madawaska is in New Brunswick; Madawaska is in Maine. The map below is centred on the valley only, not on all of Maine or all of New Brunswick.</p>
   <div class="coverage-grid">
-  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li></ul></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li><li>Estcourt Station (NWS + ECCC)</li><li>Clayton Lake (NWS + ECCC)</li></ul></article>
   <article class="coverage-card"><span class="country-code">CANADA</span><h3>New Brunswick</h3><ul><li>Edmundston</li><li>Rivière-Verte</li><li>Baker Brook</li><li>Sainte-Anne-de-Madawaska</li></ul></article>
   <article class="coverage-card coverage-card-wide"><span class="country-code">GEOGRAPHIC FEATURES</span><h3>Across the border region</h3><ul class="feature-list"><li>Saint John River (Fleuve Saint-Jean)</li><li>Long Lake, Saint Agatha</li><li>Québec border region</li></ul></article>
 </div>
