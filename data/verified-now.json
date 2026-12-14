@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-14T13:48:34Z",
-  "checked_at_et": "2026-12-14 8:48 AM EST",
+  "checked_at_utc": "2026-12-14T14:33:28Z",
+  "checked_at_et": "2026-12-14 9:33 AM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -42,23 +42,23 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-14T13:35:00+00:00",
+        "observed_at": "2026-12-14T14:00:00+00:00",
         "temperature_c": 1,
         "temperature_f": 33.8,
-        "condition": "Fog/Mist",
+        "condition": "Fog",
         "dew_point_c": 1,
         "dew_point_f": 33.8,
-        "wind_speed_kmh": 16.668,
-        "wind_speed_mph": 10.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
         "wind_direction_deg": 140,
         "wind_direction": "SE",
-        "pressure_pa": 102336.66,
-        "pressure_inhg": 30.22,
-        "pressure_hpa": 1023.4,
-        "wind_chill_c": -3.45287825232,
+        "pressure_pa": 102302.8,
+        "pressure_inhg": 30.21,
+        "pressure_hpa": 1023.0,
+        "wind_chill_c": -2.3751813479533332,
         "heat_index_c": null,
-        "feels_like_c": -3.45287825232,
-        "feels_like_f": 25.8,
+        "feels_like_c": -2.3751813479533332,
+        "feels_like_f": 27.7,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
@@ -69,7 +69,7 @@
       "tonight_short_forecast": "Light Rain",
       "today_high_f": 45,
       "today_short_forecast": "Chance Light Rain",
-      "today_high_low_note": "Checked 2026-12-14 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-14 9:33 AM EST; NWS forecast periods start at Today.",
       "periods": [
         {
           "name": "Today",
@@ -209,23 +209,23 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-14T13:35:00+00:00",
+        "observed_at": "2026-12-14T14:00:00+00:00",
         "temperature_c": 1,
         "temperature_f": 33.8,
-        "condition": "Fog/Mist",
+        "condition": "Fog",
         "dew_point_c": 1,
         "dew_point_f": 33.8,
-        "wind_speed_kmh": 16.668,
-        "wind_speed_mph": 10.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
         "wind_direction_deg": 140,
         "wind_direction": "SE",
-        "pressure_pa": 102336.66,
-        "pressure_inhg": 30.22,
-        "pressure_hpa": 1023.4,
-        "wind_chill_c": -3.45287825232,
+        "pressure_pa": 102302.8,
+        "pressure_inhg": 30.21,
+        "pressure_hpa": 1023.0,
+        "wind_chill_c": -2.3751813479533332,
         "heat_index_c": null,
-        "feels_like_c": -3.45287825232,
-        "feels_like_f": 25.8,
+        "feels_like_c": -2.3751813479533332,
+        "feels_like_f": 27.7,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
@@ -236,7 +236,7 @@
       "tonight_short_forecast": "Light Rain",
       "today_high_f": 45,
       "today_short_forecast": "Chance Light Rain",
-      "today_high_low_note": "Checked 2026-12-14 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-14 9:33 AM EST; NWS forecast periods start at Today.",
       "periods": [
         {
           "name": "Today",
@@ -376,23 +376,23 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-14T13:35:00+00:00",
+        "observed_at": "2026-12-14T14:00:00+00:00",
         "temperature_c": 1,
         "temperature_f": 33.8,
-        "condition": "Fog/Mist",
+        "condition": "Fog",
         "dew_point_c": 1,
         "dew_point_f": 33.8,
-        "wind_speed_kmh": 16.668,
-        "wind_speed_mph": 10.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
         "wind_direction_deg": 140,
         "wind_direction": "SE",
-        "pressure_pa": 102336.66,
-        "pressure_inhg": 30.22,
-        "pressure_hpa": 1023.4,
-        "wind_chill_c": -3.45287825232,
+        "pressure_pa": 102302.8,
+        "pressure_inhg": 30.21,
+        "pressure_hpa": 1023.0,
+        "wind_chill_c": -2.3751813479533332,
         "heat_index_c": null,
-        "feels_like_c": -3.45287825232,
-        "feels_like_f": 25.8,
+        "feels_like_c": -2.3751813479533332,
+        "feels_like_f": 27.7,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
@@ -403,7 +403,7 @@
       "tonight_short_forecast": "Light Rain",
       "today_high_f": 46,
       "today_short_forecast": "Chance Light Rain",
-      "today_high_low_note": "Checked 2026-12-14 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-14 9:33 AM EST; NWS forecast periods start at Today.",
       "periods": [
         {
           "name": "Today",
@@ -543,23 +543,23 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-14T13:35:00+00:00",
+        "observed_at": "2026-12-14T14:00:00+00:00",
         "temperature_c": 1,
         "temperature_f": 33.8,
-        "condition": "Fog/Mist",
+        "condition": "Fog",
         "dew_point_c": 1,
         "dew_point_f": 33.8,
-        "wind_speed_kmh": 16.668,
-        "wind_speed_mph": 10.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
         "wind_direction_deg": 140,
         "wind_direction": "SE",
-        "pressure_pa": 102336.66,
-        "pressure_inhg": 30.22,
-        "pressure_hpa": 1023.4,
-        "wind_chill_c": -3.45287825232,
+        "pressure_pa": 102302.8,
+        "pressure_inhg": 30.21,
+        "pressure_hpa": 1023.0,
+        "wind_chill_c": -2.3751813479533332,
         "heat_index_c": null,
-        "feels_like_c": -3.45287825232,
-        "feels_like_f": 25.8,
+        "feels_like_c": -2.3751813479533332,
+        "feels_like_f": 27.7,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
@@ -570,7 +570,7 @@
       "tonight_short_forecast": "Light Rain",
       "today_high_f": 44,
       "today_short_forecast": "Chance Light Rain",
-      "today_high_low_note": "Checked 2026-12-14 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-14 9:33 AM EST; NWS forecast periods start at Today.",
       "periods": [
         {
           "name": "Today",
@@ -737,14 +737,14 @@
       "tonight_low_f": 42,
       "tonight_short_forecast": "Light Rain",
       "today_high_f": 46,
-      "today_short_forecast": "Patchy Fog then Chance Light Rain",
-      "today_high_low_note": "Checked 2026-12-14 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_short_forecast": "Chance Freezing Rain then Chance Light Rain",
+      "today_high_low_note": "Checked 2026-12-14 9:33 AM EST; NWS forecast periods start at Today.",
       "periods": [
         {
           "name": "Today",
           "start": "2026-12-14",
           "temperature_f": 46,
-          "short_forecast": "Patchy Fog then Chance Light Rain",
+          "short_forecast": "Chance Freezing Rain then Chance Light Rain",
           "wind": "6 mph S",
           "precip_chance_pct": 54,
           "is_daytime": true
@@ -906,7 +906,7 @@
       "tonight_short_forecast": "Light Rain",
       "today_high_f": 47,
       "today_short_forecast": "Chance Light Rain",
-      "today_high_low_note": "Checked 2026-12-14 8:48 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-14 9:33 AM EST; NWS forecast periods start at Today.",
       "periods": [
         {
           "name": "Today",
@@ -1035,62 +1035,493 @@
           "is_daytime": false
         }
       ]
+    },
+    "edmundston": {
+      "name": "Edmundston",
+      "state": "New Brunswick",
+      "country": "Canada",
+      "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
+      "observed_at": "2026-12-14T10:30:00-04:00",
+      "observed_at_local": "2026-12-14T10:30 AST",
+      "temperature_c": 2.8,
+      "temperature_f": 37.0,
+      "feels_like_c": -0.0,
+      "feels_like_f": 32.0,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "dew_point_c": 2.1,
+      "dew_point_f": 35.8,
+      "wind_speed_kmh": 7.6,
+      "wind_speed_mph": 4.7,
+      "wind_direction_deg": 114,
+      "wind_direction": "ESE",
+      "wind_gust_kmh": 16.2,
+      "wind_gust_mph": 10.1,
+      "pressure_hpa": 1023.3,
+      "pressure_inhg": 30.22,
+      "humidity_pct": 95,
+      "precipitation_mm": 0.0,
+      "today_high_c": 7.7,
+      "today_high_f": 45.9,
+      "today_low_c": 0.6,
+      "today_low_f": 33.1,
+      "today": "2026-12-14",
+      "sunrise": "2026-12-14T08:13",
+      "sunset": "2026-12-14T16:42",
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "high_c": 7.7,
+          "low_c": 0.6,
+          "high_f": 45.9,
+          "low_f": 33.1,
+          "weather_code": 61,
+          "precip_prob_max_pct": 85,
+          "precip_mm": 3.9,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "high_c": 15.4,
+          "low_c": 3.2,
+          "high_f": 59.7,
+          "low_f": 37.8,
+          "weather_code": 63,
+          "precip_prob_max_pct": 100,
+          "precip_mm": 10.2,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-16",
+          "high_c": 3.6,
+          "low_c": -3.6,
+          "high_f": 38.5,
+          "low_f": 25.5,
+          "weather_code": 71,
+          "precip_prob_max_pct": 66,
+          "precip_mm": 2.6,
+          "snow_mm": 0.28
+        },
+        {
+          "date": "2026-12-17",
+          "high_c": 0.3,
+          "low_c": -4.2,
+          "high_f": 32.5,
+          "low_f": 24.4,
+          "weather_code": 3,
+          "precip_prob_max_pct": 59,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-18",
+          "high_c": 0.4,
+          "low_c": -3.2,
+          "high_f": 32.7,
+          "low_f": 26.2,
+          "weather_code": 3,
+          "precip_prob_max_pct": 10,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-19",
+          "high_c": 0.8,
+          "low_c": -5.4,
+          "high_f": 33.4,
+          "low_f": 22.3,
+          "weather_code": 51,
+          "precip_prob_max_pct": 12,
+          "precip_mm": 0.3,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-20",
+          "high_c": -3.4,
+          "low_c": -6.8,
+          "high_f": 25.9,
+          "low_f": 19.8,
+          "weather_code": 3,
+          "precip_prob_max_pct": 11,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        }
+      ]
+    },
+    "riviere-verte": {
+      "name": "Rivière-Verte",
+      "state": "New Brunswick",
+      "country": "Canada",
+      "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
+      "observed_at": "2026-12-14T10:30:00-04:00",
+      "observed_at_local": "2026-12-14T10:30 AST",
+      "temperature_c": 2.9,
+      "temperature_f": 37.2,
+      "feels_like_c": 0.3,
+      "feels_like_f": 32.5,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "dew_point_c": 2.3,
+      "dew_point_f": 36.1,
+      "wind_speed_kmh": 6.2,
+      "wind_speed_mph": 3.9,
+      "wind_direction_deg": 129,
+      "wind_direction": "SE",
+      "wind_gust_kmh": 20.9,
+      "wind_gust_mph": 13.0,
+      "pressure_hpa": 1023.5,
+      "pressure_inhg": 30.22,
+      "humidity_pct": 96,
+      "precipitation_mm": 0.0,
+      "today_high_c": 8.6,
+      "today_high_f": 47.5,
+      "today_low_c": 0.2,
+      "today_low_f": 32.4,
+      "today": "2026-12-14",
+      "sunrise": "2026-12-14T08:12",
+      "sunset": "2026-12-14T16:43",
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "high_c": 8.6,
+          "low_c": 0.2,
+          "high_f": 47.5,
+          "low_f": 32.4,
+          "weather_code": 53,
+          "precip_prob_max_pct": 83,
+          "precip_mm": 2.1,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "high_c": 14.9,
+          "low_c": 3.2,
+          "high_f": 58.8,
+          "low_f": 37.8,
+          "weather_code": 63,
+          "precip_prob_max_pct": 100,
+          "precip_mm": 8.82,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-16",
+          "high_c": 3.8,
+          "low_c": -4.1,
+          "high_f": 38.8,
+          "low_f": 24.6,
+          "weather_code": 71,
+          "precip_prob_max_pct": 66,
+          "precip_mm": 4.7,
+          "snow_mm": 0.28
+        },
+        {
+          "date": "2026-12-17",
+          "high_c": -0.2,
+          "low_c": -4.9,
+          "high_f": 31.6,
+          "low_f": 23.2,
+          "weather_code": 3,
+          "precip_prob_max_pct": 61,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-18",
+          "high_c": -0.2,
+          "low_c": -3.8,
+          "high_f": 31.6,
+          "low_f": 25.2,
+          "weather_code": 3,
+          "precip_prob_max_pct": 10,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-19",
+          "high_c": 0.0,
+          "low_c": -6.1,
+          "high_f": 32.0,
+          "low_f": 21.0,
+          "weather_code": 3,
+          "precip_prob_max_pct": 12,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-20",
+          "high_c": -3.9,
+          "low_c": -7.7,
+          "high_f": 25.0,
+          "low_f": 18.1,
+          "weather_code": 3,
+          "precip_prob_max_pct": 11,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        }
+      ]
+    },
+    "baker-brook": {
+      "name": "Baker Brook",
+      "state": "New Brunswick",
+      "country": "Canada",
+      "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
+      "observed_at": "2026-12-14T10:30:00-04:00",
+      "observed_at_local": "2026-12-14T10:30 AST",
+      "temperature_c": 3.1,
+      "temperature_f": 37.6,
+      "feels_like_c": 0.3,
+      "feels_like_f": 32.5,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "dew_point_c": 1.9,
+      "dew_point_f": 35.4,
+      "wind_speed_kmh": 7.1,
+      "wind_speed_mph": 4.4,
+      "wind_direction_deg": 93,
+      "wind_direction": "E",
+      "wind_gust_kmh": 22.3,
+      "wind_gust_mph": 13.9,
+      "pressure_hpa": 1023.1,
+      "pressure_inhg": 30.21,
+      "humidity_pct": 92,
+      "precipitation_mm": 0.0,
+      "today_high_c": 7.7,
+      "today_high_f": 45.9,
+      "today_low_c": 0.4,
+      "today_low_f": 32.7,
+      "today": "2026-12-14",
+      "sunrise": "2026-12-14T08:13",
+      "sunset": "2026-12-14T16:43",
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "high_c": 7.7,
+          "low_c": 0.4,
+          "high_f": 45.9,
+          "low_f": 32.7,
+          "weather_code": 53,
+          "precip_prob_max_pct": 84,
+          "precip_mm": 2.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "high_c": 15.7,
+          "low_c": 3.2,
+          "high_f": 60.3,
+          "low_f": 37.8,
+          "weather_code": 63,
+          "precip_prob_max_pct": 100,
+          "precip_mm": 8.7,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-16",
+          "high_c": 4.3,
+          "low_c": -3.3,
+          "high_f": 39.7,
+          "low_f": 26.1,
+          "weather_code": 73,
+          "precip_prob_max_pct": 65,
+          "precip_mm": 2.68,
+          "snow_mm": 0.49
+        },
+        {
+          "date": "2026-12-17",
+          "high_c": 0.7,
+          "low_c": -4.3,
+          "high_f": 33.3,
+          "low_f": 24.3,
+          "weather_code": 3,
+          "precip_prob_max_pct": 59,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-18",
+          "high_c": 0.5,
+          "low_c": -3.2,
+          "high_f": 32.9,
+          "low_f": 26.2,
+          "weather_code": 3,
+          "precip_prob_max_pct": 10,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-19",
+          "high_c": 0.7,
+          "low_c": -5.5,
+          "high_f": 33.3,
+          "low_f": 22.1,
+          "weather_code": 3,
+          "precip_prob_max_pct": 11,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-20",
+          "high_c": -3.1,
+          "low_c": -7.0,
+          "high_f": 26.4,
+          "low_f": 19.4,
+          "weather_code": 3,
+          "precip_prob_max_pct": 10,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        }
+      ]
+    },
+    "sainte-anne": {
+      "name": "Sainte-Anne-de-Madawaska",
+      "state": "New Brunswick",
+      "country": "Canada",
+      "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 4 NB towns)",
+      "observed_at": "2026-12-14T10:30:00-04:00",
+      "observed_at_local": "2026-12-14T10:30 AST",
+      "temperature_c": 3.6,
+      "temperature_f": 38.5,
+      "feels_like_c": 0.8,
+      "feels_like_f": 33.4,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "dew_point_c": 2.9,
+      "dew_point_f": 37.2,
+      "wind_speed_kmh": 7.9,
+      "wind_speed_mph": 4.9,
+      "wind_direction_deg": 159,
+      "wind_direction": "SSE",
+      "wind_gust_kmh": 20.5,
+      "wind_gust_mph": 12.7,
+      "pressure_hpa": 1023.5,
+      "pressure_inhg": 30.22,
+      "humidity_pct": 95,
+      "precipitation_mm": 0.0,
+      "today_high_c": 9.3,
+      "today_high_f": 48.7,
+      "today_low_c": 0.9,
+      "today_low_f": 33.6,
+      "today": "2026-12-14",
+      "sunrise": "2026-12-14T08:12",
+      "sunset": "2026-12-14T16:43",
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "high_c": 9.3,
+          "low_c": 0.9,
+          "high_f": 48.7,
+          "low_f": 33.6,
+          "weather_code": 51,
+          "precip_prob_max_pct": 81,
+          "precip_mm": 1.8,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-15",
+          "high_c": 15.3,
+          "low_c": 3.8,
+          "high_f": 59.5,
+          "low_f": 38.8,
+          "weather_code": 63,
+          "precip_prob_max_pct": 100,
+          "precip_mm": 10.65,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-16",
+          "high_c": 4.4,
+          "low_c": -3.4,
+          "high_f": 39.9,
+          "low_f": 25.9,
+          "weather_code": 71,
+          "precip_prob_max_pct": 66,
+          "precip_mm": 5.82,
+          "snow_mm": 0.21
+        },
+        {
+          "date": "2026-12-17",
+          "high_c": 0.4,
+          "low_c": -4.4,
+          "high_f": 32.7,
+          "low_f": 24.1,
+          "weather_code": 3,
+          "precip_prob_max_pct": 62,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-18",
+          "high_c": 0.3,
+          "low_c": -3.1,
+          "high_f": 32.5,
+          "low_f": 26.4,
+          "weather_code": 3,
+          "precip_prob_max_pct": 11,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-19",
+          "high_c": 0.6,
+          "low_c": -5.6,
+          "high_f": 33.1,
+          "low_f": 21.9,
+          "weather_code": 3,
+          "precip_prob_max_pct": 12,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        },
+        {
+          "date": "2026-12-20",
+          "high_c": -3.2,
+          "low_c": -7.0,
+          "high_f": 26.2,
+          "low_f": 19.4,
+          "weather_code": 3,
+          "precip_prob_max_pct": 11,
+          "precip_mm": 0.0,
+          "snow_mm": 0.0
+        }
+      ]
     }
   },
   "alerts": {
     "nws": {
-      "area_ME_active": 5,
+      "area_ME_active": 4,
       "area_ME_events": [
-        "Special Weather Statement",
         "Wind Advisory",
         "High Wind Warning",
         "Wind Advisory",
         "High Wind Warning"
       ],
-      "zone_MEZ001_active": 1,
-      "zone_MEZ001_events": [
-        "Special Weather Statement"
-      ],
-      "zone_MEZ002_active": 1,
-      "zone_MEZ002_events": [
-        "Special Weather Statement"
-      ],
+      "zone_MEZ001_active": 0,
+      "zone_MEZ001_events": [],
+      "zone_MEZ002_active": 0,
+      "zone_MEZ002_events": [],
       "per_town": {
         "madawaska": {
-          "active": 1,
-          "events": [
-            "Special Weather Statement"
-          ]
+          "active": 0,
+          "events": []
         },
         "frenchville": {
-          "active": 1,
-          "events": [
-            "Special Weather Statement"
-          ]
+          "active": 0,
+          "events": []
         },
         "grand-isle": {
-          "active": 1,
-          "events": [
-            "Special Weather Statement"
-          ]
+          "active": 0,
+          "events": []
         },
         "st-agatha": {
-          "active": 1,
-          "events": [
-            "Special Weather Statement"
-          ]
+          "active": 0,
+          "events": []
         },
         "estcourt-station": {
-          "active": 1,
-          "events": [
-            "Special Weather Statement"
-          ]
+          "active": 0,
+          "events": []
         },
         "clayton-lake": {
-          "active": 1,
-          "events": [
-            "Special Weather Statement"
-          ]
+          "active": 0,
+          "events": []
         }
       },
       "source": "NWS api.weather.gov/alerts/active (area ME, zones MEZ001/MEZ002, per-town points; no limit param)"
@@ -1100,7 +1531,7 @@
       "events": [],
       "source": "ECCC api.weather.gc.ca/collections/weather-alerts/items?bbox=-69.8,46.4,-67.5,47.6"
     },
-    "checked_at_utc": "2026-12-14T13:48:34Z"
+    "checked_at_utc": "2026-12-14T14:33:28Z"
   },
   "river": {
     "site": "01014000",
@@ -1113,9 +1544,9 @@
     "gage_height_observed_at": "2026-12-14T08:30:00.000-05:00"
   },
   "rainviewer": {
-    "latest_frame_unix": 1797256200,
-    "latest_frame_utc": "2026-12-14T13:50:00Z",
-    "past_frames": 12,
+    "latest_frame_unix": 1797258600,
+    "latest_frame_utc": "2026-12-14T14:30:00Z",
+    "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
   },
@@ -1136,8 +1567,6 @@
       "http_status": 200
     }
   },
-  "omitted_sources": [
-    "openmeteo_nb.json"
-  ],
+  "omitted_sources": [],
   "stale": []
 }
