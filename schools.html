@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="Live weather cameras for the Upper Saint John Valley: Madawaska Cam, Northern Aroostook Regional Airport (KFVE) in Frenchville, and Sainte-Anne-de-Madawaska, NB — linked to their official hosts.">
+<title>School Districts | Acadia Weather</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="daily.html">Daily Outlook</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html" >Weather Cameras</a><a href="schools.html" class="active" aria-current="page">School Districts</a><a href="about.html">About</a></nav>
+  <div class="unit-toggle" role="group" aria-label="Temperature units">
+    <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
+    <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
+  </div>
+</header>
+<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Estcourt Station</span><span>Clayton Lake</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span class="vb-right">Maine, USA &middot; New Brunswick, Canada</span></div>
+
+<main>
+<section class="section">
+  <p class="eyebrow">SCHOOL DISTRICTS</p><h1 style="font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;margin:0 0 10px">School delays, closures &amp; snow days</h1>
+  <p class="section-intro">Weather status for school districts in the Upper Saint John Valley coverage area. <strong>Acadia Weather does not decide closures</strong> — each district does. Statuses below are dated; always confirm with the district's official announcement before acting.</p>
+  <div class="callout"><h3>Status key</h3><p>🟢 <strong>Regular operations</strong> &middot; 🟡 <strong>2-hour delay</strong> &middot; 🔴 <strong>Closed / snow day</strong> &middot; 🔵 <strong>Remote learning day</strong> &middot; 🟠 <strong>Early release / early dismissal</strong> &middot; ⚪ <strong>No announcement found — check official source</strong></p></div>
+  <!-- SCHOOL-STATUS-START -->
+  <p class="data-note">Last updated: Monday, December 14, 2026, 7:21 AM ET.</p>
+  <div class="camera-grid">
+    <article class="camera-slot"><span class="cam-status">🟠 Early release today</span><h3>Madawaska Public Schools — Madawaska &amp; Grand Isle, ME</h3><p class="data-note">Madawaska Elementary School; Madawaska Middle/High School. Serves Madawaska, St. David, and Grand Isle.</p><p><strong>Monday, December 14, 2026: early release — out at 11:15 AM ET.</strong></p><p><a class="small-button link-button" href="https://www.madawaskaschools.org" target="_blank" rel="noopener">Official district site ↗</a></p></article>
+    <article class="camera-slot"><span class="cam-status">⚪ No announcement found</span><h3>MSAD 33 — Frenchville &amp; St. Agatha, ME</h3><p class="data-note">Dr. Levesque Elementary; Wisdom Middle/High School; St. John Valley Technology Center.</p><p>No delay or closure announcement found for Monday, December 14, 2026 as of 7:21 AM ET. Check the district for the official call.</p><p><a class="small-button link-button" href="https://www.msad33.org" target="_blank" rel="noopener">Official district site ↗</a></p></article>
+    <article class="camera-slot"><span class="cam-status">⚪ No announcement found</span><h3>District scolaire francophone Nord-Ouest — Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska, NB</h3><p class="data-note">Francophone district for the Edmundston region. Official delays/cancellations table lists each school and bus status.</p><p>No announcement checked yet for Monday, December 14, 2026. Use the official table for the current call.</p><p><a class="small-button link-button" href="https://bp.nbed.nb.ca/notices/BPRFtbl.aspx?dst=DSFNO&lang=en-ca" target="_blank" rel="noopener">Official delays &amp; cancellations ↗</a></p></article>
+    <article class="camera-slot"><span class="cam-status">⚪ No announcement found</span><h3>Anglophone School District West — Edmundston area, NB</h3><p class="data-note">English-language district; Edmundston is in its Zone 1 for weather closures.</p><p>No announcement checked yet for Monday, December 14, 2026. Check the district for the official call.</p><p><a class="small-button link-button" href="https://www.gnb.ca/en/topic/education-training/k-12/district/francophone.html" target="_blank" rel="noopener">NB school districts ↗</a></p></article>
+  </div>
+  <!-- SCHOOL-STATUS-END -->
+  <div class="callout"><h3>Estcourt Station &amp; Clayton Lake</h3><p>No local public school district is listed for Estcourt Station or Clayton Lake, Maine in the coverage area — students there are served from outside the immediate community. If that changes, it will be added here.</p></div>
+  <div class="callout"><h3>How this page works</h3><p>On storm mornings, statuses are updated from official district announcements only — regular operations, 2-hour delays, closures/snow days, remote days, and early releases. If a district has not announced, it shows ⚪ rather than guessing. Send Meteorologist Jarvis an official announcement and it will be posted with its date and time.</p></div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick, Canada.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://geo.weather.gc.ca/geomet" target="_blank" rel="noopener">ECCC GeoMet</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="daily.html">Daily Outlook</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/common.js"></script>
+
+</body>
+</html>
