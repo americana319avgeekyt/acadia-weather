@@ -208,8 +208,43 @@
       .then(function (pt) { return fetchJSON(pt.properties.observationStations); })
       .then(function (st) {
         var id = st.features[0].properties.stationIdentifier;
-        return fetchJSON("https://api.weather.gov/stations/" + id + "/observations/latest")
-          .then(function (o) { return { obs: o.properties, station: id }; });
+        /* KFVE sometimes reports wind/condition/pressure with no
+           temperature or dewpoint (Dec 14, 2026, 10:53 and 11:16 AM ET:
+           METARs carried no temp/dewpoint group, maintenance flag $).
+           Showing "—" for temperature then is accurate for that
+           observation but useless; instead keep the newest observation
+           for condition/wind/pressure and fill temperature/dewpoint/
+           feels-like from the same station's most recent observation
+           that reported them, labelled with that earlier time in the
+           source note. Same station always, never a substitute town,
+           never presented as fresher than it is. */
+        return fetchJSON("https://api.weather.gov/stations/" + id + "/observations?limit=50")
+          .then(function (o) {
+            var feats = o.features || [];
+            if (!feats.length) throw new Error("no observations");
+            var latest = feats[0].properties;
+            function hasTemp(p) {
+              return (p.temperature && p.temperature.value != null) ||
+                /\bM?\d{2}\/M?\d{2}\b/.test((p.rawMessage || "").split(" RMK")[0]);
+            }
+            if (hasTemp(latest)) return { obs: latest, station: id };
+            for (var i = 1; i < feats.length; i++) {
+              var earlier = feats[i].properties;
+              if (hasTemp(earlier)) {
+                var merged = {};
+                for (var k in latest) merged[k] = latest[k];
+                merged.temperature = earlier.temperature;
+                merged.dewpoint = earlier.dewpoint;
+                merged.windChill = earlier.windChill;
+                merged.heatIndex = earlier.heatIndex;
+                if (!merged.relativeHumidity || merged.relativeHumidity.value == null) merged.relativeHumidity = earlier.relativeHumidity;
+                return { obs: merged, station: id,
+                  lastTempNote: " The newest " + id + " observation reported no temperature, so temperature/dewpoint/feels-like are that station's last reported values, observed " +
+                    fmtTime(earlier.timestamp, "America/New_York") + " ET (" + ageText(earlier.timestamp) + "); condition, wind and pressure are from the newest observation." };
+              }
+            }
+            return { obs: latest, station: id };
+          });
       });
   }
   function nwsForecast(town) {
