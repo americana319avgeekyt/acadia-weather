@@ -573,7 +573,7 @@
   /* --- Lead story + weekly preview, derived from the LIVE forecast --- */
   function dayLabel(d, town) { return fmtDay(d.date, tzOf(town)); }
   /* Valley Outlook is the dated Acadia Weather Outlook (CFWF format,
-     Meteorologist Jarvis, updated daily 8 PM ET) written into index.html
+     Forecaster Jarvis, updated daily 8 PM ET) written into index.html
      between VALLEY-OUTLOOK markers — JS must not overwrite it. */
   function renderWeeklyPreview() {
     var el = document.getElementById("weekly-preview-live");
