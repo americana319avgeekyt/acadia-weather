@@ -16,6 +16,8 @@ window.AW = {
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.456,-69.228" },
     { id: "clayton-lake", name: "Clayton Lake", state: "Maine", country: "USA", lat: 46.6108, lon: -69.5222, source: "nws", dual: true, station: "K40B", iemNetwork: "ME_ASOS", iemStation: "40B", stationName: "Clayton Lake TG (NonFedAWOS)", officialUrl: "https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215", officialLabel: "NWS Clayton Lake forecast", historyUrl: "https://www.weather.gov/wrh/timeseries?site=K40B&hours=72", historyLabel: "NWS K40B Station History",
       eccc: "https://weather.gc.ca/en/location/index.html?coords=46.611,-69.522" },
+    { id: "fort-kent", name: "Fort Kent", state: "Maine", country: "USA", lat: 47.2559, lon: -68.5905, source: "nws" },
+    { id: "allagash", name: "Allagash", state: "Maine", country: "USA", lat: 47.0830, lon: -69.0427, source: "nws" },
     { id: "edmundston", name: "Edmundston", state: "New Brunswick", country: "Canada", lat: 47.3737, lon: -68.3251, source: "openmeteo",
       wxcom: "https://weather.com/ca/nb/city/edmundston/tenday",
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.364,-68.336" },
@@ -29,6 +31,9 @@ window.AW = {
     { id: "sainte-anne", name: "Sainte-Anne-de-Madawaska", state: "New Brunswick", country: "Canada", lat: 47.2058, lon: -68.3078, source: "openmeteo",
       wxcom: "https://weather.com/ca/nb/city/vallee-des-rivieres/tenday",
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.249%2C-68.023&wbdisable=true" }
+    ,{ id: "clair", name: "Clair", state: "New Brunswick", country: "Canada", lat: 47.2527, lon: -68.6034, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.253,-68.603" },
+    { id: "grand-falls", name: "Grand Falls", state: "New Brunswick", country: "Canada", lat: 47.0476, lon: -67.7408, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.048,-67.741" },
+    { id: "saint-leonard", name: "Saint-Léonard", state: "New Brunswick", country: "Canada", lat: 47.1652, lon: -67.9245, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.165,-67.924" }
   ],
   LONG_LAKE: { lat: 47.194, lon: -68.25 },
   VALLEY_BOUNDS: [[46.35, -69.75], [47.60, -67.35]],
@@ -78,5 +83,5 @@ window.AW = {
      inside Acadia Weather territory. A Maine-wide alert is never presented
      as affecting every community. */
   TERRITORY_WORDS: ["madawaska", "frenchville", "grand isle", "st. agatha", "st agatha",
-    "aroostook", "northwest aroostook", "northeast aroostook", "fort kent", "estcourt", "clayton lake"]
+    "aroostook", "northwest aroostook", "northeast aroostook", "fort kent", "allagash", "estcourt", "clayton lake"]
 };
