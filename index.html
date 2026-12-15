@@ -17,7 +17,7 @@
     <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
-  <nav id="main-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="daily.html">Daily Outlook</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About</a></nav>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About</a></nav>
   <div class="unit-toggle" role="group" aria-label="Temperature units">
     <button type="button" data-unit="F" class="unit-btn active" aria-pressed="true">&deg;F</button>
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
@@ -32,7 +32,7 @@
     <p class="hero-text">Local weather information for communities along the Upper Saint John Valley and the Qu&eacute;bec border region &mdash; from Edmundston to St. Agatha, on both sides of the Saint John River.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="radar.html">Explore radar <span aria-hidden="true">&nearr;</span></a>
-      <a class="button button-quiet" href="weekly.html">Weekly Outlook</a>
+      <a class="button button-quiet" href="daily.html#weekly">Weekly Outlook</a>
       <a class="button button-quiet" href="#coverage">Our coverage</a>
     </div>
   </div>
@@ -117,7 +117,7 @@
     <article class="panel-card"><span class="panel-kicker">CURRENT TEMPERATURES</span><h3>All 15 communities</h3><div id="panel-temps" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">CURRENT DEW POINTS</span><h3>All 15 communities</h3><div id="panel-dew" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">SOURCES &amp; ACCURACY</span><h3>Where each number comes from</h3><p id="panel-source-note" class="panel-note">Loading sources…</p><p class="panel-note"><a href="#accuracy">How accuracy works &nearr;</a></p></article>
-    <a class="panel-card" href="weekly.html"><span class="panel-kicker">WEEKLY OUTLOOK</span><h3>Dec 6–19 data pack</h3><p>Fourteen days in the 10-section OWS format, plus the Nov 29–Dec 5 archive.</p><p class="panel-note">Weekly Outlook &nearr;</p></a>
+    <a class="panel-card" href="daily.html#weekly"><span class="panel-kicker">WEEKLY OUTLOOK</span><h3>Dec 6–19 data pack</h3><p>Fourteen days in the 10-section OWS format, plus the Nov 29–Dec 5 archive.</p><p class="panel-note">Weekly Outlook &nearr;</p></a>
     <a class="panel-card" href="river.html"><span class="panel-kicker">RIVER MONITORING</span><h3>Saint John River</h3><p>Live USGS gauge below Fish River, near Fort Kent, plus the Long Lake, Saint Agatha satellite lake level.</p><p class="panel-note">River monitoring &nearr;</p></a>
     <a class="panel-card" href="cameras.html"><span class="panel-kicker">WEATHER CAMERAS</span><h3>Valley cameras</h3><p>Madawaska Cam, KFVE Frenchville, and Sainte-Anne-de-Madawaska — linked live.</p><p class="panel-note">Cameras &nearr;</p></a>
     <a class="panel-card" href="alerts.html"><span class="panel-kicker">ALERTS</span><h3>Warnings &amp; watches</h3><p>Live NWS alerts for Maine and live ECCC alerts for New Brunswick, filtered to our territory.</p><p class="panel-note">Alerts &nearr;</p></a>
@@ -153,11 +153,11 @@
 <section class="section" id="weekly-preview" style="background:#eaf0f2">
   <div class="section-heading"><div><p class="eyebrow">WEEKLY OUTLOOK &amp; BROADCAST</p><h2>This week in the valley</h2></div></div>
   <p class="section-intro" id="weekly-preview-live"><strong>Live 7-day outlook loading…</strong> This section is generated from the live NWS + Open-Meteo feeds on every page load.</p>
-  <p class="section-intro">The Dec 6–19, 2026 data pack is kept as a dated archive on the <a href="weekly.html">Weekly Outlook page</a> — it is not the current forecast. Dec 6–9 have already happened.</p>
+  <p class="section-intro">The Dec 6–19, 2026 data pack is kept as a dated archive on the <a href="daily.html#weekly">Weekly Outlook page</a> — it is not the current forecast. Dec 6–9 have already happened.</p>
   <div class="callout"><h3>Weekly broadcast</h3>
   <p>Broadcasts air <strong>Saturdays at 8:30 PM ET</strong>, covering Sunday&ndash;Saturday. Maine times are ET; New Brunswick times are AST, 1 hour ahead.</p>
   <p><strong>Next broadcast:</strong> <span data-next-broadcast>Loading next broadcast date…</span><br><span class="data-note" data-broadcast-note></span></p>
-  <p><a class="button button-primary" href="weekly.html">Read the Weekly Outlook &nearr;</a></p></div>
+  <p><a class="button button-primary" href="daily.html#weekly">Read the Weekly Outlook &nearr;</a></p></div>
 </section>
 
 <section class="section" id="coverage">
@@ -199,7 +199,7 @@
   </nav>
   <nav class="footer-links" aria-label="Site pages">
     <strong>Acadia Weather</strong>
-    <a href="daily.html">Daily Outlook</a><a href="forecast.html">Forecasts</a><a href="weekly.html">Weekly Outlook</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About &amp; data sources</a>
+    <a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About &amp; data sources</a>
   </nav>
   <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
 </footer>
