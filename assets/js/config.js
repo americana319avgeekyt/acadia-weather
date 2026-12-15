@@ -54,7 +54,7 @@ window.AW = {
      publication_datetime, expiration_datetime, event_end_datetime,
      alert_text_en. No key. */
   ECCC_ALERTS: "https://api.weather.gc.ca/collections/weather-alerts/items",
-  ECCC_ALERTS_BBOX: "-69.8,46.4,-67.5,47.6", /* coverage: all 10 communities + Long Lake, Saint Agatha (expanded Dec 13, 2026 for Estcourt Station + Clayton Lake) */
+  ECCC_ALERTS_BBOX: "-69.8,46.4,-67.5,47.6", /* coverage: all 15 communities + Long Lake, Saint Agatha (expanded Dec 14, 2026; verify before expanding west for remote Québec towns) */
   NWS_ALERTS_ME: "https://api.weather.gov/alerts/active?area=ME",
   NWS_ZFP_CAR: "https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0",
   USGS_GAUGE: { site: "01014000", name: "St. John River below Fish River, near Fort Kent, Maine",

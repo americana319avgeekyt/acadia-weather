@@ -529,7 +529,7 @@
       var a = d.astro;
       return "<tr><td><strong>" + d.town.name + "</strong></td><td>" + (a ? fmtTimeShort(a.sunrise, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? fmtTimeShort(a.sunset, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? dayLengthHtml(a.dayLengthSec) : "—") + "</td></tr>";
     }).join("");
-    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all ten communities</caption>' +
+    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all 15 communities</caption>' +
       "<thead><tr><th>Town</th><th>Sunrise</th><th>Sunset</th><th>Day length</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
       '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine, AST for New Brunswick). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
   }
