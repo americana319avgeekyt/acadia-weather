@@ -55,15 +55,18 @@
   function renderUS() {
     var shown = usAlerts.filter(function (a) { return filter === "all" || a.cat === filter; });
     if (countEl) {
+      var nbCount = caAlerts.filter(function (a) { return /new brunswick|^nb$/i.test(a.p.province || ""); }).length;
+      var qcCount = caAlerts.filter(function (a) { return /qu.bec|^qc$/i.test(a.p.province || ""); }).length;
+      var otherCa = caAlerts.length - nbCount - qcCount;
       var total = usAlerts.length + caAlerts.length;
       countEl.textContent = total === 0
-        ? "No alerts in effect for the Acadia Weather territory (checked live just now — NWS Maine + ECCC New Brunswick)."
-        : total + " alert" + (total > 1 ? "s" : "") + " in effect for the Acadia Weather territory (" + usAlerts.length + " U.S., " + caAlerts.length + " Canadian)" +
+        ? "No alerts in effect for the Acadia Weather territory (checked live just now — NWS Maine + ECCC New Brunswick and neighbouring Québec)."
+        : total + " alert" + (total > 1 ? "s" : "") + " in effect (" + usAlerts.length + " U.S. Maine, " + nbCount + " New Brunswick, " + qcCount + " neighbouring Québec" + (otherCa ? ", " + otherCa + " other Canadian" : "") + ")" +
           (outsideCount ? " — " + outsideCount + " other Maine alert" + (outsideCount > 1 ? "s" : "") + " outside our territory (see NWS Caribou)." : ".");
     }
     if (!shown.length) {
       listEl.innerHTML = usAlerts.length === 0
-        ? '<div class="callout"><h3>No U.S. alerts in effect</h3><p>As of the latest check, no National Weather Service alert covers Madawaska, Frenchville, Grand Isle, or St. Agatha. This page checks the live NWS feed each time it loads (area, zone, and per-town queries).</p></div>'
+        ? '<div class="callout"><h3>No U.S. alerts in effect</h3><p>As of the latest check, no National Weather Service alert covers our eight Maine communities. This page checks the live NWS feed each time it loads (area, zone, and per-town queries).</p></div>'
         : '<p class="loading">No alerts in this category right now.</p>';
       return;
     }
@@ -85,7 +88,7 @@
   function renderCA() {
     if (!caListEl) return;
     if (!caAlerts.length) {
-      caListEl.innerHTML = '<div class="callout"><h3>No Canadian alerts in effect</h3><p>As of the latest check, no ECCC alert covers Edmundston, Rivière-Verte, Baker Brook, or Sainte-Anne-de-Madawaska. This is a live check of the ECCC weather-alerts feed (api.weather.gc.ca) for the valley, not a static statement.</p></div>';
+      caListEl.innerHTML = '<div class="callout"><h3>No Canadian alerts in effect</h3><p>As of the latest check, no ECCC alert covers our seven New Brunswick communities or the neighbouring Québec towns in the check area. This is a live check of the ECCC weather-alerts feed (api.weather.gc.ca) for the valley, not a static statement.</p></div>';
       return;
     }
     caListEl.innerHTML = caAlerts.map(function (a) {
@@ -112,7 +115,7 @@
   });
 
   listEl.innerHTML = '<p class="loading">Checking the live National Weather Service alerts feed for Maine…</p>';
-  if (caListEl) caListEl.innerHTML = '<p class="loading">Checking the live ECCC weather-alerts feed for New Brunswick…</p>';
+  if (caListEl) caListEl.innerHTML = '<p class="loading">Checking the live ECCC weather-alerts feed for New Brunswick and neighbouring Québec…</p>';
 
   /* --- Live checks, re-run every 10 min. On a failed re-check the last
      good rendering stays, with a "could not refresh" note — never silently

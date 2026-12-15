@@ -13,7 +13,7 @@
     d.setDate(d.getDate() + add);
     var end = new Date(d); end.setDate(end.getDate() + 7);
     var fmt = function (x) { return x.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }); };
-    return { broadcast: fmt(d) + ", 8:30 PM ET", coverage: "Sunday, " + fmt(new Date(d.getTime() + 86400000)).replace(/, \d{4}$/, "") + " – Saturday, " + fmt(end) };
+    return { broadcast: fmt(d) + ", 8:30 PM ET", coverage: fmt(new Date(d.getTime() + 86400000)).replace(/, \d{4}$/, "") + " – " + fmt(end) };
   }
   var nb = nextSaturday();
   document.querySelectorAll("[data-next-broadcast]").forEach(function (el) {
