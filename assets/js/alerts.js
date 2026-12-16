@@ -79,7 +79,7 @@
         '<span class="badge badge-info">' + esc(p.severity || "Unknown severity") + '</span>' +
         "<h3>" + esc(p.event) + "</h3>" +
         '<div class="alert-meta">Affected area: ' + esc(p.areaDesc || "—") +
-        "<br>Effective: " + fmt(p.effective) + " · Expires: " + fmt(p.expires) +
+        "<br>In effect: " + fmt(p.onset || p.effective) + " – " + fmt(p.ends || p.expires) +
         "<br>Issued by: " + esc(p.senderName || "National Weather Service") + "</div>" +
         (p.description ? '<p class="alert-desc">' + esc(p.description) + "</p>" : "") +
         (p.instruction ? '<div class="alert-inst"><strong>What to do:</strong><br>' + esc(p.instruction) + "</div>" : "") +
