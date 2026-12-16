@@ -49,6 +49,7 @@
     try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/Moncton", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " AST"; }
     catch (e) { return iso; }
   }
+  function titleCase(s){return String(s||"").toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});}
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -75,9 +76,9 @@
     listEl.innerHTML = shown.map(function (a) {
       var p = a.p;
       return '<article class="alert-card sev-' + (p.severity || "").toLowerCase() + '">' +
-        '<span class="badge badge-' + a.cat + '">' + a.cat + '</span> ' +
+        '<span class="badge badge-' + a.cat + '">' + titleCase(a.cat) + '</span> ' +
         '<span class="badge badge-info">' + esc(p.severity || "Unknown severity") + '</span>' +
-        "<h3>" + esc(p.event) + "</h3>" +
+        "<h3>" + esc(titleCase(p.event)) + "</h3>" +
         '<div class="alert-meta">Affected area: ' + esc(p.areaDesc || "—") +
         "<br>In effect: " + fmt(p.onset || p.effective) + " – " + fmt(p.ends || p.expires) +
         "<br>Issued by: " + esc(p.senderName || "National Weather Service") + "</div>" +
@@ -96,9 +97,9 @@
     caListEl.innerHTML = caAlerts.map(function (a) {
       var p = a.p;
       return '<article class="alert-card">' +
-        '<span class="badge badge-' + a.cat + '">' + a.cat + '</span> ' +
+        '<span class="badge badge-' + a.cat + '">' + titleCase(a.cat) + '</span> ' +
         '<span class="badge badge-info">ECCC</span>' +
-        "<h3>" + esc(p.alert_name_en) + "</h3>" +
+        "<h3>" + esc(titleCase(p.alert_name_en)) + "</h3>" +
         '<div class="alert-meta">Area: ' + esc(p.feature_name_en || "—") + " (" + esc(p.province || "NB") + ")" +
         "<br>Published: " + fmtCA(p.publication_datetime) + " · Expires: " + fmtCA(p.expiration_datetime) +
         (p.event_end_datetime ? "<br>Event ends: " + fmtCA(p.event_end_datetime) : "") + "</div>" +
