@@ -25,7 +25,7 @@
   var caListEl = document.getElementById("alerts-list-ca");
   var countEl = document.getElementById("alerts-count");
   var filter = "all";
-  var usAlerts = [], caAlerts = [], outsideCount = 0;
+  var usAlerts = [], caAlerts = [], outsideCount = 0, usFeedFailed = false;
 
   function categoryOf(ev) {
     ev = (ev || "").toLowerCase();
@@ -65,7 +65,9 @@
           (outsideCount ? " — " + outsideCount + " other Maine alert" + (outsideCount > 1 ? "s" : "") + " outside our territory (see NWS Caribou)." : ".");
     }
     if (!shown.length) {
-      listEl.innerHTML = usAlerts.length === 0
+      listEl.innerHTML = (usFeedFailed && usAlerts.length === 0)
+        ? '<div class="error-box"><strong>Could not load the live U.S. alerts feed.</strong> The National Weather Service API did not respond to one or more queries. This does not mean there are no alerts — check <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a> directly.</div>'
+        : usAlerts.length === 0
         ? '<div class="callout"><h3>No U.S. alerts in effect</h3><p>As of the latest check, no National Weather Service alert covers our eight Maine communities. This page checks the live NWS feed each time it loads (area, zone, and per-town queries).</p></div>'
         : '<p class="loading">No alerts in this category right now.</p>';
       return;
@@ -140,7 +142,7 @@
       .then(function (d) { return { via: q.via, features: d.features || [] }; })
       .catch(function () { return { via: q.via, features: [], failed: true }; });
   })).then(function (results) {
-    var anyFailed = results.some(function (r) { return r.failed; });
+    usFeedFailed = results.some(function (r) { return r.failed; });
     outsideCount = 0; usAlerts = [];
     results.forEach(function (res) {
       res.features.forEach(function (f) {
@@ -151,9 +153,6 @@
         else outsideCount++;
       });
     });
-    if (anyFailed && !usAlerts.length) {
-      listEl.innerHTML = '<div class="error-box"><strong>Could not load the live U.S. alerts feed.</strong> The National Weather Service API did not respond to one or more queries. This does not mean there are no alerts — check <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a> directly.</div>';
-    }
     render();
   });
 
