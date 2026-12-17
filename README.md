@@ -20,11 +20,23 @@ the navy header), large in the homepage hero, and on the About page. The
 small inline-SVG "AW" mark remains only as a fallback if the image fails
 to load. The logo is a local file — it is not hotlinked from anywhere.
 
-## Coverage (exact — do not expand)
+## Coverage (exact — 23 communities, expanded Dec 16, 2026)
 
-- **Maine, USA:** Grand Isle, Madawaska, Frenchville, St. Agatha
-- **New Brunswick, Canada:** Edmundston, Rivière-Verte, Baker Brook,
-  Sainte-Anne-de-Madawaska
+- **Maine, USA (8):** Madawaska, Frenchville, Grand Isle, St. Agatha,
+  Estcourt Station, Clayton Lake (Maine communities surrounded by Canada —
+  covered with BOTH NWS and ECCC at the same time; pinned stations
+  ESCM1/K40B), Fort Kent, Allagash
+- **New Brunswick, Canada (7):** Edmundston, Rivière-Verte, Baker Brook,
+  Sainte-Anne-de-Madawaska, Clair, Grand Falls, Saint-Léonard (AST,
+  America/Moncton)
+- **Québec, Canada (8, added Dec 16, 2026):** Pohénégamook, Saint-Adalbert,
+  Saint-Marcel, Sainte-Félicité, Saint-Omer, Sainte-Perpétue,
+  Saint-Athanase, Saint-Pamphile (ET, America/Toronto; ECCC linked,
+  Open-Meteo supplementary, one batched Canadian request)
+- **Offices:** Madawaska main office; Clayton Lake remote office
+  (Estcourt Station/Clayton Lake); Grand Falls remote office (New Brunswick
+  side); Pohénégamook remote office (Québec side) — all side offices are
+  remote offices. Edmundston is a covered town, not an office.
 - **Features:** Saint John River (Fleuve Saint-Jean), Long Lake,
   Saint Agatha, Québec border region
 
@@ -77,7 +89,7 @@ email set to East Side, RI is still never a source for local numbers.
 
 | Page | What it does |
 |---|---|
-| `daily.html` | **Acadia Weather Outlook** — the daily bulletin in CFWF style, issued by Meteorologist Jarvis, generated and published every evening at 8:00 PM ET for the next day; bulletin HTML lives between `DAILY-BULLETIN-START/END` markers, homepage summary panel between `DAILY-PANEL-START/END` markers in `index.html` |
+| `daily.html` | **Acadia Weather Outlook** — the daily bulletin in CFWF style, issued by Forecaster Jarvis, generated and published every evening at 8:00 PM ET for the next day; bulletin HTML lives between `DAILY-BULLETIN-START/END` markers, homepage summary panel between `DAILY-PANEL-START/END` markers in `index.html` |
 | `index.html` | Lead story, live alert banner, 8-town temperature strip, big current block with Details table, Hourly / 3-Day / 7-Day / Weekend tabs, hourly table, Astronomy, panels grid, weekly preview, coverage map |
 | `forecast.html` | Town strip + big current block + the same tabs, full 7-day + hourly (with dew point), Astronomy |
 | `weekly.html` | Weekly Outlook: the current week is GENERATED LIVE from the NWS + Open-Meteo 7-day feeds on every page load (10 sections), with a dated Dec 10, 2026 fresh-check correction note. Below it, the combined Dec 6–19, 2026 archive (14 days: Week 1 issued Dec 4, broadcast Dec 5; Week 2 pulled Dec 9, broadcast Dec 12) + archive week Nov 29–Dec 5, 2026, clearly date-stamped. Data only — no broadcast script, no video. |
