@@ -181,7 +181,17 @@ const STATIONS=[
   serves:"Millinocket, Seboomook, Canada Falls, Ripogenus and Caribou, and Nesowadnehunk and Abol",
   area:"the southern tier of the North Maine Woods, south of Mount Katahdin"}
 ];
-const NMW_GAUGES=["01010000","01010070","01010500","01011000","01013500","01015800","01017000","01027200","01027240","01029100"];
+const NMW_GAUGES=[
+ {id:"01010000",name:"St. John River at Ninemile Bridge",office:"Estcourt, QC Office"},
+ {id:"01010070",name:"Big Black River nr Depot Mtn",office:"Estcourt, QC Office"},
+ {id:"01010500",name:"St. John River at Dickey",office:"Estcourt, QC Office"},
+ {id:"01011000",name:"Allagash River nr Allagash",office:"Estcourt, QC Office"},
+ {id:"01013500",name:"Fish River near Fort Kent",office:"Estcourt, QC Office"},
+ {id:"01015800",name:"Aroostook River at Masardis",office:"Clayton Lake Office"},
+ {id:"01017000",name:"Aroostook River at Washburn",office:"Clayton Lake Office"},
+ {id:"01027200",name:"North Branch Penobscot nr Pittston Farm",office:"Millinocket Office"},
+ {id:"01027240",name:"South Branch Penobscot nr Canada Falls",office:"Millinocket Office"},
+ {id:"01029100",name:"East Branch Penobscot below Grand Lake Matagamon",office:"Millinocket Office"}];
 const WMO={0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"depositing rime fog",51:"light drizzle",53:"drizzle",55:"dense drizzle",56:"light freezing drizzle",57:"freezing drizzle",61:"light rain",63:"rain",65:"heavy rain",66:"light freezing rain",67:"freezing rain",71:"light snow",73:"snow",75:"heavy snow",77:"snow grains",80:"light rain showers",81:"rain showers",82:"violent rain showers",85:"light snow showers",86:"snow showers",95:"thunderstorms",96:"thunderstorms with hail",99:"thunderstorms with hail"};
 
 /* ---------- feed state: every feed keeps its own honest state ---------- */
@@ -252,14 +262,16 @@ async function loadRivers(){
     feeds.riverValley={state:"ok",out};
   }catch(e){feeds.riverValley={state:"failed",err:e.message}}
   try{
-    const d=await getJSON("https://waterservices.usgs.gov/nwis/iv/?format=json&sites="+NMW_GAUGES.join(",")+"&parameterCd=00060,00065");
-    const sites=new Set();let ice=0;const iceSites=new Set();
+    const d=await getJSON("https://waterservices.usgs.gov/nwis/iv/?format=json&sites="+NMW_GAUGES.map(g=>g.id).join(",")+"&parameterCd=00060,00065");
+    const sites=new Set();const iceSites=new Set();let matagamonHeight=null;
     for(const ts of d.value.timeSeries){
       const code=ts.sourceInfo.siteCode[0].value;const v=ts.values[0].value.slice(-1)[0];
       if(v&&v.value!=="-999999")sites.add(code);
-      if(v&&(v.qualifiers||[]).some(q=>/ice/i.test(q))&&!iceSites.has(code)){iceSites.add(code);ice++;}
+      if(v&&(v.qualifiers||[]).includes("Ice"))iceSites.add(code);
+      if(code==="01029100"&&ts.variable.variableCode[0].value==="00065"&&v&&v.value!=="-999999")matagamonHeight=Number(v.value);
     }
-    feeds.riverWoods={state:"ok",reporting:sites.size,total:NMW_GAUGES.length,ice};
+    const iceGauges=NMW_GAUGES.filter(g=>iceSites.has(g.id));
+    feeds.riverWoods={state:"ok",reporting:sites.size,total:NMW_GAUGES.length,ice:iceGauges.length,iceGauges,matagamonHeight};
   }catch(e){feeds.riverWoods={state:"failed",err:e.message}}
 }
 async function loadAll(){
@@ -314,6 +326,36 @@ function buildStationSegments(st,nextSt){
     alertText="There are no watches, warnings, or advisories in effect for "+st.area+" at this time.";
   }
   segs.push({station:st,kind:"Alerts",text:alertText,tone});
+
+  /* Weather in the NMW desk statements, in the desk's own bulletin format.
+     River Ice Notice is issued from Clayton Lake and carried on the Estcourt
+     and Clayton Lake stations, listing each ice-affected gauge with its
+     office. Blowing Snow / Flash Freeze comes from Clayton Lake; the Low
+     River Statement from Millinocket. */
+  const bulletin=(title,office,body)=>title+". The Weather in the NMW Center in "+office+
+    " has issued a "+title+". Precautionary, preparedness actions. "+body+
+    " Additional details. In effect until further notice. "+
+    "Weather in the NMW is an independent Acadia Weather desk, not NWS or ECCC. "+
+    "Official warnings: weather dot gov, weather dot gc dot ca.";
+  if((st.id==="estcourt"||st.id==="clayton-lake")&&feeds.riverWoods.state==="ok"&&feeds.riverWoods.iceGauges.length){
+    segs.push({station:st,kind:"River Ice Notice",text:bulletin("River Ice Notice","Clayton Lake",
+      "The following gauges report the U.S.G.S. Ice qualifier. Stage and discharge may be ice-affected: "+
+      feeds.riverWoods.iceGauges.map(g=>g.name+" (U.S.G.S. "+g.id+", "+g.office+")").join("; ")+".")});
+  }
+  if(st.id==="clayton-lake"&&feeds.nwsAlerts.state==="ok"&&
+     /blowing snow|flash freeze/i.test(JSON.stringify(feeds.nwsAlerts.items))){
+    segs.push({station:st,kind:"Blowing Snow and Flash Freeze Statement",
+      text:bulletin("Blowing Snow and Flash Freeze Statement","Clayton Lake",
+        "Use caution on woods roads. Blowing snow may reduce visibility and wet surfaces may flash freeze.")});
+  }
+  if(st.id==="millinocket"&&feeds.riverWoods.state==="ok"&&feeds.riverWoods.matagamonHeight!=null&&
+     feeds.riverWoods.matagamonHeight<=2.50&&feeds.riverWoods.matagamonHeight>=0){
+    segs.push({station:st,kind:"Low River Statement",
+      text:bulletin("Low River Statement","Millinocket",
+        "East Branch Penobscot below Grand Lake Matagamon (U.S.G.S. 01029100) gage height "+
+        feeds.riverWoods.matagamonHeight.toFixed(2)+" feet. Action stage 7.5 feet, flood stage 8.5 feet, "+
+        "minimum operational limit 1.91 feet. Exposed rocks and shallows may be hazardous.")});
+  }
 
   /* current conditions */
   let condText;
