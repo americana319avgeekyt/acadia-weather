@@ -104,7 +104,6 @@
      tributaries secondary. Every station below was verified publishing
      current readings on Dec 16, 2026 before being listed as live:
      USGS 01011000 Allagash (height live, discharge Ice-flagged),
-     USGS 01017000 Aroostook at Washburn regional (same ice pattern),
      WSC via ECCC GeoMet hydrometric-realtime: 01AD004 Edmundston
      (level only), 01AF002 Grand Falls, 01AF007 Grande Riviere,
      01AF009 Iroquois. Stations checked and NOT live (listed in HTML as
@@ -119,7 +118,6 @@
   ];
   var USGS_TRIB = [
     { id: "01011000", name: "Allagash River near Allagash, Maine", lat: 47.0697, lon: -69.0794 },
-    { id: "01017000", name: "Aroostook River at Washburn, Maine (regional — not a covered town)", lat: 46.7772, lon: -68.1572 }
   ];
   function fmtAST(iso) {
     try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/Moncton", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
