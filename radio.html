@@ -99,7 +99,7 @@
 <section class="section" style="padding-top:40px">
   <div class="section-heading"><div><p class="eyebrow">THE NETWORK</p><h2>Six stations, two desks</h2></div>
   <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
-  <p class="section-intro">Tap a station to tune to it on its own, or run the network loop and hear all six in order, CH-1 through CH-6, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
+  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all six in order, CH-1 through CH-6, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
   <div class="station-grid" id="station-grid"></div>
   <p class="feedline" id="feedline" style="margin-top:18px"></p>
 </section>
@@ -450,7 +450,7 @@ function stationCard(st){
     '<div class="desk">'+esc(st.desk)+"</div>"+
     '<div class="temp">'+temp+"</div>"+
     '<div class="cond">'+esc(cond)+"</div>"+
-    '<div class="meta">'+meta+"</div></button>";
+    '<div class="meta">'+meta+'<br><strong style="color:var(--blue)">▶ Listen to CH-'+st.ch+" only</strong></div></button>";
 }
 function renderCards(){
   $("#station-grid").innerHTML=STATIONS.map(stationCard).join("");
@@ -591,9 +591,9 @@ function updateButtons(){
 function tune(id){
   tunedId=id;mode="station";renderCards();updateButtons();
   const st=STATIONS.find(s=>s.id===id);
-  setDial(playing?"ON AIR":"STANDBY","CH-"+st.ch+" · "+st.name+" — "+st.place,
-    playing?"Tuned — this station starts at the next segment.":"Tuned to "+st.name+". Press play.");
-  if(playing)playFrom(0);
+  setDial("ON AIR","CH-"+st.ch+" · "+st.name+" — "+st.place,
+    "Tuned to "+st.name+" only. It loops this station until you pick another or hit Network loop.");
+  playFrom(0);
 }
 $("#btn-play").addEventListener("click",()=>{
   if(paused){paused=false;if(synth)synth.resume();setDial("ON AIR");updateButtons();return}
