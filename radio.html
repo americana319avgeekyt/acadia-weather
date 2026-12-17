@@ -591,6 +591,7 @@ function updateButtons(){
 function tune(id){
   tunedId=id;mode="station";renderCards();updateButtons();
   const st=STATIONS.find(s=>s.id===id);
+  try{history.replaceState(null,"","?station="+st.id)}catch(e){}
   setDial("ON AIR","CH-"+st.ch+" · "+st.name+" — "+st.place,
     "Tuned to "+st.name+" only. It loops this station until you pick another or hit Network loop.");
   playFrom(0);
@@ -647,6 +648,11 @@ $("#year").textContent=new Date().getFullYear();
   await loadAll();
   currentCycle=buildCycle();
   renderCards();renderTranscript(currentCycle);
+  const want=new URLSearchParams(location.search).get("station");
+  const preset=STATIONS.find(s=>s.id===want||String(s.ch)===want);
+  if(preset){tunedId=preset.id;mode="station";renderCards();updateButtons();
+    setDial("STANDBY","CH-"+preset.ch+" · "+preset.name+" — "+preset.place,
+      "Tuned to "+preset.name+" only. Press play — browsers need a tap before the voice can start.");}
   $("#dial-meta").textContent="Six stations loaded. Cycle built "+cycleBuiltAt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" ET from live feeds.";
   setInterval(async()=>{
     if(playing)return; /* a playing cycle rebuilds itself at the wrap */
