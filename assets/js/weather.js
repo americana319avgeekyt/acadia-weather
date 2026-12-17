@@ -11,15 +11,17 @@
    Details table (dew point / humidity / feels like / wind / pressure),
    Astronomy (sunrise / sunset / day length).
    Maine towns: National Weather Service api.weather.gov (no key).
-   New Brunswick towns: Open-Meteo, clearly labelled as such — never
-   labelled as ECCC/NWS data. Official ECCC text forecasts are linked
-   from every NB town card. Sunrise/sunset/day length come from
+   New Brunswick and Québec towns: Open-Meteo, clearly labelled as such —
+   never labelled as ECCC/NWS data. Official ECCC text forecasts are linked
+   from every Canadian town card. All Canadian towns (NB + Québec) are
+   fetched in ONE batched Open-Meteo request, never separate calls. Sunrise/sunset/day length come from
    Open-Meteo daily data for every town (labelled). Open-Meteo has no
    moonrise/moonset, so no moon times are shown anywhere — they are
    omitted rather than invented.
    TIMEZONES: Maine = America/New_York (ET). New Brunswick = America/Moncton
-   (AST, 1 hour ahead of ET). America/Toronto is Eastern time and must NOT
-   be used for New Brunswick — that bug showed NB times 1 hour behind AST.
+   (AST, 1 hour ahead of ET). Québec = America/Toronto (ET, same as Maine).
+   America/Toronto must NOT be used for New Brunswick — that bug showed NB
+   times 1 hour behind AST — and America/Moncton must NOT be used for Québec.
    STATIONS: the nearest NWS reporting station for ALL four Maine towns is
    KFVE (Northern Aroostook Regional Airport, Frenchville), per the NWS
    points/stations responses — 2.9 mi from St. Agatha, 3.6 mi from
@@ -108,8 +110,8 @@
       return r.json();
     });
   }
-  function tzOf(town) { return town.country === "Canada" ? "America/Moncton" : "America/New_York"; }
-  function tzLabel(town) { return town.country === "Canada" ? "AST" : "ET"; }
+  function tzOf(town) { return town.state === "New Brunswick" ? "America/Moncton" : town.state === "Québec" ? "America/Toronto" : "America/New_York"; }
+  function tzLabel(town) { return town.state === "New Brunswick" ? "AST" : "ET"; }
 
   /* --- Age / staleness. Obs >90 min old, forecast issue >6 h old = stale.
      KFVE reports hourly and NWS ingestion lags, so a 60-min badge fired
@@ -256,13 +258,29 @@
         ]).then(function (res) { return { daily: res[0].properties, hourly: res[1].properties }; });
       });
   }
+  /* ONE batched Open-Meteo request for ALL Canadian towns (NB + Québec
+     together), never separate calls (rate limits, Dec 10-16, 2026).
+     timezone=auto gives each location its own timezone in the response
+     (Moncton/AST for NB, Toronto/ET for Québec). */
+  var omBatchPromise = null;
   function omForecast(town) {
-    var q = "latitude=" + town.lat + "&longitude=" + town.lon +
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m" +
-      "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,dew_point_2m" +
-      "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum,weather_code,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration" +
-      "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=" + encodeURIComponent(tzOf(town)) + "&forecast_days=7";
-    return fetchJSON("https://api.open-meteo.com/v1/forecast?" + q);
+    var ca = AW.TOWNS.filter(function (t) { return t.source === "openmeteo"; });
+    if (!omBatchPromise) {
+      var q = "latitude=" + ca.map(function (t) { return t.lat; }).join(",") +
+        "&longitude=" + ca.map(function (t) { return t.lon; }).join(",") +
+        "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m" +
+        "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,dew_point_2m" +
+        "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum,weather_code,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration" +
+        "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&forecast_days=7";
+      omBatchPromise = fetchJSON("https://api.open-meteo.com/v1/forecast?" + q)
+        .then(function (d) { return Array.isArray(d) ? d : [d]; });
+      omBatchPromise.catch(function () { omBatchPromise = null; });
+    }
+    var idx = ca.indexOf(town);
+    return omBatchPromise.then(function (arr) {
+      if (!arr[idx]) throw new Error("town missing from batched Open-Meteo response");
+      return arr[idx];
+    });
   }
   function omDaily(town) {
     /* Precipitation/snow amounts + gusts for ANY town (incl. Maine), because
@@ -371,7 +389,7 @@
     };
   }
   function loadTown(town, force) {
-    if (force) delete cache[town.id];
+    if (force) { delete cache[town.id]; omBatchPromise = null; }
     if (cache[town.id]) return cache[town.id];
     var p;
     if (town.source === "nws") {
@@ -462,7 +480,7 @@
         return { town: town, current: cur, daily: days, hourly: hourly, precipDaily: precipDaily,
           astro: astroDaily[0], astroDaily: astroDaily,
           issuedAt: withOffset(d.current.time, d.utc_offset_seconds), fetchedAt: new Date().toISOString(),
-          sourceNote: "Source: Open-Meteo (supplementary model data for New Brunswick — not an ECCC forecast). Times in " + tzLabel(town) + ". " +
+          sourceNote: "Source: Open-Meteo (supplementary model data for " + town.state + " — not an ECCC forecast). Times in " + tzLabel(town) + ". " +
             "Official text forecast: <a href=\"" + town.eccc + "\" target=\"_blank\" rel=\"noopener\">ECCC " + town.name + " &nearr;</a>" };
       });
     }
@@ -529,9 +547,9 @@
       var a = d.astro;
       return "<tr><td><strong>" + d.town.name + "</strong></td><td>" + (a ? fmtTimeShort(a.sunrise, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? fmtTimeShort(a.sunset, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? dayLengthHtml(a.dayLengthSec) : "—") + "</td></tr>";
     }).join("");
-    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all 15 communities</caption>' +
+    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all 23 communities</caption>' +
       "<thead><tr><th>Town</th><th>Sunrise</th><th>Sunset</th><th>Day length</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
-      '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine, AST for New Brunswick). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
+      '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine and Québec, AST for New Brunswick). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
   }
   function hourlySliceSummary(hourly, from, to) {
     var s = hourly.slice(from, to);
@@ -659,7 +677,7 @@
     }
     if (noteEl) {
       var any = AW.TOWNS.map(function (t) { return stripData[t.id]; }).filter(Boolean)[0];
-      noteEl.textContent = any ? "Maine towns: NWS, nearest station " + KFVE.id + " (Frenchville airport). New Brunswick towns: Open-Meteo model data. Times shown are each town's own observation time — see the big current block for the source and age of the selected town." : "";
+      noteEl.textContent = any ? "Maine towns: NWS, nearest station " + KFVE.id + " (Frenchville airport). New Brunswick and Québec towns: Open-Meteo model data. Times shown are each town's own observation time — see the big current block for the source and age of the selected town." : "";
     }
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
   }
@@ -777,7 +795,7 @@
       var all = (us || []).concat(ca || []);
       if (!all.length) {
         banner.classList.remove("has-alert");
-        banner.innerHTML = '<h2>No alerts in effect for the Upper Saint John Valley</h2><p>No National Weather Service alert covers our Maine towns and no ECCC alert covers our New Brunswick towns right now.</p><p class="data-note">' + stamp + ' &middot; <a href="alerts.html">See the alerts page &nearr;</a></p>';
+        banner.innerHTML = '<h2>No alerts in effect for the Upper Saint John Valley</h2><p>No National Weather Service alert covers our Maine towns and no ECCC alert covers our New Brunswick or Québec towns right now.</p><p class="data-note">' + stamp + ' &middot; <a href="alerts.html">See the alerts page &nearr;</a></p>';
       } else {
         banner.classList.add("has-alert");
         banner.innerHTML = '<h2>Alert in effect: ' + all[0].event + ' (' + all[0].src + ')</h2><p>' + all.map(function (a) { return a.event + " — " + (a.severity || ""); }).join("<br>") + '</p><p class="data-note">' + stamp + ' &middot; <a href="alerts.html">Full details on the alerts page &nearr;</a></p>';

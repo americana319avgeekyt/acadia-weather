@@ -44,9 +44,11 @@
     catch (e) { return iso; }
   }
   function fmtCA(iso) {
-    /* ECCC times are Atlantic — America/Moncton, NOT Toronto (Eastern). */
+    /* ECCC alerts now cover NB (Atlantic) and Québec (Eastern): show both. */
     if (!iso) return "—";
-    try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/Moncton", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " AST"; }
+    try { var d = new Date(iso);
+      return d.toLocaleString("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET / " +
+        d.toLocaleString("en-US", { timeZone: "America/Moncton", hour: "numeric", minute: "2-digit" }) + " AST"; }
     catch (e) { return iso; }
   }
   function titleCase(s){return String(s||"").toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});}
@@ -91,7 +93,7 @@
   function renderCA() {
     if (!caListEl) return;
     if (!caAlerts.length) {
-      caListEl.innerHTML = '<div class="callout"><h3>No Canadian alerts in effect</h3><p>As of the latest check, no ECCC alert covers our seven New Brunswick communities or the neighbouring Québec towns in the check area. This is a live check of the ECCC weather-alerts feed (api.weather.gc.ca) for the valley, not a static statement.</p></div>';
+      caListEl.innerHTML = '<div class="callout"><h3>No Canadian alerts in effect</h3><p>As of the latest check, no ECCC alert covers our seven New Brunswick or eight Québec communities in the check area. This is a live check of the ECCC weather-alerts feed (api.weather.gc.ca) for the valley, not a static statement.</p></div>';
       return;
     }
     caListEl.innerHTML = caAlerts.map(function (a) {

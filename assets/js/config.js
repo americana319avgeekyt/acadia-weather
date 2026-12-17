@@ -33,10 +33,23 @@ window.AW = {
       eccc: "https://weather.gc.ca/en/location/index.html?coords=47.249%2C-68.023&wbdisable=true" }
     ,{ id: "clair", name: "Clair", state: "New Brunswick", country: "Canada", lat: 47.2527, lon: -68.6034, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.253,-68.603" },
     { id: "grand-falls", name: "Grand Falls", state: "New Brunswick", country: "Canada", lat: 47.0476, lon: -67.7408, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.048,-67.741" },
-    { id: "saint-leonard", name: "Saint-Léonard", state: "New Brunswick", country: "Canada", lat: 47.1652, lon: -67.9245, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.165,-67.924" }
+    { id: "saint-leonard", name: "Saint-Léonard", state: "New Brunswick", country: "Canada", lat: 47.1652, lon: -67.9245, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.165,-67.924" },
+    /* Québec towns (added Dec 16, 2026, Owen) — Pohénégamook office for the
+       Québec side. Coordinates verified Dec 16, 2026 via Nominatim
+       (OpenStreetMap), L'Islet/Témiscouata municipalities near Clayton Lake
+       (same-name towns elsewhere in Québec/NB rejected). Québec is Eastern
+       (America/Toronto), NOT Atlantic. */
+    { id: "pohenegamook", name: "Pohénégamook", state: "Québec", country: "Canada", lat: 47.4552, lon: -69.2326, source: "openmeteo", office: "Pohénégamook", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.455,-69.233" },
+    { id: "saint-adalbert", name: "Saint-Adalbert", state: "Québec", country: "Canada", lat: 46.8644, lon: -69.8985, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=46.864,-69.898" },
+    { id: "saint-marcel", name: "Saint-Marcel", state: "Québec", country: "Canada", lat: 46.8980, lon: -70.0609, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=46.898,-70.061" },
+    { id: "sainte-felicite", name: "Sainte-Félicité", state: "Québec", country: "Canada", lat: 46.9654, lon: -69.9495, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=46.965,-69.950" },
+    { id: "saint-omer", name: "Saint-Omer", state: "Québec", country: "Canada", lat: 47.0598, lon: -69.7282, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.060,-69.728" },
+    { id: "sainte-perpetue", name: "Sainte-Perpétue", state: "Québec", country: "Canada", lat: 47.0575, lon: -69.9273, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.057,-69.927" },
+    { id: "saint-athanase", name: "Saint-Athanase", state: "Québec", country: "Canada", lat: 47.4387, lon: -69.4156, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.439,-69.416" },
+    { id: "saint-pamphile", name: "Saint-Pamphile", state: "Québec", country: "Canada", lat: 46.9615, lon: -69.7804, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=46.962,-69.780" }
   ],
   LONG_LAKE: { lat: 47.194, lon: -68.25 },
-  VALLEY_BOUNDS: [[46.35, -69.75], [47.60, -67.35]],
+  VALLEY_BOUNDS: [[46.35, -70.25], [47.60, -67.35]],
   RIVER_POINTS: [[47.40, -68.40], [47.37, -68.34], [47.35, -68.29], [47.33, -68.24], [47.30, -68.19], [47.28, -68.14]],
   GEOMET_URL: "https://geo.weather.gc.ca/geomet",
   GEOMET_LAYER: "RADAR_1KM_RRAI",
@@ -54,7 +67,7 @@ window.AW = {
      publication_datetime, expiration_datetime, event_end_datetime,
      alert_text_en. No key. */
   ECCC_ALERTS: "https://api.weather.gc.ca/collections/weather-alerts/items",
-  ECCC_ALERTS_BBOX: "-69.8,46.4,-67.5,47.6", /* coverage: all 15 communities + Long Lake, Saint Agatha (expanded Dec 14, 2026; verify before expanding west for remote Québec towns) */
+  ECCC_ALERTS_BBOX: "-70.2,46.4,-67.5,47.6", /* coverage: all 23 communities (8 Maine, 7 NB, 8 Québec) + Long Lake, Saint Agatha; expanded west Dec 16, 2026 for Québec towns (westernmost Saint-Marcel -70.061), existing coverage kept */
   NWS_ALERTS_ME: "https://api.weather.gov/alerts/active?area=ME",
   NWS_ZFP_CAR: "https://forecast.weather.gov/product.php?site=NWS&issuedby=CAR&product=ZFP&format=CI&version=1&glossary=0",
   USGS_GAUGE: { site: "01014000", name: "St. John River below Fish River, near Fort Kent, Maine",
