@@ -338,19 +338,19 @@ function buildStationSegments(st,nextSt){
     "Weather in the NMW is an independent Acadia Weather desk, not NWS or ECCC. "+
     "Official warnings: weather dot gov, weather dot gc dot ca.";
   if((st.id==="estcourt"||st.id==="clayton-lake")&&feeds.riverWoods.state==="ok"&&feeds.riverWoods.iceGauges.length){
-    segs.push({station:st,kind:"River Ice Notice",text:bulletin("River Ice Notice","Clayton Lake",
+    segs.push({station:st,kind:"River Ice Notice",tone:true,text:bulletin("River Ice Notice","Clayton Lake",
       "The following gauges report the U.S.G.S. Ice qualifier. Stage and discharge may be ice-affected: "+
       feeds.riverWoods.iceGauges.map(g=>g.name+" (U.S.G.S. "+g.id+", "+g.office+")").join("; ")+".")});
   }
   if(st.id==="clayton-lake"&&feeds.nwsAlerts.state==="ok"&&
      /blowing snow|flash freeze/i.test(JSON.stringify(feeds.nwsAlerts.items))){
-    segs.push({station:st,kind:"Blowing Snow and Flash Freeze Statement",
+    segs.push({station:st,kind:"Blowing Snow and Flash Freeze Statement",tone:true,
       text:bulletin("Blowing Snow and Flash Freeze Statement","Clayton Lake",
         "Use caution on woods roads. Blowing snow may reduce visibility and wet surfaces may flash freeze.")});
   }
   if(st.id==="millinocket"&&feeds.riverWoods.state==="ok"&&feeds.riverWoods.matagamonHeight!=null&&
      feeds.riverWoods.matagamonHeight<=2.50&&feeds.riverWoods.matagamonHeight>=0){
-    segs.push({station:st,kind:"Low River Statement",
+    segs.push({station:st,kind:"Low River Statement",tone:true,
       text:bulletin("Low River Statement","Millinocket",
         "East Branch Penobscot below Grand Lake Matagamon (U.S.G.S. 01029100) gage height "+
         feeds.riverWoods.matagamonHeight.toFixed(2)+" feet. Action stage 7.5 feet, flood stage 8.5 feet, "+
@@ -512,7 +512,7 @@ function renderTranscript(segs){
   let html="",lastStation=null;
   segs.forEach((s,i)=>{
     if(s.station.id!==lastStation){html+="<h3>CH-"+s.station.ch+" · "+esc(s.station.name.toUpperCase())+" — "+esc(s.station.desk)+"</h3>";lastStation=s.station.id;}
-    html+='<div class="seg" id="seg-'+i+'"><p><strong>'+esc(s.kind)+".</strong> "+esc(s.text)+"</p></div>";
+    html+='<div class="seg" id="seg-'+i+'"><p>'+(s.tone?'<strong style="color:#ffd479">[Acadia alert tone]</strong><br>':"")+'<strong>'+esc(s.kind)+".</strong> "+esc(s.text)+"</p></div>";
   });
   $("#transcript").innerHTML=html;
 }
@@ -532,6 +532,15 @@ if(synth)synth.onvoiceschanged=()=>{};
    Canadian-style alternating half-second pulses, then both sides merge into
    one centered chord. Full version: A B A B A B + merge (~4.2 s).
    Test version: A B + short merge. */
+function unlockAudio(){
+  try{
+    const ctx=acadiaTone.ctx||(acadiaTone.ctx=new (window.AudioContext||window.webkitAudioContext)());
+    if(ctx.state==="suspended")ctx.resume();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    g.gain.value=0;o.connect(g);g.connect(ctx.destination);
+    o.start();o.stop(ctx.currentTime+0.01);
+  }catch(e){}
+}
 function acadiaTone(full){
   return new Promise(res=>{
     if(!$("#chk-tone").checked)return res();
@@ -631,6 +640,7 @@ function updateButtons(){
   $("#btn-network").setAttribute("aria-pressed",mode==="network"?"true":"false");
 }
 function tune(id){
+  unlockAudio();
   tunedId=id;mode="station";renderCards();updateButtons();
   const st=STATIONS.find(s=>s.id===id);
   try{history.replaceState(null,"","?station="+st.id)}catch(e){}
@@ -639,6 +649,7 @@ function tune(id){
   playFrom(0);
 }
 $("#btn-play").addEventListener("click",()=>{
+  unlockAudio();
   if(paused){paused=false;if(synth)synth.resume();setDial("ON AIR");updateButtons();return}
   playFrom(0);
 });
@@ -654,12 +665,14 @@ $("#btn-skip").addEventListener("click",()=>{
 });
 $("#btn-stop").addEventListener("click",stopPlayback);
 $("#btn-network").addEventListener("click",()=>{
+  unlockAudio();
   mode="network";tunedId=null;renderCards();updateButtons();
   setDial(playing?"ON AIR":"STANDBY","Network loop · all six stations",
     playing?"Network loop — all six stations from the next segment.":"Press play to start the broadcast cycle.");
   if(playing)playFrom(0);
 });
 $("#btn-test").addEventListener("click",async()=>{
+  unlockAudio();
   const seq=++utteranceSeq;playing=true;paused=false;updateButtons();
   setDial("WEEKLY TEST","Acadia Weather Radio · weekly test","Test in progress…");
   await acadiaTone(false);
