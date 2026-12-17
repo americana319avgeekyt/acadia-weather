@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<meta name="description" content="Acadia Weather Radio — a NOAA-style repeating weather broadcast combining the Acadia Weather and Weather in the NMW desks. Six stations: Madawaska, Grand Falls, Pohénégamook, Estcourt, Clayton Lake and Millinocket. Live conditions, alerts and forecasts, read aloud in a loop.">
+<title>Acadia Weather Radio | Acadia Weather</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<style>
+.radio-hero{background:linear-gradient(115deg,#0b1e30,#173650 60%,#1b4561);color:#fff;padding:52px clamp(20px,8vw,120px) 44px}
+.radio-hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;letter-spacing:-2px;margin:0 0 12px}
+.radio-hero h1 span{color:#85d1dc}
+.radio-hero p{max-width:760px;color:#d1e0e8;line-height:1.8;font-size:15px;margin:0}
+.dial{background:#0d2035;border:1px solid #7594a6;border-radius:14px;padding:20px;margin-top:26px;max-width:860px}
+.dial-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10px;letter-spacing:1.8px;color:#b5cbd6;font-weight:700}
+.dial-now{font:800 clamp(22px,3.4vw,34px) Manrope;margin:10px 0 2px}
+.dial-seg{color:#8ed3dd;font-size:13px;font-weight:700;letter-spacing:.4px;min-height:20px}
+.dial-meta{color:#a9c1d0;font-size:12px;margin-top:6px;line-height:1.7}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.ctl{border:1px solid #7793a5;background:transparent;color:#fff;border-radius:7px;padding:12px 18px;font:700 13px "DM Sans";cursor:pointer}
+.ctl:hover{background:#ffffff14}
+.ctl.primary{background:#83d2dd;color:#102b40;border-color:#83d2dd;font-size:14px;padding:13px 26px}
+.ctl[aria-pressed="true"]{background:#83d2dd;color:#102b40;border-color:#83d2dd}
+.ctl:disabled{opacity:.45;cursor:not-allowed}
+.controls label{font-size:12px;color:#b5cbd6;font-weight:700}
+.controls select{background:#0d2035;color:#fff;border:1px solid #7793a5}
+.station-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.station-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-align:left;cursor:pointer;font:inherit;width:100%}
+.station-card:hover{border-color:#7bb8c7}
+.station-card.tuned{border:2px solid var(--blue);box-shadow:0 6px 20px #10243b1a}
+.station-card .ch{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#3985a6}
+.station-card h3{margin:4px 0 2px;font-size:19px}
+.station-card .desk{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.6px}
+.station-card .temp{font:800 32px Manrope;margin:10px 0 0}
+.station-card .cond{font-weight:700;font-size:13px}
+.station-card .meta{font-size:12px;color:#5e7180;line-height:1.8;margin-top:8px}
+.badge{display:inline-block;font-weight:700;font-size:10px;letter-spacing:.06em;border-radius:4px;padding:2px 7px;vertical-align:middle}
+.badge.live{background:#e2f2e7;color:#1e6b3e}
+.badge.stale{background:#b45309;color:#fff}
+.badge.down{background:#b3362b;color:#fff}
+.badge.alert{background:#b3362b;color:#fff}
+.badge.model{background:#e8eef4;color:#38566b}
+.transcript{background:#0d2035;color:#d7e6ee;border-radius:12px;padding:22px 26px;margin-top:20px;max-height:520px;overflow:auto}
+.transcript h3{color:#8ed3dd;margin:18px 0 6px;font-size:14px;letter-spacing:1px}
+.transcript h3:first-child{margin-top:0}
+.transcript p{margin:0 0 10px;line-height:1.75;font-size:14px;color:#c4d6e1}
+.transcript .seg{border-left:3px solid transparent;padding:2px 0 2px 14px;margin-left:-14px;border-radius:2px}
+.transcript .seg.on{border-left-color:#83d2dd;background:#ffffff0d}
+.transcript .seg.on p{color:#fff}
+.feedline{font-size:12px;color:var(--muted);line-height:1.9}
+@media(max-width:900px){.station-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.station-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Acadia Weather home">
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html" class="active" aria-current="page">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav>
+</header>
+<div class="valley-bar" aria-label="Radio network"><strong>ACADIA WEATHER RADIO</strong><span>CH-1 Madawaska</span><span>CH-2 Grand Falls</span><span>CH-3 Pohénégamook</span><span>CH-4 Estcourt</span><span>CH-5 Clayton Lake</span><span>CH-6 Millinocket</span><span class="vb-right">Acadia Weather ⇄ Weather in the NMW · one network</span></div>
+
+<section class="radio-hero">
+  <p class="eyebrow">ACADIA WEATHER RADIO · NOAA-STYLE BROADCAST CYCLE</p>
+  <h1>ACADIA WEATHER <span>RADIO</span></h1>
+  <p>One repeating broadcast, six stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, the way NOAA Weather Radio does it. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
+
+  <div class="dial" aria-label="Radio controls">
+    <div class="dial-top"><span><span class="live-dot"></span><span id="dial-state">STANDBY</span></span><span id="dial-clock">—</span></div>
+    <div class="dial-now" id="dial-now">Network loop · all six stations</div>
+    <div class="dial-seg" id="dial-seg">Press play to start the broadcast cycle.</div>
+    <div class="dial-meta" id="dial-meta">Loading live station data…</div>
+    <div class="controls">
+      <button type="button" class="ctl primary" id="btn-play">▶ Play broadcast</button>
+      <button type="button" class="ctl" id="btn-pause" disabled>Pause</button>
+      <button type="button" class="ctl" id="btn-skip" disabled>Skip segment ⏭</button>
+      <button type="button" class="ctl" id="btn-stop" disabled>Stop</button>
+      <button type="button" class="ctl" id="btn-network" aria-pressed="true">Network loop</button>
+      <button type="button" class="ctl" id="btn-test">Weekly test</button>
+      <label>Voice speed
+        <select id="sel-rate">
+          <option value="0.85">Slow</option>
+          <option value="0.95" selected>Broadcast</option>
+          <option value="1.1">Fast</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="chk-tone" checked> Alert tone</label>
+    </div>
+    <div class="dial-meta">The alert tone is our own: U.S. 853 + 1050 Hz pulses alternating with Canadian 932 + 659 Hz pulses, merging into one chord. It can be loud. Weekly test runs Wednesdays between 11 AM and noon Eastern; the button runs it any time. This is an internet broadcast, not an over-the-air frequency.</div>
+  </div>
+</section>
+
+<main>
+<section class="section" style="padding-top:40px">
+  <div class="section-heading"><div><p class="eyebrow">THE NETWORK</p><h2>Six stations, two desks</h2></div>
+  <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
+  <p class="section-intro">Tap a station to tune to it on its own, or run the network loop and hear all six in order, CH-1 through CH-6, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
+  <div class="station-grid" id="station-grid"></div>
+  <p class="feedline" id="feedline" style="margin-top:18px"></p>
+</section>
+
+<section class="section" style="background:#eaf0f2;padding-top:44px">
+  <div class="section-heading"><div><p class="eyebrow">BROADCAST TRANSCRIPT</p><h2>What the radio is saying</h2></div></div>
+  <p class="section-intro">The full cycle, exactly as it will be read. It rebuilds from live data every 10 minutes; a cycle already playing finishes on the data it started with, then the next cycle picks up the fresh numbers.</p>
+  <div class="transcript" id="transcript"><p class="loading">Building the broadcast cycle from live data…</p></div>
+</section>
+
+<section class="section" style="padding-top:44px">
+  <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>Sources &amp; honesty rules</h2></div></div>
+  <ul style="max-width:860px;line-height:1.9;font-size:14px;color:#38566b">
+    <li><strong>U.S. stations</strong> (Madawaska via KFVE Frenchville, Estcourt ESCM1, Clayton Lake K40B, Millinocket KMLT): live National Weather Service observations and gridpoint forecasts.</li>
+    <li><strong>Canadian stations</strong> (Grand Falls, Pohénégamook): Open-Meteo model conditions and forecast, labelled as model data on air — never presented as an ECCC observation. Official ECCC forecasts live at <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a>.</li>
+    <li><strong>Alerts:</strong> live NWS alerts for Maine zones and live ECCC alerts for the valley. A failed alert feed is announced as <em>unavailable</em> — never as “no alerts.” Only a successful check that comes back empty earns the all-clear wording.</li>
+    <li><strong>Stale data:</strong> an observation older than 90 minutes is flagged STALE on the card and announced with its observation time on air.</li>
+    <li><strong>Rivers:</strong> Saint John River at Fort Kent (USGS 01014000) on the valley stations; the 10 Weather in the NMW USGS gauges, with ice-affected count, on the woods stations.</li>
+    <li><strong>Independent broadcast:</strong> Acadia Weather Radio is not NOAA, not the National Weather Service and not Environment and Climate Change Canada, and it does not replace official warnings. For official warnings use <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">weather.gov</a> and <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a>. The real NOAA Weather Radio station for the valley is KHB-55, Frenchville, on 162.475 MHz.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
+    <p>Acadia Weather Radio — the Acadia Weather and Weather in the NMW desks on one network. Madawaska · Grand Falls · Pohénégamook · Estcourt · Clayton Lake · Millinocket.</p>
+    <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
+  </div>
+  <nav class="footer-links" aria-label="Official sources">
+    <strong>Official sources</strong>
+    <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a>
+    <a href="https://weather.gc.ca/" target="_blank" rel="noopener">Environment and Climate Change Canada</a>
+    <a href="https://waterdata.usgs.gov/" target="_blank" rel="noopener">USGS Water Data</a>
+    <a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW</a>
+  </nav>
+  <nav class="footer-links" aria-label="Site pages">
+    <strong>Acadia Weather</strong>
+    <a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About &amp; data sources</a>
+  </nav>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+</footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- the network: Acadia offices + WITNMW tiers, deduped ---------- */
+const STATIONS=[
+ {ch:1,id:"madawaska",name:"Madawaska",place:"Madawaska, Maine",desk:"Acadia Weather · Main station",
+  lat:47.3553,lon:-68.3217,obs:"KFVE",obsName:"Northern Aroostook Regional Airport, Frenchville",
+  zones:["MEZ001"],eccc:false,river:"valley",tz:"America/New_York",
+  serves:"Madawaska, Frenchville, Grand Isle, Saint Agatha, Fort Kent and Allagash, Maine",
+  area:"the Upper Saint John Valley, Maine side"},
+ {ch:2,id:"grand-falls",name:"Grand Falls",place:"Grand Falls, New Brunswick",desk:"Acadia Weather · Remote station, New Brunswick side",
+  lat:47.0476,lon:-67.7408,obs:null,model:true,
+  zones:[],eccc:true,river:"valley",tz:"America/Moncton",
+  serves:"Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska, Clair, Grand Falls and Saint-Léonard, New Brunswick",
+  area:"the Upper Saint John Valley, New Brunswick side"},
+ {ch:3,id:"pohenegamook",name:"Pohénégamook",place:"Pohénégamook, Québec",desk:"Acadia Weather · Remote station, Québec side",
+  lat:47.4552,lon:-69.2326,obs:null,model:true,
+  zones:[],eccc:true,river:null,tz:"America/Toronto",
+  serves:"Pohénégamook, Saint-Adalbert, Saint-Marcel, Sainte-Félicité, Saint-Omer, Sainte-Perpétue, Saint-Athanase and Saint-Pamphile, Québec",
+  area:"the Québec border region"},
+ {ch:4,id:"estcourt",name:"Estcourt",place:"Estcourt Station, Maine",desk:"Weather in the NMW · Northern Tier station",
+  lat:47.4561,lon:-69.2275,obs:"ESCM1",obsName:"Estcourt Station, Maine",
+  zones:["MEZ001"],eccc:true,river:"woods",tz:"America/New_York",
+  serves:"Estcourt Station, Allagash, Saint Francis and Dickey, Little Black, Fish River and the Saint-Pamphile gate",
+  area:"the northern tier of the North Maine Woods, north of the Clayton Lake line"},
+ {ch:5,id:"clayton-lake",name:"Clayton Lake",place:"Clayton Lake, Maine",desk:"Shared station · Acadia remote office + WITNMW Central Tier",
+  lat:46.6108,lon:-69.5222,obs:"K40B",obsName:"Clayton Lake, Maine",
+  zones:["MEZ001","MEZ003","MEZ004"],eccc:true,river:"woods",tz:"America/New_York",
+  serves:"Clayton Lake, Ashland, Oxbow, Six Mile, Telos, Matagamon, Daaquam, Lac-Frontière and Sainte-Aurélie",
+  area:"the central tier of the North Maine Woods, between the Clayton Lake line and Mount Katahdin"},
+ {ch:6,id:"millinocket",name:"Millinocket",place:"Millinocket, Maine",desk:"Weather in the NMW · Southern Tier station",
+  lat:45.6570,lon:-68.7090,obs:"KMLT",obsName:"Millinocket Municipal Airport",
+  zones:["MEZ004","MEZ005","MEZ010"],eccc:false,river:"woods",tz:"America/New_York",
+  serves:"Millinocket, Seboomook, Canada Falls, Ripogenus and Caribou, and Nesowadnehunk and Abol",
+  area:"the southern tier of the North Maine Woods, south of Mount Katahdin"}
+];
+const NMW_GAUGES=["01010000","01010070","01010500","01011000","01013500","01015800","01017000","01027200","01027240","01029100"];
+const WMO={0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"depositing rime fog",51:"light drizzle",53:"drizzle",55:"dense drizzle",56:"light freezing drizzle",57:"freezing drizzle",61:"light rain",63:"rain",65:"heavy rain",66:"light freezing rain",67:"freezing rain",71:"light snow",73:"snow",75:"heavy snow",77:"snow grains",80:"light rain showers",81:"rain showers",82:"violent rain showers",85:"light snow showers",86:"snow showers",95:"thunderstorms",96:"thunderstorms with hail",99:"thunderstorms with hail"};
+
+/* ---------- feed state: every feed keeps its own honest state ---------- */
+const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},riverValley:{state:"loading"},riverWoods:{state:"loading"}};
+let cycleBuiltAt=null;
+
+async function getJSON(url){const r=await fetch(url,{headers:{Accept:"application/geo+json, application/json"}});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+const cToF=c=>c*9/5+32, kmhToMph=k=>k*0.621371;
+function compass(deg){if(deg==null||isNaN(deg))return null;const p=["north","north-northeast","northeast","east-northeast","east","east-southeast","southeast","south-southeast","south","south-southwest","southwest","west-southwest","west","west-northwest","northwest","north-northwest"];return p[Math.round(deg/22.5)%16]}
+function ageMin(iso){return Math.round((Date.now()-new Date(iso))/60000)}
+function timeIn(tz,iso){return new Date(iso||Date.now()).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:tz})}
+function tzName(tz){return tz==="America/Moncton"?"Atlantic time":"Eastern time"}
+function spokenTempF(f){return Math.round(f)+" degrees Fahrenheit, "+Math.round((f-32)*5/9)+" Celsius"}
+
+async function loadObs(st){
+  if(!st.obs)return;
+  feeds.nwsObs[st.id]={state:"loading"};
+  try{
+    const d=await getJSON("https://api.weather.gov/stations/"+st.obs+"/observations/latest");
+    feeds.nwsObs[st.id]={state:"ok",p:d.properties};
+  }catch(e){feeds.nwsObs[st.id]={state:"failed",err:e.message}}
+}
+async function loadForecast(st){
+  if(st.model)return;
+  feeds.nwsFc[st.id]={state:"loading"};
+  try{
+    const pt=await getJSON("https://api.weather.gov/points/"+st.lat+","+st.lon);
+    const fc=await getJSON(pt.properties.forecast);
+    feeds.nwsFc[st.id]={state:"ok",periods:fc.properties.periods,updated:fc.properties.updated};
+  }catch(e){feeds.nwsFc[st.id]={state:"failed",err:e.message}}
+}
+async function loadModel(){
+  const ms=STATIONS.filter(s=>s.model);
+  feeds.model={state:"loading"};
+  const q="latitude="+ms.map(s=>s.lat).join(",")+"&longitude="+ms.map(s=>s.lon).join(",")+
+    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,dew_point_2m"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset"+
+    "&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=3";
+  try{
+    const d=await getJSON("https://api.open-meteo.com/v1/forecast?"+q);
+    const arr=Array.isArray(d)?d:[d];
+    const byId={};ms.forEach((s,i)=>byId[s.id]=arr[i]);
+    feeds.model={state:"ok",byId};
+  }catch(e){feeds.model={state:"failed",err:e.message}}
+}
+async function loadAlerts(){
+  feeds.nwsAlerts={state:"loading"};feeds.ecccAlerts={state:"loading"};
+  try{
+    const d=await getJSON("https://api.weather.gov/alerts/active?area=ME");
+    feeds.nwsAlerts={state:"ok",items:(d.features||[]).map(f=>f.properties)};
+  }catch(e){feeds.nwsAlerts={state:"failed",err:e.message}}
+  try{
+    const d=await getJSON("https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-70.2,46.4,-67.5,47.6&limit=50");
+    const seen=new Set(),items=[];
+    for(const f of (d.features||[])){const p=f.properties;const k=(p.alert_name_en||"")+"|"+(p.feature_name_en||"");
+      if(!seen.has(k)){seen.add(k);items.push(p)}}
+    feeds.ecccAlerts={state:"ok",items};
+  }catch(e){feeds.ecccAlerts={state:"failed",err:e.message}}
+}
+async function loadRivers(){
+  feeds.riverValley={state:"loading"};feeds.riverWoods={state:"loading"};
+  try{
+    const d=await getJSON("https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000&parameterCd=00065,00060");
+    const out={};
+    for(const ts of d.value.timeSeries){const v=ts.values[0].value.slice(-1)[0];
+      if(ts.variable.variableCode[0].value==="00065")out.height=v;
+      if(ts.variable.variableCode[0].value==="00060")out.flow=v;}
+    feeds.riverValley={state:"ok",out};
+  }catch(e){feeds.riverValley={state:"failed",err:e.message}}
+  try{
+    const d=await getJSON("https://waterservices.usgs.gov/nwis/iv/?format=json&sites="+NMW_GAUGES.join(",")+"&parameterCd=00060,00065");
+    const sites=new Set();let ice=0;const iceSites=new Set();
+    for(const ts of d.value.timeSeries){
+      const code=ts.sourceInfo.siteCode[0].value;const v=ts.values[0].value.slice(-1)[0];
+      if(v&&v.value!=="-999999")sites.add(code);
+      if(v&&(v.qualifiers||[]).some(q=>/ice/i.test(q))&&!iceSites.has(code)){iceSites.add(code);ice++;}
+    }
+    feeds.riverWoods={state:"ok",reporting:sites.size,total:NMW_GAUGES.length,ice};
+  }catch(e){feeds.riverWoods={state:"failed",err:e.message}}
+}
+async function loadAll(){
+  await Promise.all([loadAlerts(),loadModel(),loadRivers(),
+    ...STATIONS.flatMap(st=>[loadObs(st),loadForecast(st)])]);
+  cycleBuiltAt=new Date();
+}
+
+/* ---------- build the spoken cycle ---------- */
+function stationAlerts(st){
+  const out=[];let failed=[];
+  if(st.zones.length){
+    if(feeds.nwsAlerts.state==="ok"){
+      for(const a of feeds.nwsAlerts.items){
+        const ugc=(a.geocode&&a.geocode.UGC)||[];
+        if(ugc.some(u=>st.zones.includes(u)))out.push({src:"National Weather Service",event:a.event,ends:a.ends||a.expires,headline:a.headline});
+      }
+    }else failed.push("National Weather Service");
+  }
+  if(st.eccc){
+    if(feeds.ecccAlerts.state==="ok"){
+      for(const p of feeds.ecccAlerts.items)
+        out.push({src:"Environment and Climate Change Canada",event:p.alert_name_en,area:p.feature_name_en,ends:p.expiration_datetime});
+    }else failed.push("Environment and Climate Change Canada");
+  }
+  return{items:out,failed};
+}
+function titleCase(s){return String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+
+function buildStationSegments(st,nextSt){
+  const segs=[];
+  const now=timeIn(st.tz);
+  segs.push({station:st,kind:"Station identification",text:
+    "This is Acadia Weather Radio, station "+st.name+", channel "+st.ch+", serving "+st.serves+". "+
+    "Acadia Weather Radio is an independent broadcast from Acadia Weather in Madawaska, Maine, combining the Acadia Weather and Weather in the North Maine Woods desks on one network. "+
+    "The time is "+now+" "+tzName(st.tz)+"."});
+
+  /* alerts */
+  const al=stationAlerts(st);
+  let alertText,tone=false;
+  if(al.items.length){
+    tone=true;
+    alertText="The following alerts are in effect for "+st.area+". "+
+      al.items.map(a=>titleCase(a.event)+", issued by the "+a.src+(a.area?", for "+a.area:"")+
+        (a.ends?", in effect until "+new Date(a.ends).toLocaleString("en-US",{weekday:"long",hour:"numeric",minute:"2-digit",timeZone:st.tz})+" "+tzName(st.tz):"")+".").join(" ")+
+      " For the full text of these alerts, see the Acadia Weather alerts page, or the official source.";
+  }else if(al.failed.length){
+    alertText="The alert feed from "+al.failed.join(" and ")+" is unavailable right now. "+
+      "This does not mean there are no alerts in effect for "+st.area+". "+
+      "Check weather dot gov and weather dot gc dot ca directly for official warnings.";
+  }else{
+    alertText="There are no watches, warnings, or advisories in effect for "+st.area+" at this time.";
+  }
+  segs.push({station:st,kind:"Alerts",text:alertText,tone});
+
+  /* current conditions */
+  let condText;
+  if(st.model){
+    if(feeds.model.state==="ok"&&feeds.model.byId[st.id]){
+      const c=feeds.model.byId[st.id].current;
+      condText="Current conditions at "+st.name+", from the Open-Meteo model — model data, not an official observation. "+
+        "Sky condition, "+(WMO[c.weather_code]||"not reported")+". Temperature "+spokenTempF(c.temperature_2m)+
+        (c.apparent_temperature!=null?", feels like "+Math.round(c.apparent_temperature)+" degrees":"")+". "+
+        "Wind "+(compass(c.wind_direction_10m)||"")+" at "+Math.round(c.wind_speed_10m)+" miles per hour"+
+        (c.wind_gusts_10m>0?", gusting to "+Math.round(c.wind_gusts_10m):"")+". "+
+        "Relative humidity "+Math.round(c.relative_humidity_2m)+" percent. Dew point "+Math.round(c.dew_point_2m)+" degrees.";
+    }else{
+      condText="Current conditions for "+st.name+" are unavailable right now. The Open-Meteo model feed did not respond, and no substitute numbers are broadcast.";
+    }
+  }else{
+    const f=feeds.nwsObs[st.id];
+    if(f&&f.state==="ok"){
+      const p=f.p,v=k=>p[k]&&p[k].value!=null?p[k].value:null;
+      const age=ageMin(p.timestamp);
+      const parts=["Current conditions at "+st.obsName+", observed at "+timeIn(st.tz,p.timestamp)+" "+tzName(st.tz)+
+        (age>90?", which is over ninety minutes ago, so treat this reading as stale":"")+"."];
+      if(p.textDescription)parts.push("Sky condition, "+p.textDescription.toLowerCase()+".");
+      if(v("temperature")!=null)parts.push("Temperature "+spokenTempF(cToF(v("temperature")))+".");
+      else parts.push("Temperature is not reporting at this station.");
+      const wc=v("windChill"),hi=v("heatIndex");
+      if(wc!=null)parts.push("Wind chill "+Math.round(cToF(wc))+" degrees.");
+      else if(hi!=null)parts.push("Heat index "+Math.round(cToF(hi))+" degrees.");
+      if(v("windSpeed")!=null){
+        const mph=Math.round(kmhToMph(v("windSpeed")));
+        parts.push(mph===0?"Wind calm.":"Wind "+(compass(v("windDirection"))||"")+" at "+mph+" miles per hour"+
+          (v("windGust")!=null?", gusting to "+Math.round(kmhToMph(v("windGust"))):"")+".");
+      }
+      if(v("relativeHumidity")!=null)parts.push("Relative humidity "+Math.round(v("relativeHumidity"))+" percent.");
+      if(v("dewpoint")!=null)parts.push("Dew point "+Math.round(cToF(v("dewpoint")))+" degrees.");
+      if(v("barometricPressure")!=null)parts.push("Pressure "+(v("barometricPressure")/3386.39).toFixed(2)+" inches of mercury, and steady readings are available on the website.");
+      condText=parts.join(" ");
+    }else{
+      condText="Current conditions from station "+st.obs+" are unavailable right now. The National Weather Service observation feed did not respond, and no substitute numbers are broadcast.";
+    }
+  }
+  segs.push({station:st,kind:"Current conditions",text:condText});
+
+  /* forecast */
+  let fcText;
+  if(st.model){
+    if(feeds.model.state==="ok"&&feeds.model.byId[st.id]){
+      const d=feeds.model.byId[st.id].daily;
+      const day=(i,label)=>label+": "+(WMO[d.weather_code[i]]||"conditions not reported")+
+        ", high "+Math.round(d.temperature_2m_max[i])+" degrees Fahrenheit, low "+Math.round(d.temperature_2m_min[i])+
+        (d.precipitation_probability_max[i]!=null?", chance of precipitation "+d.precipitation_probability_max[i]+" percent":"")+
+        ", wind up to "+Math.round(d.wind_speed_10m_max[i])+" miles per hour, gusting to "+Math.round(d.wind_gusts_10m_max[i])+".";
+      fcText="The forecast for "+st.name+", from the Open-Meteo model. "+day(0,"Today")+" "+day(1,"Tomorrow")+
+        (d.sunrise&&d.sunrise[0]?" Sunrise today at "+timeIn(st.tz,d.sunrise[0])+", sunset at "+timeIn(st.tz,d.sunset[0])+" "+tzName(st.tz)+".":"")+
+        " For the official Environment and Climate Change Canada forecast, see weather dot gc dot ca.";
+    }else{
+      fcText="The forecast for "+st.name+" is unavailable right now. The model feed did not respond.";
+    }
+  }else{
+    const f=feeds.nwsFc[st.id];
+    if(f&&f.state==="ok"&&f.periods.length){
+      fcText="The National Weather Service forecast for the "+st.name+" area. "+
+        f.periods.slice(0,3).map(p=>p.name+": "+p.detailedForecast).join(" ");
+    }else{
+      fcText="The National Weather Service forecast for the "+st.name+" area is unavailable right now. The forecast feed did not respond.";
+    }
+  }
+  segs.push({station:st,kind:"Forecast",text:fcText});
+
+  /* rivers */
+  if(st.river==="valley"){
+    const f=feeds.riverValley;let t;
+    if(f.state==="ok"&&f.out.height){
+      t="River conditions. The Saint John River below Fish River, near Fort Kent, is at "+Number(f.out.height.value).toFixed(2)+" feet"+
+        (f.out.flow?", flowing at "+Number(f.out.flow.value).toLocaleString()+" cubic feet per second":"")+
+        ", as of "+timeIn(st.tz,f.out.height.dateTime)+" "+tzName(st.tz)+", from the U.S. Geological Survey. "+
+        "Flood stage at Fort Kent is 25 feet. Full river monitoring is on the Acadia Weather website.";
+    }else t="River conditions are unavailable right now. The U.S. Geological Survey gauge feed did not respond.";
+    segs.push({station:st,kind:"River conditions",text:t});
+  }else if(st.river==="woods"){
+    const f=feeds.riverWoods;let t;
+    if(f.state==="ok"){
+      t="North Maine Woods rivers. "+f.reporting+" of "+f.total+" U.S. Geological Survey gauges are reporting"+
+        (f.ice>0?", and "+f.ice+(f.ice===1?" gauge is":" gauges are")+" ice-affected, so discharge there is stage only":"")+
+        ". Gauge by gauge readings are on the Weather in the North Maine Woods website.";
+    }else t="North Maine Woods river conditions are unavailable right now. The U.S. Geological Survey gauge feed did not respond.";
+    segs.push({station:st,kind:"River conditions",text:t});
+  }
+
+  /* closing */
+  segs.push({station:st,kind:"Closing",text:
+    "You are listening to Acadia Weather Radio, station "+st.name+", channel "+st.ch+". "+
+    "Acadia Weather Radio is independent. It is not NOAA, the National Weather Service, or Environment and Climate Change Canada, and it does not replace official warnings. "+
+    "For official warnings, use weather dot gov, and weather dot gc dot ca. "+
+    (nextSt?"Next on the network, station "+nextSt.name+", channel "+nextSt.ch+".":"This broadcast now repeats, with fresh data.")});
+  return segs;
+}
+function buildCycle(){
+  const segs=[];
+  STATIONS.forEach((st,i)=>segs.push(...buildStationSegments(st,STATIONS[i+1]||null)));
+  return segs;
+}
+
+/* ---------- render ---------- */
+function stationCard(st){
+  const al=stationAlerts(st);
+  let temp="—",cond="Loading…",meta="";
+  if(st.model){
+    if(feeds.model.state==="ok"&&feeds.model.byId[st.id]){
+      const c=feeds.model.byId[st.id].current;
+      temp=Math.round(c.temperature_2m)+"°F";
+      cond=titleCase(WMO[c.weather_code]||"");
+      meta="Wind "+Math.round(c.wind_speed_10m)+" mph · Humidity "+Math.round(c.relative_humidity_2m)+"%<br>"+
+        '<span class="badge model">OPEN-METEO MODEL</span> model data, not an ECCC observation';
+    }else if(feeds.model.state==="failed"){cond="Model feed unavailable";meta='<span class="badge down">UNAVAILABLE</span> Open-Meteo did not respond';}
+  }else{
+    const f=feeds.nwsObs[st.id];
+    if(f&&f.state==="ok"){
+      const p=f.p,v=k=>p[k]&&p[k].value!=null?p[k].value:null;
+      temp=v("temperature")!=null?Math.round(cToF(v("temperature")))+"°F":"—";
+      cond=p.textDescription||"Conditions not reported";
+      const age=ageMin(p.timestamp);
+      meta=(v("windSpeed")!=null?"Wind "+Math.round(kmhToMph(v("windSpeed")))+" mph":"Wind not reporting")+
+        (v("relativeHumidity")!=null?" · Humidity "+Math.round(v("relativeHumidity"))+"%":"")+"<br>"+
+        "NWS station "+st.obs+" · observed "+timeIn(st.tz,p.timestamp)+" "+(st.tz==="America/Moncton"?"AST":"ET")+" ("+age+" min ago) "+
+        (age>90?'<span class="badge stale">STALE</span>':'<span class="badge live">LIVE</span>');
+    }else if(f&&f.state==="failed"){cond="Observation unavailable";meta='<span class="badge down">UNAVAILABLE</span> NWS station '+st.obs+" did not respond";}
+  }
+  const alertBadge=al.items.length?' <span class="badge alert">'+al.items.length+" ALERT"+(al.items.length>1?"S":"")+"</span>":
+    (al.failed.length?' <span class="badge stale">ALERT FEED DOWN</span>':"");
+  return '<button type="button" class="station-card'+(tunedId===st.id?" tuned":"")+'" data-station="'+st.id+'" aria-pressed="'+(tunedId===st.id)+'">'+
+    '<span class="ch">CHANNEL '+st.ch+"</span>"+alertBadge+
+    "<h3>"+esc(st.name)+"</h3>"+
+    '<div class="desk">'+esc(st.desk)+"</div>"+
+    '<div class="temp">'+temp+"</div>"+
+    '<div class="cond">'+esc(cond)+"</div>"+
+    '<div class="meta">'+meta+"</div></button>";
+}
+function renderCards(){
+  $("#station-grid").innerHTML=STATIONS.map(stationCard).join("");
+  document.querySelectorAll("[data-station]").forEach(b=>b.addEventListener("click",()=>{
+    tune(b.dataset.station);
+  }));
+  const bits=[];
+  bits.push("NWS alerts: "+(feeds.nwsAlerts.state==="ok"?feeds.nwsAlerts.items.length+" active in Maine":"unavailable"));
+  bits.push("ECCC alerts: "+(feeds.ecccAlerts.state==="ok"?feeds.ecccAlerts.items.length+" in the valley check area":"unavailable"));
+  bits.push("Open-Meteo model: "+feeds.model.state);
+  bits.push("USGS rivers: valley "+feeds.riverValley.state+", woods "+feeds.riverWoods.state);
+  $("#feedline").textContent="Feed check — "+bits.join(" · ")+".";
+  if(cycleBuiltAt)$("#refresh-note").textContent="Cycle built "+cycleBuiltAt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" ET, rebuilds every 10 minutes.";
+}
+let currentCycle=[];
+function renderTranscript(segs){
+  let html="",lastStation=null;
+  segs.forEach((s,i)=>{
+    if(s.station.id!==lastStation){html+="<h3>CH-"+s.station.ch+" · "+esc(s.station.name.toUpperCase())+" — "+esc(s.station.desk)+"</h3>";lastStation=s.station.id;}
+    html+='<div class="seg" id="seg-'+i+'"><p><strong>'+esc(s.kind)+".</strong> "+esc(s.text)+"</p></div>";
+  });
+  $("#transcript").innerHTML=html;
+}
+
+/* ---------- player ---------- */
+let mode="network",tunedId=null,playing=false,paused=false,segIndex=0,playQueue=[],utteranceSeq=0;
+const synth=window.speechSynthesis;
+function pickVoice(){
+  const vs=synth?synth.getVoices():[];
+  return vs.find(v=>/en[-_]US/i.test(v.lang)&&/male|david|daniel|alex|fred/i.test(v.name))||
+         vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
+}
+if(synth)synth.onvoiceschanged=()=>{};
+/* Acadia Weather Radio alert tone — our own hybrid, not EAS and not Alert Ready.
+   A pulse (U.S. side): 853 + 1050 Hz, panned left.
+   B pulse (Canadian side): 932.33 + 659.26 + soft 3135.96 Hz, panned right.
+   Canadian-style alternating half-second pulses, then both sides merge into
+   one centered chord. Full version: A B A B A B + merge (~4.2 s).
+   Test version: A B + short merge. */
+function acadiaTone(full){
+  return new Promise(res=>{
+    if(!$("#chk-tone").checked)return res();
+    try{
+      const ctx=acadiaTone.ctx||(acadiaTone.ctx=new (window.AudioContext||window.webkitAudioContext)());
+      if(ctx.state==="suspended")ctx.resume();
+      const A=[[853,0.16],[1050,0.16]],B=[[932.33,0.16],[659.26,0.16],[3135.96,0.03]];
+      const pulses=full?[["A",-0.35],["B",0.35],["A",-0.35],["B",0.35],["A",-0.35],["B",0.35]]
+                       :[["A",-0.35],["B",0.35]];
+      const PULSE=0.45,GAP=0.05,MERGE=full?1.2:0.8;
+      let t=ctx.currentTime+0.05;
+      const voice=(tones,start,dur,pan,decay)=>{
+        const g=ctx.createGain();const p=ctx.createStereoPanner?ctx.createStereoPanner():null;
+        g.gain.setValueAtTime(0,start);
+        g.gain.linearRampToValueAtTime(1,start+0.012);
+        if(decay)g.gain.exponentialRampToValueAtTime(0.001,start+dur);
+        else{g.gain.setValueAtTime(1,start+dur-0.03);g.gain.linearRampToValueAtTime(0,start+dur)}
+        if(p){p.pan.value=pan;g.connect(p);p.connect(ctx.destination)}else g.connect(ctx.destination);
+        tones.forEach(([f,amp])=>{
+          const o=ctx.createOscillator(),og=ctx.createGain();
+          o.type="sine";o.frequency.value=f;og.gain.value=amp;
+          o.connect(og);og.connect(g);o.start(start);o.stop(start+dur+0.05);
+        });
+      };
+      pulses.forEach(([kind,pan])=>{voice(kind==="A"?A:B,t,PULSE,pan,false);t+=PULSE+GAP});
+      voice(A.concat(B).map(([f,a])=>[f,a*0.8]),t,MERGE,0,true);
+      setTimeout(res,(t-ctx.currentTime+MERGE)*1000);
+    }catch(e){res()}
+  });
+}
+function speak(text,seq){
+  return new Promise(res=>{
+    if(!synth){$("#dial-seg").textContent="This browser has no speech voice — read the transcript below.";return res()}
+    const chunks=text.match(/[^.!?]+[.!?]+["']?\s*/g)||[text];
+    let i=0;
+    const next=()=>{
+      if(seq!==utteranceSeq||i>=chunks.length)return res();
+      const u=new SpeechSynthesisUtterance(chunks[i++].trim());
+      const v=pickVoice();if(v)u.voice=v;
+      u.rate=parseFloat($("#sel-rate").value);u.pitch=0.85;
+      u.onend=next;u.onerror=next;
+      synth.speak(u);
+    };
+    next();
+  });
+}
+function setDial(state,now,seg){
+  $("#dial-state").textContent=state;
+  if(now)$("#dial-now").textContent=now;
+  if(seg)$("#dial-seg").textContent=seg;
+}
+function highlight(i){
+  document.querySelectorAll(".transcript .seg.on").forEach(e=>e.classList.remove("on"));
+  const el=$("#seg-"+i);
+  if(el){el.classList.add("on");el.scrollIntoView({block:"nearest",behavior:"smooth"})}
+}
+async function playFrom(startIndex){
+  const seq=++utteranceSeq;
+  playing=true;paused=false;updateButtons();
+  playQueue=mode==="network"?currentCycle:currentCycle.filter(s=>s.station.id===tunedId);
+  if(!playQueue.length){playing=false;updateButtons();return}
+  segIndex=startIndex%playQueue.length;
+  while(playing&&seq===utteranceSeq){
+    const seg=playQueue[segIndex];
+    const globalIdx=currentCycle.indexOf(seg);
+    highlight(globalIdx);
+    setDial("ON AIR","CH-"+seg.station.ch+" · "+seg.station.name+" — "+seg.station.place,
+      seg.kind+" · segment "+(segIndex+1)+" of "+playQueue.length+(mode==="network"?" in the network cycle":""));
+    $("#dial-meta").textContent=seg.station.desk+". Serving "+seg.station.serves+".";
+    if(seg.tone)await acadiaTone(true);
+    if(seq!==utteranceSeq||!playing)break;
+    await speak(seg.text,seq);
+    if(seq!==utteranceSeq||!playing)break;
+    segIndex++;
+    if(segIndex>=playQueue.length){
+      segIndex=0;
+      setDial("ON AIR",null,"Cycle complete — rebuilding with fresh data…");
+      await loadAll();currentCycle=buildCycle();renderCards();renderTranscript(currentCycle);
+      playQueue=mode==="network"?currentCycle:currentCycle.filter(s=>s.station.id===tunedId);
+      if(seq!==utteranceSeq||!playing)break;
+    }
+  }
+}
+function stopPlayback(){
+  utteranceSeq++;playing=false;paused=false;
+  if(synth)synth.cancel();
+  setDial("STANDBY",mode==="network"?"Network loop · all six stations":null,"Press play to start the broadcast cycle.");
+  document.querySelectorAll(".transcript .seg.on").forEach(e=>e.classList.remove("on"));
+  updateButtons();
+}
+function updateButtons(){
+  $("#btn-play").disabled=playing&&!paused;
+  $("#btn-play").textContent=paused?"▶ Resume":"▶ Play broadcast";
+  $("#btn-pause").disabled=!playing||paused;
+  $("#btn-skip").disabled=!playing;
+  $("#btn-stop").disabled=!playing;
+  $("#btn-network").setAttribute("aria-pressed",mode==="network"?"true":"false");
+}
+function tune(id){
+  tunedId=id;mode="station";renderCards();updateButtons();
+  const st=STATIONS.find(s=>s.id===id);
+  setDial(playing?"ON AIR":"STANDBY","CH-"+st.ch+" · "+st.name+" — "+st.place,
+    playing?"Tuned — this station starts at the next segment.":"Tuned to "+st.name+". Press play.");
+  if(playing)playFrom(0);
+}
+$("#btn-play").addEventListener("click",()=>{
+  if(paused){paused=false;if(synth)synth.resume();setDial("ON AIR");updateButtons();return}
+  playFrom(0);
+});
+$("#btn-pause").addEventListener("click",()=>{
+  if(playing&&synth){paused=true;synth.pause();setDial("PAUSED");updateButtons()}
+});
+$("#btn-skip").addEventListener("click",()=>{
+  if(!playing)return;
+  const wasPaused=paused;
+  utteranceSeq++;if(synth)synth.cancel();
+  paused=false;
+  playFrom(segIndex+1);
+});
+$("#btn-stop").addEventListener("click",stopPlayback);
+$("#btn-network").addEventListener("click",()=>{
+  mode="network";tunedId=null;renderCards();updateButtons();
+  setDial(playing?"ON AIR":"STANDBY","Network loop · all six stations",
+    playing?"Network loop — all six stations from the next segment.":"Press play to start the broadcast cycle.");
+  if(playing)playFrom(0);
+});
+$("#btn-test").addEventListener("click",async()=>{
+  const seq=++utteranceSeq;playing=true;paused=false;updateButtons();
+  setDial("WEEKLY TEST","Acadia Weather Radio · weekly test","Test in progress…");
+  await acadiaTone(false);
+  if(seq!==utteranceSeq)return;
+  await speak("This is a test of Acadia Weather Radio. This test is conducted each Wednesday between eleven A M and noon Eastern time, to make sure the broadcast is working. "+
+    "If this had been an actual emergency, official information would follow from the National Weather Service, and Environment and Climate Change Canada. "+
+    "This concludes this test of Acadia Weather Radio.",seq);
+  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all six stations","Weekly test complete. Press play to start the broadcast cycle.");updateButtons()}
+});
+/* Chrome long-utterance keepalive */
+setInterval(()=>{if(playing&&!paused&&synth&&synth.speaking){synth.pause();synth.resume()}},10000);
+/* clock */
+setInterval(()=>{
+  const et=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",second:"2-digit",timeZone:"America/New_York"});
+  const ast=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Moncton"});
+  $("#dial-clock").textContent=et+" ET · "+ast+" AST";
+},1000);
+/* nav toggle (mobile) */
+document.querySelector(".nav-toggle").addEventListener("click",function(){
+  const nav=$("#main-nav");const open=nav.classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
+$("#year").textContent=new Date().getFullYear();
+
+/* ---------- boot + 10-minute rebuild ---------- */
+(async()=>{
+  renderCards();
+  await loadAll();
+  currentCycle=buildCycle();
+  renderCards();renderTranscript(currentCycle);
+  $("#dial-meta").textContent="Six stations loaded. Cycle built "+cycleBuiltAt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" ET from live feeds.";
+  setInterval(async()=>{
+    if(playing)return; /* a playing cycle rebuilds itself at the wrap */
+    await loadAll();currentCycle=buildCycle();renderCards();renderTranscript(currentCycle);
+  },10*60*1000);
+})();
+</script>
+</body>
+</html>
