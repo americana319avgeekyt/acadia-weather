@@ -31,16 +31,30 @@
   <p class="section-intro">Acadia Weather's river-monitoring network across <strong>three jurisdictions &mdash; Maine, New Brunswick and Québec</strong> (23 communities). The <strong>Saint John River (Fleuve Saint-Jean) is the primary network</strong>, with tributaries as secondary monitoring points. <strong>Active monitoring</strong> means a government real-time gauge (USGS or Water Survey of Canada) publishing current readings &mdash; verified station by station on December 16, 2026. <strong>Potential monitoring</strong> means a river passes through or near a town but no operational gauge is confirmed there. A river passing through a town does not automatically mean a reporting station exists. <strong>No river levels are invented here</strong>; if a feed fails, that station shows unavailable, never zero.</p>
   <div id="river-map" style="height:380px;border-radius:12px;margin:18px 0" aria-label="Map of verified live river gauges"></div>
   <p class="data-note">Map: verified live gauges only (USGS + Water Survey of Canada via ECCC GeoMet). Station records that are discontinued or not publishing real-time data are listed in tables below, not mapped as live.</p>
-  <h2>Primary network &mdash; Saint John River</h2><h3>Fort Kent, Maine (USGS 01014000)</h3>
+  <h2 style="margin-top:36px">Saint John River</h2><p class="data-note">Primary network &mdash; 3 live gauges: Fort Kent, Edmundston, Grand Falls.</p><h3>Fort Kent, Maine (USGS 01014000)</h3>
   <div id="gauge-cards"><p class="loading">Loading the latest USGS gauge reading&hellip;</p></div>
   <p class="data-note">Gauge 01014000 — St. John River below Fish River, near Fort Kent, Maine. This is the nearest verified live USGS gauge on the Saint John River upstream of Madawaska. Values are provisional and subject to USGS revision. Long Lake, Saint Agatha has no public dock or dam gauge; its level below is NASA SWOT satellite altimetry, dated by satellite pass &mdash; never presented as a live gauge reading.</p>
   <div id="flood-status"><p class="loading">Checking flood-related alerts&hellip;</p></div>
-  <h3 style="margin-top:28px">Saint John River &mdash; Canadian gauges (Water Survey of Canada, live)</h3>
+  <h3 style="margin-top:28px">Edmundston &amp; Grand Falls, New Brunswick (Water Survey of Canada)</h3>
   <div id="wsc-saintjohn"><p class="loading">Loading Water Survey of Canada gauges&hellip;</p></div>
   <p class="data-note">Levels in metres on each station's own datum (Edmundston and Grand Falls: Geodetic Survey of Canada datum) &mdash; compare a station with its own history, not with another station's number. Discharge in m&sup3;/s where published; Edmundston publishes level only in the real-time feed checked December 16, 2026. Times shown ET with AST for New Brunswick stations.</p>
-  <h2 style="margin-top:36px">Tributaries &mdash; secondary monitoring points (live)</h2>
-  <div id="tributary-gauges"><p class="loading">Loading tributary gauges&hellip;</p></div>
-  <p class="data-note">Allagash River: USGS (ft, ft&sup3;/s). Grande Rivi&egrave;re and Iroquois River: Water Survey of Canada (m, m&sup3;/s). <strong>Ice-affected</strong> means ice is affecting the reading; USGS discharge flagged Ice is not published as a number and is shown as ice-affected, never as zero.</p>
+  <h2 style="margin-top:36px">Allagash River</h2>
+  <div id="allagash-gauges"><p class="loading">Loading Allagash River gauge&hellip;</p></div>
+  <p class="data-note">USGS 01011000 near Allagash, Maine (ft, ft&sup3;/s). <strong>Ice-affected</strong> means ice is affecting the reading; USGS discharge flagged Ice is not published as a number and is shown as ice-affected, never as zero.</p>
+  <h2 style="margin-top:36px">Grande Rivi&egrave;re</h2>
+  <div id="grande-gauges"><p class="loading">Loading Grande Rivi&egrave;re gauge&hellip;</p></div>
+  <p class="data-note">Water Survey of Canada 01AF007 at Violette Bridge, New Brunswick (m, m&sup3;/s).</p>
+  <h2 style="margin-top:36px">Iroquois River</h2>
+  <div id="iroquois-gauges"><p class="loading">Loading Iroquois River gauge&hellip;</p></div>
+  <p class="data-note">Water Survey of Canada 01AF009 at Moulin Morneault, New Brunswick (m, m&sup3;/s).</p>
+  <h2 style="margin-top:36px">Fish River</h2>
+  <p>No live gauge: WSC 01AE001 near Fort Kent is an active station record but publishes no real-time readings (checked December 16, 2026) &mdash; potential monitoring only.</p>
+  <h2 style="margin-top:36px">Green River</h2>
+  <p>No live gauge: WSC 01AF003 at Rivi&egrave;re-Verte and 01AF010 at Deuxi&egrave;me Sault are discontinued &mdash; potential monitoring only.</p>
+  <h2 style="margin-top:36px">Little River</h2>
+  <p>No live gauge: WSC 01AF011 near Grand Falls is discontinued &mdash; potential monitoring only.</p>
+  <h2 style="margin-top:36px">Black Brook</h2>
+  <p>No live gauge: WSC 01AF006 near Saint-Andr&eacute;-de-Madawaska is discontinued &mdash; potential monitoring only.</p>
   <h2 style="margin-top:36px">Lake Poh&eacute;n&eacute;gamook &mdash; lake level (not a river gauge)</h2>
   <div class="callout warn"><h3>No live lake-level feed confirmed</h3>
   <p>Station <strong>01AD014 &mdash; Poh&eacute;n&eacute;gamook (Lac) &agrave; Estcourt</strong> exists in the ECCC hydrometric station index but is listed <strong>Discontinued</strong> with no real-time data (checked December 16, 2026). A second record, <strong>01AD016</strong> (Guy-Pelletier recreation centre), was <strong>not found</strong> in the ECCC GeoMet station index on that check, so it is not shown as a station here. Estcourt Station and Poh&eacute;n&eacute;gamook therefore have <strong>no confirmed live lake-level reading</strong> on this page &mdash; potential monitoring only, until a publishing station is verified. These are lake stations, not river gauges.</p></div>
