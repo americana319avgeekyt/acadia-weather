@@ -283,3 +283,5 @@ tbody tr:nth-child(even){background:#fafcfd}
   .brand-logo img{width:112px;max-width:112px;height:32px}
 }
 
+
+#gauge-cards,#wsc-saintjohn,#tributary-gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
