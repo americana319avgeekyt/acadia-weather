@@ -104,10 +104,17 @@
     return '<p class="loading">Data unavailable right now.</p><div class="error-box">' + msg +
       (link ? ' <a href="' + link + '" target="_blank" rel="noopener">' + (linkText || "Check the official source") + " &nearr;</a>" : "") + "</div>";
   }
-  function fetchJSON(url) {
-    return fetch(url, { headers: UA }).then(function (r) {
+  function fetchJSON(url, attempt) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 8000) : null;
+    return fetch(url, { headers: UA, signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      if (timer) clearTimeout(timer);
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
+    }).catch(function (e) {
+      if (timer) clearTimeout(timer);
+      if (!attempt) return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return fetchJSON(url, 1); });
+      throw e;
     });
   }
   function tzOf(town) { return town.state === "New Brunswick" ? "America/Moncton" : town.state === "Québec" ? "America/Toronto" : "America/New_York"; }
@@ -482,6 +489,50 @@
           issuedAt: withOffset(d.current.time, d.utc_offset_seconds), fetchedAt: new Date().toISOString(),
           sourceNote: "Source: Open-Meteo (supplementary model data for " + town.state + " — not an ECCC forecast). Times in " + tzLabel(town) + ". " +
             "Official text forecast: <a href=\"" + town.eccc + "\" target=\"_blank\" rel=\"noopener\">ECCC " + town.name + " &nearr;</a>" };
+      });
+    }
+    if (town.source === "nws") {
+      var nwsP = p;
+      p = nwsP.catch(function () {
+        /* BACKUP (Owen, Dec 18, 2026): NWS not responding -> Open-Meteo
+           model, clearly labelled backup, never presented as NWS.
+           Official backup checks: The Weather Channel + WeatherUSA.net. */
+        var q = "latitude=" + town.lat + "&longitude=" + town.lon +
+          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,pressure_msl,dew_point_2m" +
+          "&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,dew_point_2m" +
+          "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum,weather_code,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,daylight_duration" +
+          "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FNew_York&forecast_days=7";
+        return fetchJSON("https://api.open-meteo.com/v1/forecast?" + q).then(function (d) {
+          var cur = normCurrentOM(d, town);
+          cur.source = "BACKUP — NWS feed not responding. Open-Meteo model data for " + town.name + ", not an NWS observation.";
+          var days = d.daily.time.map(function (t, i) {
+            return { date: t, name: fmtDay(t, "America/New_York"), high: d.daily.temperature_2m_max[i], low: d.daily.temperature_2m_min[i],
+              cond: WMO[d.daily.weather_code[i]] || "—", pop: d.daily.precipitation_probability_max[i],
+              wind: "Wind up to " + Math.round(d.daily.wind_speed_10m_max[i]) + " mph",
+              detail: "BACKUP model forecast — NWS not responding." };
+          });
+          var hourly = [], nowMs = Date.now() - 3600e3;
+          for (var i = 0; i < d.hourly.time.length && hourly.length < 48; i++) {
+            if (new Date(withOffset(d.hourly.time[i], d.utc_offset_seconds) + ":00").getTime() < nowMs) continue;
+            hourly.push({ time: withOffset(d.hourly.time[i], d.utc_offset_seconds), temp: d.hourly.temperature_2m[i],
+              cond: WMO[d.hourly.weather_code[i]] || "—", pop: d.hourly.precipitation_probability[i],
+              dewF: d.hourly.dew_point_2m[i], wind: Math.round(d.hourly.wind_speed_10m[i]) + " mph" });
+          }
+          var precipDaily = d.daily.time.map(function (t, i) {
+            return { date: t, precipIn: d.daily.precipitation_sum[i], snowIn: d.daily.snowfall_sum[i],
+              pop: d.daily.precipitation_probability_max[i], gustMph: d.daily.wind_gusts_10m_max[i] };
+          });
+          var astroDaily = d.daily.time.map(function (t, i) {
+            return { date: t, sunrise: withOffset(d.daily.sunrise[i], d.utc_offset_seconds), sunset: withOffset(d.daily.sunset[i], d.utc_offset_seconds), dayLengthSec: d.daily.daylight_duration[i] };
+          });
+          return { town: town, current: cur, daily: days, hourly: hourly, precipDaily: precipDaily,
+            astro: astroDaily[0], astroDaily: astroDaily, backup: true,
+            issuedAt: withOffset(d.current.time, d.utc_offset_seconds), fetchedAt: new Date().toISOString(),
+            sourceNote: "BACKUP MODE — the National Weather Service feed is not responding, so this panel is Open-Meteo model data, labelled as backup and never presented as NWS. " +
+              "Official backup checks: <a href=\"https://weather.com/weather/today/l/Madawaska+ME\" target=\"_blank\" rel=\"noopener\">The Weather Channel</a> · " +
+              "<a href=\"https://www.weatherusa.net/forecasts/ME/Madawaska\" target=\"_blank\" rel=\"noopener\">WeatherUSA.net</a> · " +
+              "<a href=\"https://www.weather.gov/car/\" target=\"_blank\" rel=\"noopener\">NWS Caribou</a>" };
+        });
       });
     }
     cache[town.id] = p;
