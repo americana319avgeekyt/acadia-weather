@@ -81,7 +81,7 @@
       <button type="button" class="ctl" id="btn-skip" disabled>Skip segment ⏭</button>
       <button type="button" class="ctl" id="btn-stop" disabled>Stop</button>
       <button type="button" class="ctl" id="btn-network" aria-pressed="true">Network loop</button>
-      <button type="button" class="ctl" id="btn-test">Weekly test</button>
+      <button type="button" class="ctl" id="btn-test">Daily test</button>
       <label>Voice speed
         <select id="sel-rate">
           <option value="0.85">Slow</option>
@@ -91,7 +91,7 @@
       </label>
       <label><input type="checkbox" id="chk-tone" checked> Alert tone</label>
     </div>
-    <div class="dial-meta">The alert tone is our own: U.S. 853 + 1050 Hz pulses alternating with Canadian 932 + 659 Hz pulses, merging into one chord. It can be loud. Weekly test runs Wednesdays between 11 AM and noon Eastern; the button runs it any time. This is an internet broadcast, not an over-the-air frequency.</div>
+    <div class="dial-meta">The alert tone is our own: U.S. 853 + 1050 Hz pulses alternating with Canadian 932 + 659 Hz pulses, merging into one chord. It can be loud. Daily test runs weekdays between 8:05 and 8:47 AM Eastern — study hall — never on weekends; the button runs it any time. This is an internet broadcast, not an over-the-air frequency.</div>
   </div>
 </section>
 
@@ -197,7 +197,7 @@ const WMO={0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog
 /* ---------- feed state: every feed keeps its own honest state ---------- */
 const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},riverValley:{state:"loading"},riverWoods:{state:"loading"}};
 let cycleBuiltAt=null;
-let bulletinNo=0,passNo=0;
+let bulletinNo=0,passNo=0,lastTestDay=null;
 
 async function getJSON(url){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(url,{headers:{Accept:"application/geo+json, application/json"},signal:ctl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(timer)}}
 const cToF=c=>c*9/5+32, kmhToMph=k=>k*0.621371;
@@ -646,6 +646,16 @@ async function playFrom(startIndex){
     bulletinNo++;await speak("Bulletin "+bulletinNo+". "+seg.text,seq);
     if(seq!==utteranceSeq||!playing)break;
     segIndex++;
+    /* daily test window: weekdays 8:05-8:47 AM ET, once a day, never weekends */
+    const etNow=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+    const mins=etNow.getHours()*60+etNow.getMinutes(),dayKey=etNow.toDateString();
+    if(etNow.getDay()>=1&&etNow.getDay()<=5&&mins>=485&&mins<=527&&lastTestDay!==dayKey){
+      lastTestDay=dayKey;bulletinNo++;
+      setDial("DAILY TEST","Acadia Weather Radio · daily test","Daily test in progress…");
+      await acadiaTone(false);
+      await speak("Bulletin "+bulletinNo+". This is a test of Acadia Weather Radio. This test is conducted each weekday between eight oh five and eight forty-seven A M Eastern time, during study hall, and never on weekends, to make sure the broadcast is working. If this had been an actual emergency, official information would follow from the National Weather Service, and Environment and Climate Change Canada. This concludes this test of Acadia Weather Radio. Bulletins continue.",seq);
+      if(seq!==utteranceSeq||!playing)break;
+    }
     if(segIndex>=playQueue.length){
       segIndex=0;
       passNo++;setDial("ON AIR",null,"Continuing 24/7 — pulling fresh data for the next bulletins…");
@@ -705,13 +715,13 @@ $("#btn-network").addEventListener("click",()=>{
 $("#btn-test").addEventListener("click",async()=>{
   unlockAudio();
   const seq=++utteranceSeq;playing=true;paused=false;updateButtons();
-  setDial("WEEKLY TEST","Acadia Weather Radio · weekly test","Test in progress…");
+  setDial("DAILY TEST","Acadia Weather Radio · daily test","Test in progress…");
   await acadiaTone(false);
   if(seq!==utteranceSeq)return;
-  await speak("This is a test of Acadia Weather Radio. This test is conducted each Wednesday between eleven A M and noon Eastern time, to make sure the broadcast is working. "+
+  await speak("This is a test of Acadia Weather Radio. This test is conducted each weekday between eight oh five and eight forty-seven A M Eastern time, during study hall, and never on weekends, to make sure the broadcast is working. "+
     "If this had been an actual emergency, official information would follow from the National Weather Service, and Environment and Climate Change Canada. "+
     "This concludes this test of Acadia Weather Radio.",seq);
-  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all six stations","Weekly test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
+  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all six stations","Daily test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
 });
 /* 24/7: keep screen awake while on air, resume voice after tab switch */
 let wakeLock=null;
