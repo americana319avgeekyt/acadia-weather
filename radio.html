@@ -68,7 +68,7 @@
 <section class="radio-hero">
   <p class="eyebrow">ACADIA WEATHER RADIO · NOAA-STYLE BROADCAST CYCLE</p>
   <h1>ACADIA WEATHER <span>RADIO</span></h1>
-  <p>One repeating broadcast, six stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
+  <p>One repeating broadcast, six stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Canadian stations (Grand Falls and Pohénégamook) broadcast every bulletin in English and French. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
 
   <div class="dial" aria-label="Radio controls">
     <div class="dial-top"><span><span class="live-dot"></span><span id="dial-state">STANDBY</span></span><span id="dial-clock">—</span></div>
@@ -519,9 +519,29 @@ function extraBulletins(st){
   out.push({station:st,kind:"Time check",text:"Time check. The time is "+timeIn(st.tz)+" "+tzName(st.tz)+", on Acadia Weather Radio, station "+st.name+", channel "+st.ch+". Bulletins continue around the clock."});
   return out;
 }
+
+/* Canadian stations broadcast in English and French. */
+const WMO_FR={0:"ciel dégagé",1:"principalement dégagé",2:"partiellement nuageux",3:"couvert",45:"brouillard",48:"brouillard givrant",51:"bruine légère",53:"bruine",55:"bruine dense",56:"bruine verglaçante légère",57:"bruine verglaçante",61:"pluie légère",63:"pluie",65:"pluie forte",66:"pluie verglaçante légère",67:"pluie verglaçante",71:"neige légère",73:"neige",75:"neige forte",77:"grains de neige",80:"averses légères",81:"averses",82:"averses violentes",85:"averses de neige légères",86:"averses de neige",95:"orages",96:"orages avec grêle",99:"orages avec grêle"};
+function frBulletin(st,seg){
+  const c=feeds.model.state==="ok"&&feeds.model.byId[st.id]?feeds.model.byId[st.id].current:null;
+  const d=feeds.model.state==="ok"&&feeds.model.byId[st.id]?feeds.model.byId[st.id].daily:null;
+  let t;
+  if(/Identification|alerts/i.test(seg.kind))t="Ici Radio Météo Acadie, station "+st.name+", canal "+st.ch+", au service de "+st.serves+". Radio Météo Acadie est une diffusion indépendante d'Acadia Weather à Madawaska, au Maine. Pour les avertissements officiels, consultez meteo.gc.ca et weather.gov.";
+  else if(/Current conditions/i.test(seg.kind)&&c)t="Conditions actuelles à "+st.name+", selon le modèle Open-Meteo — données de modèle, pas une observation officielle. Ciel, "+(WMO_FR[c.weather_code]||"non signalé")+". Température "+Math.round((c.temperature_2m-32)*5/9)+" degrés Celsius, "+Math.round(c.temperature_2m)+" Fahrenheit. Vent à "+Math.round(c.wind_speed_10m)+" milles à l'heure. Humidité relative "+Math.round(c.relative_humidity_2m)+" pour cent.";
+  else if(/Forecast/i.test(seg.kind)&&d)t="Prévisions pour "+st.name+", selon le modèle Open-Meteo. Aujourd'hui : "+(WMO_FR[d.weather_code[0]]||"conditions non signalées")+", maximum "+Math.round((d.temperature_2m_max[0]-32)*5/9)+" degrés Celsius, minimum "+Math.round((d.temperature_2m_min[0]-32)*5/9)+". Demain : "+(WMO_FR[d.weather_code[1]]||"conditions non signalées")+", maximum "+Math.round((d.temperature_2m_max[1]-32)*5/9)+", minimum "+Math.round((d.temperature_2m_min[1]-32)*5/9)+". Pour les prévisions officielles d'Environnement et Changement climatique Canada, consultez meteo.gc.ca.";
+  else if(/Town conditions/i.test(seg.kind))t="Bulletin des conditions par communauté. "+seg.kind.replace("Town conditions — ","")+" : consultez le bulletin en anglais qui vient d'être diffusé pour les chiffres actuels, mis à jour au fil de la diffusion. Données de modèle Open-Meteo.";
+  else if(/Town forecast|Hourly outlook|Extended/i.test(seg.kind))t="Bulletin de prévisions. Les prévisions détaillées pour nos communautés du Nouveau-Brunswick et du Québec viennent d'être diffusées en anglais et sont mises à jour au fil de la diffusion. Pour les prévisions officielles, consultez meteo.gc.ca.";
+  else if(/Safety/i.test(seg.kind))t="Bulletin de sécurité. En hiver, ralentissez sur la neige et la glace, gardez vos distances, et gardez une trousse d'hiver dans le véhicule. Ne conduisez jamais sur une route inondée. Avertissements officiels : meteo.gc.ca et weather.gov.";
+  else if(/Time check/i.test(seg.kind))t="Il est "+timeIn(st.tz)+" "+(st.tz==="America/Moncton"?"heure de l'Atlantique":"heure de l'Est")+", sur Radio Météo Acadie, station "+st.name+", canal "+st.ch+". Les bulletins continuent jour et nuit.";
+  else if(/Community/i.test(seg.kind))t="Pleins feux sur nos communautés. Radio Météo Acadie couvre vingt-trois communautés au Maine, au Nouveau-Brunswick et au Québec, plus les secteurs du nord du Maine. Les conditions sont mises à jour jour et nuit sur le site d'Acadia Weather.";
+  else if(/Sunrise/i.test(seg.kind))t="Bulletin d'astronomie. Le lever et le coucher du soleil pour demain viennent d'être annoncés. Les journées rallongent après le solstice d'hiver dans la vallée supérieure du fleuve Saint-Jean.";
+  else if(/River/i.test(seg.kind))t="Conditions des rivières. Les niveaux du fleuve Saint-Jean et des rivières de la région viennent d'être annoncés. La surveillance complète des rivières est sur le site d'Acadia Weather.";
+  else t="Bulletin de Radio Météo Acadie, station "+st.name+", canal "+st.ch+". Les bulletins continuent jour et nuit, en anglais et en français sur les stations canadiennes.";
+  return {station:st,kind:seg.kind+" (français)",lang:"fr-CA",text:t};
+}
 function buildCycle(){
   const segs=[];
-  STATIONS.forEach((st,i)=>{segs.push(...buildStationSegments(st,STATIONS[i+1]||null));segs.push(...extraBulletins(st))});
+  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(st.id==="grand-falls"||st.id==="pohenegamook"){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
   return segs;
 }
 
@@ -586,8 +606,9 @@ function renderTranscript(segs){
 /* ---------- player ---------- */
 let mode="network",tunedId=null,playing=false,paused=false,segIndex=0,playQueue=[],utteranceSeq=0;
 const synth=window.speechSynthesis;
-function pickVoice(){
+function pickVoice(lang){
   const vs=synth?synth.getVoices():[];
+  if(lang)return vs.find(v=>new RegExp(lang.slice(0,2),"i").test(v.lang))||null;
   return vs.find(v=>/en[-_]US/i.test(v.lang)&&/male|david|daniel|alex|fred/i.test(v.name))||
          vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
 }
@@ -645,7 +666,7 @@ function speak(text,seq){
     const next=()=>{
       if(seq!==utteranceSeq||i>=chunks.length)return res();
       const u=new SpeechSynthesisUtterance(chunks[i++].trim());
-      const v=pickVoice();if(v)u.voice=v;
+      const v=pickVoice(window._segLang);if(v)u.voice=v;if(window._segLang)u.lang=window._segLang;
       u.rate=parseFloat($("#sel-rate").value);u.pitch=0.85;
       u.onend=next;u.onerror=next;
       synth.speak(u);
@@ -678,7 +699,7 @@ async function playFrom(startIndex){
     $("#dial-meta").textContent=seg.station.desk+". Serving "+seg.station.serves+".";
     if(seg.tone)await acadiaTone(true);
     if(seq!==utteranceSeq||!playing)break;
-    bulletinNo++;await speak("Bulletin "+bulletinNo+". "+seg.text,seq);
+    bulletinNo++;window._segLang=seg.lang||null;await speak((seg.lang?"Bulletin numéro "+bulletinNo+". ":"Bulletin "+bulletinNo+". ")+seg.text,seq);window._segLang=null;
     if(seq!==utteranceSeq||!playing)break;
     segIndex++;
     /* daily test window: weekdays 8:05-8:47 AM ET, once a day, never weekends */
