@@ -280,7 +280,7 @@ async function loadTowns(){
   feeds.towns={state:"loading"};
   try{
     const q="latitude="+TOWNS.map(t=>t[1]).join(",")+"&longitude="+TOWNS.map(t=>t[2]).join(",")+
-      "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto";
+      "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,apparent_temperature&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&forecast_days=7&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto";
     const d=await getJSON("https://api.open-meteo.com/v1/forecast?"+q);
     feeds.towns={state:"ok",items:Array.isArray(d)?d:[d]};
   }catch(e){feeds.towns={state:"failed",err:e.message}}
@@ -496,6 +496,25 @@ function extraBulletins(st){
       if(c)out.push({station:st,kind:"Town conditions — "+TOWNS[idx][0],text:"Town conditions bulletin. "+TOWNS[idx][0]+": "+(WMO[c.weather_code]||"conditions not reported")+", temperature "+spokenTempF(c.temperature_2m)+", wind "+(compass(c.wind_direction_10m)||"")+" at "+Math.round(c.wind_speed_10m)+" miles per hour. Model data from Open-Meteo, updated as the broadcast goes."});
     }
   }
+
+  /* unlimited content: town forecasts, hourly outlooks, astronomy */
+  if(feeds.towns.state==="ok"){
+    const dayName=i=>new Date(Date.now()+i*864e5).toLocaleDateString("en-US",{weekday:"long"});
+    for(let k=0;k<3;k++){
+      const idx=(passNo*3+(st.ch-1)*3+k+7)%TOWNS.length,it=feeds.towns.items[idx];
+      if(it&&it.daily)out.push({station:st,kind:"Town forecast — "+TOWNS[idx][0],text:"Town forecast bulletin. "+TOWNS[idx][0]+", "+dayName(1)+": "+(WMO[it.daily.weather_code[1]]||"conditions not reported")+", high "+Math.round(it.daily.temperature_2m_max[1])+" degrees Fahrenheit, low "+Math.round(it.daily.temperature_2m_min[1])+(it.daily.precipitation_probability_max[1]!=null?", chance of precipitation "+it.daily.precipitation_probability_max[1]+" percent":"")+". "+dayName(2)+": "+(WMO[it.daily.weather_code[2]]||"conditions not reported")+", high "+Math.round(it.daily.temperature_2m_max[2])+", low "+Math.round(it.daily.temperature_2m_min[2])+". Model data from Open-Meteo."});
+    }
+    for(let k=0;k<2;k++){
+      const idx=(passNo*2+(st.ch-1)*2+k+13)%TOWNS.length,it=feeds.towns.items[idx];
+      if(it&&it.hourly){
+        const nowH=new Date().getHours(),parts=[];
+        for(let h=1;h<=6;h+=2){const j=nowH+h;if(it.hourly.temperature_2m[j]!=null)parts.push("in "+h+" hours, "+Math.round(it.hourly.temperature_2m[j])+" degrees"+(it.hourly.precipitation_probability[j]!=null?", precipitation chance "+it.hourly.precipitation_probability[j]+" percent":""))}
+        if(parts.length)out.push({station:st,kind:"Hourly outlook — "+TOWNS[idx][0],text:"Hourly outlook bulletin for "+TOWNS[idx][0]+". "+parts.join(". ")+". Model data from Open-Meteo."});
+      }
+    }
+    const sun=feeds.towns.items[(passNo+st.ch)%TOWNS.length];
+    if(sun&&sun.daily&&sun.daily.sunrise)out.push({station:st,kind:"Sunrise and sunset",text:"Astronomy bulletin. Sunrise tomorrow at "+timeIn(st.tz,sun.daily.sunrise[1])+", sunset at "+timeIn(st.tz,sun.daily.sunset[1])+" "+tzName(st.tz)+". Days are getting longer after the winter solstice in the Upper Saint John Valley."});
+  }
   out.push({station:st,kind:"Safety bulletin",text:"Safety bulletin. "+SAFETY[(passNo+st.ch)%SAFETY.length]+" Official warnings: weather dot gov, and weather dot gc dot ca."});
   out.push({station:st,kind:"Time check",text:"Time check. The time is "+timeIn(st.tz)+" "+tzName(st.tz)+", on Acadia Weather Radio, station "+st.name+", channel "+st.ch+". Bulletins continue around the clock."});
   return out;
@@ -655,7 +674,7 @@ async function playFrom(startIndex){
     const globalIdx=currentCycle.indexOf(seg);
     highlight(globalIdx);
     setDial("ON AIR","CH-"+seg.station.ch+" · "+seg.station.name+" — "+seg.station.place,
-      seg.kind+" · bulletin "+(bulletinNo+1)+" · 24/7, always more bulletins");
+      seg.kind+" · bulletin "+(bulletinNo+1)+" · 24/7, unlimited bulletins, always more content");
     $("#dial-meta").textContent=seg.station.desk+". Serving "+seg.station.serves+".";
     if(seg.tone)await acadiaTone(true);
     if(seq!==utteranceSeq||!playing)break;
