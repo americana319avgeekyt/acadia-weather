@@ -61,7 +61,7 @@
     <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
-  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html" class="active" aria-current="page">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav>
+  <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html" class="active" aria-current="page">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="south.html">Acadia South</a><a href="bretagne.html">Bretagne</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav>
 </header>
 <div class="valley-bar" aria-label="Radio network"><strong>ACADIA WEATHER RADIO</strong><span>CH-1 Madawaska</span><span>CH-2 Grand Falls</span><span>CH-3 Pohénégamook</span><span>CH-4 Estcourt</span><span>CH-5 Clayton Lake</span><span>CH-6 Millinocket</span><span class="vb-right">Acadia Weather ⇄ Weather in the NMW · one network</span></div>
 
@@ -72,7 +72,7 @@
 
   <div class="dial" aria-label="Radio controls">
     <div class="dial-top"><span><span class="live-dot"></span><span id="dial-state">STANDBY</span></span><span id="dial-clock">—</span></div>
-    <div class="dial-now" id="dial-now">Network loop · all six stations</div>
+    <div class="dial-now" id="dial-now">Network loop · all eight stations</div>
     <div class="dial-seg" id="dial-seg">24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.</div>
     <div class="dial-meta" id="dial-meta">Loading live station data…</div>
     <div class="controls">
@@ -99,7 +99,7 @@
 <section class="section" style="padding-top:40px">
   <div class="section-heading"><div><p class="eyebrow">THE NETWORK</p><h2>Six stations, two desks</h2></div>
   <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
-  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all six in order, CH-1 through CH-6, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
+  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all eight in order, CH-1 through CH-8, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
   <div class="station-grid" id="station-grid"></div>
   <p class="feedline" id="feedline" style="margin-top:18px"></p>
 </section>
@@ -179,7 +179,15 @@ const STATIONS=[
   lat:45.6570,lon:-68.7090,obs:"KMLT",obsName:"Millinocket Municipal Airport",
   zones:["MEZ004","MEZ005","MEZ010"],eccc:false,river:"woods",tz:"America/New_York",
   serves:"Millinocket, Seboomook, Canada Falls, Ripogenus and Caribou, and Nesowadnehunk and Abol",
-  area:"the southern tier of the North Maine Woods, south of Mount Katahdin"}
+  area:"the southern tier of the North Maine Woods, south of Mount Katahdin"},
+ {ch:7,id:"lafayette",name:"Lafayette",place:"Lafayette, Louisiana",desk:"Acadia Weather South · Louisiana sister desk",
+  lat:30.2241,lon:-92.0198,obs:null,model:true,zones:[],eccc:false,river:null,tz:"America/Chicago",
+  serves:"Lafayette, Opelousas, Saint Martinville, New Iberia, Houma, Eunice, Lake Charles and Baton Rouge, Louisiana",
+  area:"Cajun country, Louisiana"},
+ {ch:8,id:"belle-ile",name:"Belle-Île",place:"Le Palais, Belle-Île-en-Mer, Bretagne",desk:"Météo Acadie Bretagne · Breton sister desk",
+  lat:47.3469,lon:-3.1547,obs:null,model:true,zones:[],eccc:false,river:null,tz:"Europe/Paris",
+  serves:"Le Palais, Saint-Malo, Rennes, Brest, Vannes, Lorient, Quimper and Saint-Brieuc, Bretagne",
+  area:"Brittany, France"}
 ];
 const NMW_GAUGES=[
  {id:"01010000",name:"St. John River at Ninemile Bridge",office:"Estcourt, QC Office"},
@@ -204,7 +212,7 @@ const cToF=c=>c*9/5+32, kmhToMph=k=>k*0.621371;
 function compass(deg){if(deg==null||isNaN(deg))return null;const p=["north","north-northeast","northeast","east-northeast","east","east-southeast","southeast","south-southeast","south","south-southwest","southwest","west-southwest","west","west-northwest","northwest","north-northwest"];return p[Math.round(deg/22.5)%16]}
 function ageMin(iso){return Math.round((Date.now()-new Date(iso))/60000)}
 function timeIn(tz,iso){return new Date(iso||Date.now()).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:tz})}
-function tzName(tz){return tz==="America/Moncton"?"Atlantic time":"Eastern time"}
+function tzName(tz){return tz==="America/Moncton"?"Atlantic time":tz==="America/Chicago"?"Central time":tz==="Europe/Paris"?"heure de Paris":"Eastern time"}
 function spokenTempF(f){return Math.round(f)+" degrees Fahrenheit, "+Math.round((f-32)*5/9)+" Celsius"}
 
 async function loadObs(st){
@@ -541,7 +549,7 @@ function frBulletin(st,seg){
 }
 function buildCycle(){
   const segs=[];
-  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(st.id==="grand-falls"||st.id==="pohenegamook"){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
+  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(st.id==="grand-falls"||st.id==="pohenegamook"||st.id==="belle-ile"||st.id==="lafayette"){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
   return segs;
 }
 
@@ -724,7 +732,7 @@ async function playFrom(startIndex){
 function stopPlayback(){
   utteranceSeq++;playing=false;paused=false;
   if(synth)synth.cancel();
-  setDial("STANDBY",mode==="network"?"Network loop · all six stations":null,"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
+  setDial("STANDBY",mode==="network"?"Network loop · all eight stations":null,"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
   document.querySelectorAll(".transcript .seg.on").forEach(e=>e.classList.remove("on"));
   updateButtons();
 }
@@ -764,8 +772,8 @@ $("#btn-stop").addEventListener("click",stopPlayback);
 $("#btn-network").addEventListener("click",()=>{
   unlockAudio();
   mode="network";tunedId=null;renderCards();updateButtons();
-  setDial(playing?"ON AIR":"STANDBY","Network loop · all six stations",
-    playing?"Network loop — all six stations from the next segment.":"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
+  setDial(playing?"ON AIR":"STANDBY","Network loop · all eight stations",
+    playing?"Network loop — all eight stations from the next segment.":"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
   if(playing)playFrom(0);
 });
 $("#btn-test").addEventListener("click",async()=>{
@@ -777,7 +785,7 @@ $("#btn-test").addEventListener("click",async()=>{
   await speak("This is a test of Acadia Weather Radio. This test is conducted each weekday between eight oh five and eight forty-seven A M Eastern time, during study hall, and never on weekends, to make sure the broadcast is working. "+
     "If this had been an actual emergency, official information would follow from the National Weather Service, and Environment and Climate Change Canada. "+
     "This concludes this test of Acadia Weather Radio.",seq);
-  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all six stations","Daily test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
+  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all eight stations","Daily test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
 });
 /* 24/7: keep screen awake while on air, resume voice after tab switch */
 let wakeLock=null;
@@ -810,7 +818,7 @@ $("#year").textContent=new Date().getFullYear();
   if(preset){tunedId=preset.id;mode="station";renderCards();updateButtons();
     setDial("STANDBY","CH-"+preset.ch+" · "+preset.name+" — "+preset.place,
       "Tuned to "+preset.name+" only. Press play — browsers need a tap before the voice can start.");}
-  $("#dial-meta").textContent="Six stations loaded. Cycle built "+cycleBuiltAt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" ET from live feeds.";
+  $("#dial-meta").textContent="Eight stations loaded. Cycle built "+cycleBuiltAt.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+" ET from live feeds.";
   setInterval(async()=>{
     if(playing)return; /* a playing cycle rebuilds itself at the wrap */
     await loadAll();currentCycle=buildCycle();renderCards();renderTranscript(currentCycle);

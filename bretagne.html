@@ -1,0 +1,23 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Météo Acadie Bretagne | Acadia Weather</title><link rel="stylesheet" href="assets/css/styles.css"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<style>.desk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}.desk-card{border:1px solid #2a4a66;border-radius:14px;padding:16px}.desk-card .t{font-size:38px;font-weight:800}</style></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span><strong>ACADIA WEATHER</strong><small>BRETAGNE · FRANCE</small></span></a>
+<nav id="main-nav"><a href="index.html">Home</a><a href="radio.html">Radio</a><a href="south.html">Acadia South</a><a href="bretagne.html">Bretagne</a><a href="about.html">About</a></nav></header>
+<main><section class="section"><p class="eyebrow">SISTER DESK · 1755</p><h1>Météo Acadie Bretagne</h1><p class="section-intro">Le bureau sœur breton. Après la Déportation de 1755, des familles acadiennes ont été réinstallées en France — notamment à Belle-Île-en-Mer en 1765, où des villages portent encore des noms acadiens. Ce bureau couvre la Bretagne en direct, en français et en anglais. / The Breton sister desk: after the 1755 deportation, Acadian families were resettled in France, famously on Belle-Île-en-Mer in 1765.</p>
+<div id="alerts" class="callout">Loading alerts…</div><div class="desk-grid" id="grid"><p>Loading live conditions…</p></div>
+<div class="callout"><strong>Autorité météo : Météo-France — meteofrance.com, vigilance.meteofrance.fr. / Weather authority: Météo-France.</strong></div><p class="data-note">Données de modèle en direct : Open-Meteo, étiquetées modèle. Vigilance officielle : Météo-France. / Live model data: Open-Meteo, labelled model. Acadia Weather is independent, not a government agency.</p></section></main>
+<script>
+const TOWNS=[["Le Palais, Belle-\u00cele-en-Mer", 47.3469, -3.1547], ["Saint-Malo", 48.6493, -2.0257], ["Rennes", 48.1173, -1.6778], ["Brest", 48.3904, -4.4861], ["Vannes", 47.6582, -2.7608], ["Lorient", 47.7483, -3.3703], ["Quimper", 47.9975, -4.0979], ["Saint-Brieuc", 48.5143, -2.7658]];
+const WMO={0:"Clear",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",51:"Light drizzle",53:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",80:"Light showers",81:"Showers",82:"Violent showers",95:"Thunderstorms",96:"Thunderstorms, hail",99:"Thunderstorms, hail"};
+const WMO_FR={0:"Dégagé",1:"Principalement dégagé",2:"Partiellement nuageux",3:"Couvert",45:"Brouillard",51:"Bruine légère",53:"Bruine",61:"Pluie légère",63:"Pluie",65:"Pluie forte",71:"Neige légère",73:"Neige",80:"Averses légères",81:"Averses",82:"Averses violentes",95:"Orages",96:"Orages, grêle",99:"Orages, grêle"};
+async function load(){
+ try{
+  const q="latitude="+TOWNS.map(t=>t[1]).join(",")+"&longitude="+TOWNS.map(t=>t[2]).join(",")+"&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=7";
+  const r=await fetch("https://api.open-meteo.com/v1/forecast?"+q); if(!r.ok)throw 0;
+  const d=await r.json(),arr=Array.isArray(d)?d:[d];
+  document.getElementById("grid").innerHTML=TOWNS.map((t,i)=>{const c=arr[i].current,dy=arr[i].daily;return `<article class="desk-card"><h3>${t[0]}</h3><div class="t">${Math.round(c.temperature_2m)}°F / ${Math.round((c.temperature_2m-32)*5/9)}°C</div><p>${(WMO[c.weather_code]||"—")} · ${(WMO_FR[c.weather_code]||"—")}<br>Feels like ${Math.round(c.apparent_temperature)}°F · Wind ${Math.round(c.wind_speed_10m)} mph · Humidity ${Math.round(c.relative_humidity_2m)}%<br>Today ${Math.round(dy.temperature_2m_max[0])}° / ${Math.round(dy.temperature_2m_min[0])}° · Tomorrow ${Math.round(dy.temperature_2m_max[1])}° / ${Math.round(dy.temperature_2m_min[1])}°<br><strong>7-day forecast:</strong> ${dy.temperature_2m_max.map((h,i)=>Math.round(h)+'°/'+Math.round(dy.temperature_2m_min[i])+'°').join(' · ')}</p></article>`}).join("");
+ }catch(e){document.getElementById("grid").innerHTML="<p>Live model feed unavailable right now — no substitute numbers shown.</p>"}
+ document.getElementById("alerts").innerHTML="<strong>Vigilance officielle :</strong> Météo-France — vigilance.meteofrance.fr · <strong>Official warnings:</strong> Météo-France. Model data below is labelled, never presented as Météo-France.";
+}
+load();setInterval(load,600000);
+</script></body></html>
