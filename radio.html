@@ -195,7 +195,7 @@ const NMW_GAUGES=[
 const WMO={0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"depositing rime fog",51:"light drizzle",53:"drizzle",55:"dense drizzle",56:"light freezing drizzle",57:"freezing drizzle",61:"light rain",63:"rain",65:"heavy rain",66:"light freezing rain",67:"freezing rain",71:"light snow",73:"snow",75:"heavy snow",77:"snow grains",80:"light rain showers",81:"rain showers",82:"violent rain showers",85:"light snow showers",86:"snow showers",95:"thunderstorms",96:"thunderstorms with hail",99:"thunderstorms with hail"};
 
 /* ---------- feed state: every feed keeps its own honest state ---------- */
-const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},riverValley:{state:"loading"},riverWoods:{state:"loading"}};
+const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},riverValley:{state:"loading"},riverWoods:{state:"loading"},towns:{state:"loading"}};
 let cycleBuiltAt=null;
 let bulletinNo=0,passNo=0,lastTestDay=null;
 
@@ -275,8 +275,18 @@ async function loadRivers(){
     feeds.riverWoods={state:"ok",reporting:sites.size,total:NMW_GAUGES.length,ice:iceGauges.length,iceGauges,matagamonHeight};
   }catch(e){feeds.riverWoods={state:"failed",err:e.message}}
 }
+const TOWNS=[["Madawaska, Maine",47.3553,-68.3217],["Frenchville, Maine",47.2795,-68.3803],["Grand Isle, Maine",47.2870,-68.1409],["Saint Agatha, Maine",47.2520,-68.3187],["Estcourt Station, Maine",47.4561,-69.2275],["Clayton Lake, Maine",46.6108,-69.5222],["Fort Kent, Maine",47.2559,-68.5905],["Allagash, Maine",47.0830,-69.0427],["Edmundston, New Brunswick",47.3735,-68.3250],["Rivière-Verte, New Brunswick",47.3333,-68.2167],["Baker Brook, New Brunswick",47.2833,-68.5167],["Sainte-Anne-de-Madawaska, New Brunswick",47.3500,-67.9333],["Clair, New Brunswick",47.2527,-68.6034],["Grand Falls, New Brunswick",47.0476,-67.7408],["Saint-Léonard, New Brunswick",47.1652,-67.9245],["Pohénégamook, Québec",47.4552,-69.2326],["Saint-Adalbert, Québec",46.8644,-69.8985],["Saint-Marcel, Québec",46.8980,-70.0609],["Sainte-Félicité, Québec",46.9654,-69.9495],["Saint-Omer, Québec",47.0598,-69.7282],["Sainte-Perpétue, Québec",47.0575,-69.9273],["Saint-Athanase, Québec",47.4387,-69.4156],["Saint-Pamphile, Québec",46.9615,-69.7804]];
+async function loadTowns(){
+  feeds.towns={state:"loading"};
+  try{
+    const q="latitude="+TOWNS.map(t=>t[1]).join(",")+"&longitude="+TOWNS.map(t=>t[2]).join(",")+
+      "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto";
+    const d=await getJSON("https://api.open-meteo.com/v1/forecast?"+q);
+    feeds.towns={state:"ok",items:Array.isArray(d)?d:[d]};
+  }catch(e){feeds.towns={state:"failed",err:e.message}}
+}
 async function loadAll(){
-  await Promise.all([loadAlerts(),loadModel(),loadRivers(),
+  await Promise.all([loadAlerts(),loadModel(),loadRivers(),loadTowns(),
     ...STATIONS.flatMap(st=>[loadObs(st),loadForecast(st)])]);
   cycleBuiltAt=new Date();
 }
@@ -479,6 +489,12 @@ function extraBulletins(st){
   }else if(st.model&&feeds.model.state==="ok"&&feeds.model.byId[st.id]){
     const d=feeds.model.byId[st.id].daily,i=Math.min(2,d.temperature_2m_max.length-1);
     out.push({station:st,kind:"Extended forecast",text:"Extended forecast bulletin for "+st.name+", from the Open-Meteo model. Day after tomorrow: "+(WMO[d.weather_code[i]]||"conditions not reported")+", high "+Math.round(d.temperature_2m_max[i])+" degrees Fahrenheit, low "+Math.round(d.temperature_2m_min[i])+" degrees."});
+  }
+  if(feeds.towns.state==="ok"){
+    for(let k=0;k<4;k++){
+      const idx=(passNo*4+(st.ch-1)*4+k)%TOWNS.length,c=feeds.towns.items[idx]&&feeds.towns.items[idx].current;
+      if(c)out.push({station:st,kind:"Town conditions — "+TOWNS[idx][0],text:"Town conditions bulletin. "+TOWNS[idx][0]+": "+(WMO[c.weather_code]||"conditions not reported")+", temperature "+spokenTempF(c.temperature_2m)+", wind "+(compass(c.wind_direction_10m)||"")+" at "+Math.round(c.wind_speed_10m)+" miles per hour. Model data from Open-Meteo, updated as the broadcast goes."});
+    }
   }
   out.push({station:st,kind:"Safety bulletin",text:"Safety bulletin. "+SAFETY[(passNo+st.ch)%SAFETY.length]+" Official warnings: weather dot gov, and weather dot gc dot ca."});
   out.push({station:st,kind:"Time check",text:"Time check. The time is "+timeIn(st.tz)+" "+tzName(st.tz)+", on Acadia Weather Radio, station "+st.name+", channel "+st.ch+". Bulletins continue around the clock."});
