@@ -68,12 +68,12 @@
 <section class="radio-hero">
   <p class="eyebrow">ACADIA WEATHER RADIO · NOAA-STYLE BROADCAST CYCLE</p>
   <h1>ACADIA WEATHER <span>RADIO</span></h1>
-  <p>One repeating broadcast, six stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, the way NOAA Weather Radio does it. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
+  <p>One repeating broadcast, six stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
 
   <div class="dial" aria-label="Radio controls">
     <div class="dial-top"><span><span class="live-dot"></span><span id="dial-state">STANDBY</span></span><span id="dial-clock">—</span></div>
     <div class="dial-now" id="dial-now">Network loop · all six stations</div>
-    <div class="dial-seg" id="dial-seg">Press play to start the broadcast cycle.</div>
+    <div class="dial-seg" id="dial-seg">24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.</div>
     <div class="dial-meta" id="dial-meta">Loading live station data…</div>
     <div class="controls">
       <button type="button" class="ctl primary" id="btn-play">▶ Play broadcast</button>
@@ -197,6 +197,7 @@ const WMO={0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog
 /* ---------- feed state: every feed keeps its own honest state ---------- */
 const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},riverValley:{state:"loading"},riverWoods:{state:"loading"}};
 let cycleBuiltAt=null;
+let bulletinNo=0,passNo=0;
 
 async function getJSON(url){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(url,{headers:{Accept:"application/geo+json, application/json"},signal:ctl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(timer)}}
 const cToF=c=>c*9/5+32, kmhToMph=k=>k*0.621371;
@@ -304,10 +305,10 @@ function titleCase(s){return String(s||"").toLowerCase().replace(/\b\w/g,c=>c.to
 function buildStationSegments(st,nextSt){
   const segs=[];
   const now=timeIn(st.tz);
-  segs.push({station:st,kind:"Station identification",text:
+  const idText=
     "This is Acadia Weather Radio, station "+st.name+", channel "+st.ch+", serving "+st.serves+". "+
     "Acadia Weather Radio is an independent broadcast from Acadia Weather in Madawaska, Maine, combining the Acadia Weather and Weather in the North Maine Woods desks on one network. "+
-    "The time is "+now+" "+tzName(st.tz)+"."});
+    "The time is "+now+" "+tzName(st.tz)+".";
 
   /* alerts */
   const al=stationAlerts(st);
@@ -325,7 +326,7 @@ function buildStationSegments(st,nextSt){
   }else{
     alertText="There are no watches, warnings, or advisories in effect for "+st.area+" at this time.";
   }
-  segs.push({station:st,kind:"Alerts",text:alertText,tone});
+  segs.push({station:st,kind:"Identification and alerts",text:idText+" "+alertText,tone});
 
   /* Weather in the NMW desk statements, in the desk's own bulletin format.
      River Ice Notice is issued from Clayton Lake and carried on the Estcourt
@@ -357,6 +358,8 @@ function buildStationSegments(st,nextSt){
         "minimum operational limit 1.91 feet. Exposed rocks and shallows may be hazardous.")});
   }
 
+  if(!segs.some(x=>/Notice|Statement/.test(x.kind)))
+    segs.push({station:st,kind:"Desk statements",text:"No Acadia Weather or Weather in the North Maine Woods desk statements are in effect for "+st.area+" at this time."});
   /* current conditions */
   let condText;
   if(st.model){
@@ -434,7 +437,7 @@ function buildStationSegments(st,nextSt){
         ", as of "+timeIn(st.tz,f.out.height.dateTime)+" "+tzName(st.tz)+", from the U.S. Geological Survey. "+
         "Flood stage at Fort Kent is 25 feet. Full river monitoring is on the Acadia Weather website.";
     }else t="River conditions are unavailable right now. The U.S. Geological Survey gauge feed did not respond.";
-    segs.push({station:st,kind:"River conditions",text:t});
+    segs.push({station:st,kind:"Rivers and closing",text:t});
   }else if(st.river==="woods"){
     const f=feeds.riverWoods;let t;
     if(f.state==="ok"){
@@ -442,20 +445,48 @@ function buildStationSegments(st,nextSt){
         (f.ice>0?", and "+f.ice+(f.ice===1?" gauge is":" gauges are")+" ice-affected, so discharge there is stage only":"")+
         ". Gauge by gauge readings are on the Weather in the North Maine Woods website.";
     }else t="North Maine Woods river conditions are unavailable right now. The U.S. Geological Survey gauge feed did not respond.";
-    segs.push({station:st,kind:"River conditions",text:t});
+    segs.push({station:st,kind:"Rivers and closing",text:t});
   }
 
   /* closing */
-  segs.push({station:st,kind:"Closing",text:
+  const closeText=
     "You are listening to Acadia Weather Radio, station "+st.name+", channel "+st.ch+". "+
     "Acadia Weather Radio is independent. It is not NOAA, the National Weather Service, or Environment and Climate Change Canada, and it does not replace official warnings. "+
     "For official warnings, use weather dot gov, and weather dot gc dot ca. "+
-    (nextSt?"Next on the network, station "+nextSt.name+", channel "+nextSt.ch+".":"This broadcast now repeats, with fresh data.")});
+    (nextSt?"Next on the network, station "+nextSt.name+", channel "+nextSt.ch+".":"Acadia Weather Radio continues twenty-four hours a day. More bulletins follow.");
+  const b5=segs[segs.length-1];
+  if(b5&&b5.kind.startsWith("Rivers"))b5.text+=" "+closeText;
+  else segs.push({station:st,kind:"Rivers and closing",text:closeText});
   return segs;
+}
+
+/* Infinite bulletins: every pass adds rotating bulletins so the broadcast
+   never just repeats — extended forecast, community spotlight, safety. */
+const SAFETY=["In winter driving, slow down on snow and ice, leave extra space, and keep a winter kit in the vehicle.",
+ "Never drive through flooded roads. Turn around, do not drown.",
+ "On woods roads, watch for logging trucks, soft shoulders, and wildlife at dawn and dusk.",
+ "Keep phones charged during storms, and check on neighbours when the power goes out.",
+ "Ice on rivers and lakes is never uniformly safe. Check thickness before crossing, and never go alone.",
+ "In extreme cold, dress in layers, cover exposed skin, and limit time outside when wind chills are dangerous."];
+function extraBulletins(st){
+  const out=[];const towns=st.serves.split(", ").map(t=>t.replace(/^and /,""));
+  const town=towns[passNo%towns.length];
+  out.push({station:st,kind:"Community spotlight",text:"Community spotlight. This bulletin features "+town+", served by station "+st.name+", channel "+st.ch+". Acadia Weather Radio covers twenty-three communities across Maine, New Brunswick and Québec, plus the North Maine Woods tiers. Conditions for "+town+" are updated around the clock on the Acadia Weather website."});
+  const f=feeds.nwsFc[st.id];
+  if(f&&f.state==="ok"&&f.periods.length>3){
+    const per=f.periods[3+(passNo%(f.periods.length-3))];
+    out.push({station:st,kind:"Extended forecast",text:"Extended forecast bulletin for the "+st.name+" area, from the National Weather Service. "+per.name+": "+per.detailedForecast});
+  }else if(st.model&&feeds.model.state==="ok"&&feeds.model.byId[st.id]){
+    const d=feeds.model.byId[st.id].daily,i=Math.min(2,d.temperature_2m_max.length-1);
+    out.push({station:st,kind:"Extended forecast",text:"Extended forecast bulletin for "+st.name+", from the Open-Meteo model. Day after tomorrow: "+(WMO[d.weather_code[i]]||"conditions not reported")+", high "+Math.round(d.temperature_2m_max[i])+" degrees Fahrenheit, low "+Math.round(d.temperature_2m_min[i])+" degrees."});
+  }
+  out.push({station:st,kind:"Safety bulletin",text:"Safety bulletin. "+SAFETY[(passNo+st.ch)%SAFETY.length]+" Official warnings: weather dot gov, and weather dot gc dot ca."});
+  out.push({station:st,kind:"Time check",text:"Time check. The time is "+timeIn(st.tz)+" "+tzName(st.tz)+", on Acadia Weather Radio, station "+st.name+", channel "+st.ch+". Bulletins continue around the clock."});
+  return out;
 }
 function buildCycle(){
   const segs=[];
-  STATIONS.forEach((st,i)=>segs.push(...buildStationSegments(st,STATIONS[i+1]||null)));
+  STATIONS.forEach((st,i)=>{segs.push(...buildStationSegments(st,STATIONS[i+1]||null));segs.push(...extraBulletins(st))});
   return segs;
 }
 
@@ -608,16 +639,16 @@ async function playFrom(startIndex){
     const globalIdx=currentCycle.indexOf(seg);
     highlight(globalIdx);
     setDial("ON AIR","CH-"+seg.station.ch+" · "+seg.station.name+" — "+seg.station.place,
-      seg.kind+" · segment "+(segIndex+1)+" of "+playQueue.length+(mode==="network"?" in the network cycle":""));
+      seg.kind+" · bulletin "+(bulletinNo+1)+" · 24/7, always more bulletins");
     $("#dial-meta").textContent=seg.station.desk+". Serving "+seg.station.serves+".";
     if(seg.tone)await acadiaTone(true);
     if(seq!==utteranceSeq||!playing)break;
-    await speak(seg.text,seq);
+    bulletinNo++;await speak("Bulletin "+bulletinNo+". "+seg.text,seq);
     if(seq!==utteranceSeq||!playing)break;
     segIndex++;
     if(segIndex>=playQueue.length){
       segIndex=0;
-      setDial("ON AIR",null,"Cycle complete — rebuilding with fresh data…");
+      passNo++;setDial("ON AIR",null,"Continuing 24/7 — pulling fresh data for the next bulletins…");
       await loadAll();currentCycle=buildCycle();renderCards();renderTranscript(currentCycle);
       playQueue=mode==="network"?currentCycle:currentCycle.filter(s=>s.station.id===tunedId);
       if(seq!==utteranceSeq||!playing)break;
@@ -627,7 +658,7 @@ async function playFrom(startIndex){
 function stopPlayback(){
   utteranceSeq++;playing=false;paused=false;
   if(synth)synth.cancel();
-  setDial("STANDBY",mode==="network"?"Network loop · all six stations":null,"Press play to start the broadcast cycle.");
+  setDial("STANDBY",mode==="network"?"Network loop · all six stations":null,"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
   document.querySelectorAll(".transcript .seg.on").forEach(e=>e.classList.remove("on"));
   updateButtons();
 }
@@ -668,7 +699,7 @@ $("#btn-network").addEventListener("click",()=>{
   unlockAudio();
   mode="network";tunedId=null;renderCards();updateButtons();
   setDial(playing?"ON AIR":"STANDBY","Network loop · all six stations",
-    playing?"Network loop — all six stations from the next segment.":"Press play to start the broadcast cycle.");
+    playing?"Network loop — all six stations from the next segment.":"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
   if(playing)playFrom(0);
 });
 $("#btn-test").addEventListener("click",async()=>{
@@ -680,8 +711,13 @@ $("#btn-test").addEventListener("click",async()=>{
   await speak("This is a test of Acadia Weather Radio. This test is conducted each Wednesday between eleven A M and noon Eastern time, to make sure the broadcast is working. "+
     "If this had been an actual emergency, official information would follow from the National Weather Service, and Environment and Climate Change Canada. "+
     "This concludes this test of Acadia Weather Radio.",seq);
-  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all six stations","Weekly test complete. Press play to start the broadcast cycle.");updateButtons()}
+  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all six stations","Weekly test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
 });
+/* 24/7: keep screen awake while on air, resume voice after tab switch */
+let wakeLock=null;
+async function keepAwake(){try{if("wakeLock" in navigator&&playing&&!paused)wakeLock=await navigator.wakeLock.request("screen")}catch(e){}}
+setInterval(keepAwake,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){keepAwake();if(playing&&!paused&&synth){synth.resume()}}});
 /* Chrome long-utterance keepalive */
 setInterval(()=>{if(playing&&!paused&&synth&&synth.speaking){synth.pause();synth.resume()}},10000);
 /* clock */
