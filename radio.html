@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243b">
-<meta name="description" content="Acadia Weather Radio — a NOAA-style repeating weather broadcast combining the Acadia Weather and Weather in the NMW desks. Nine stations: Madawaska, Grand Falls, Pohénégamook, Estcourt, Clayton Lake, Millinocket, Lafayette, Paris and Halifax. Live conditions, alerts and forecasts, read aloud in a loop.">
+<meta name="description" content="Acadia Weather Radio — a NOAA-style repeating weather broadcast combining the Acadia Weather and Weather in the NMW desks. Fourteen stations: Madawaska, Grand Falls, Pohénégamook, Estcourt, Clayton Lake, Millinocket, Lafayette, Paris, Halifax, Bathurst, Moncton, Charlottetown, Cap-aux-Meules and Stephenville — every Acadian territory on the map has its channel. Live conditions, alerts and forecasts, read aloud in a loop.">
 <title>Acadia Weather Radio | Acadia Weather</title>
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -63,16 +63,16 @@
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
   <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html" class="active" aria-current="page">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="south.html">Acadia South</a><a href="bretagne.html">Bretagne</a><a href="nova-scotia.html">Nova Scotia</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav>
 </header>
-<div class="valley-bar" aria-label="Radio network"><strong>ACADIA WEATHER RADIO</strong><span>CH-1 Madawaska</span><span>CH-2 Grand Falls</span><span>CH-3 Pohénégamook</span><span>CH-4 Estcourt</span><span>CH-5 Clayton Lake</span><span>CH-6 Millinocket</span><span>CH-7 Lafayette</span><span>CH-8 Paris</span><span>CH-9 Halifax</span><span class="vb-right">Acadia Weather ⇄ Weather in the NMW · one network</span></div>
+<div class="valley-bar" aria-label="Radio network"><strong>ACADIA WEATHER RADIO</strong><span>CH-1 Madawaska</span><span>CH-2 Grand Falls</span><span>CH-3 Pohénégamook</span><span>CH-4 Estcourt</span><span>CH-5 Clayton Lake</span><span>CH-6 Millinocket</span><span>CH-7 Lafayette</span><span>CH-8 Paris</span><span>CH-9 Halifax</span><span>CH-10 Bathurst</span><span>CH-11 Moncton</span><span>CH-12 Charlottetown</span><span>CH-13 Cap-aux-Meules</span><span>CH-14 Stephenville</span><span class="vb-right">Acadia Weather ⇄ Weather in the NMW · one network</span></div>
 
 <section class="radio-hero">
   <p class="eyebrow">ACADIA WEATHER RADIO · NOAA-STYLE BROADCAST CYCLE</p>
   <h1>ACADIA WEATHER <span>RADIO</span></h1>
-  <p>One repeating broadcast, nine stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Canadian stations (Grand Falls, Pohénégamook and Halifax) broadcast every bulletin in English and French. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
+  <p>One repeating broadcast, fourteen stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Every Canadian Acadian station — Grand Falls, Pohénégamook, Halifax, Bathurst, Moncton, Charlottetown, Cap-aux-Meules and Stephenville — broadcasts every bulletin in English and French, so every territory on the Acadie map has its own channel. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
 
   <div class="dial" aria-label="Radio controls">
     <div class="dial-top"><span><span class="live-dot"></span><span id="dial-state">STANDBY</span></span><span id="dial-clock">—</span></div>
-    <div class="dial-now" id="dial-now">Network loop · all nine stations</div>
+    <div class="dial-now" id="dial-now">Network loop · all fourteen stations</div>
     <div class="dial-seg" id="dial-seg">24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.</div>
     <div class="dial-meta" id="dial-meta">Loading live station data…</div>
     <div class="controls">
@@ -97,9 +97,9 @@
 
 <main>
 <section class="section" style="padding-top:40px">
-  <div class="section-heading"><div><p class="eyebrow">THE NETWORK</p><h2>Nine stations, four desks</h2></div>
+  <div class="section-heading"><div><p class="eyebrow">THE NETWORK</p><h2>Fourteen stations, every territory on the map</h2></div>
   <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
-  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all nine in order, CH-1 through CH-9, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
+  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all fourteen in order, CH-1 through CH-14, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
   <div class="station-grid" id="station-grid"></div>
   <p class="feedline" id="feedline" style="margin-top:18px"></p>
 </section>
@@ -134,10 +134,15 @@
   </table></div>
   <h4 style="margin:20px 0 8px">Which channels belong to this map</h4>
   <ul style="line-height:1.9;font-size:14px;color:#38566b">
-    <li><strong>CH-1 Madawaska</strong> &mdash; the Maine side of the Upper Saint John Valley, at Acadie&rsquo;s northwestern edge.</li>
-    <li><strong>CH-2 Grand Falls</strong> &mdash; the New Brunswick side of the valley, inside the map&rsquo;s Acadian region; broadcasts in English and French.</li>
-    <li><strong>CH-3 Poh&eacute;n&eacute;gamook</strong> &mdash; the Qu&eacute;bec border region beside the valley; broadcasts in English and French.</li>
-    <li><strong>CH-9 Halifax</strong> &mdash; the Nova Scotia sister desk for the Nova Scotian Acadian territories: Clare, Argyle, Grand-Pr&eacute;, Chezzetcook, Pomquet, Isle Madame, and Ch&eacute;ticamp; broadcasts in English and French.</li>
+    <li><strong>CH-1 Madawaska</strong> &mdash; the Maine side of the Upper Saint John Valley (Madawaska, Fort Kent, Van Buren), at Acadie&rsquo;s northwestern edge.</li>
+    <li><strong>CH-2 Grand Falls</strong> &mdash; the New Brunswick side of the valley, Edmundston to Saint-L&eacute;onard; broadcasts in English and French.</li>
+    <li><strong>CH-3 Poh&eacute;n&eacute;gamook</strong> &mdash; the Qu&eacute;bec border region beside the valley (T&eacute;miscouata); broadcasts in English and French.</li>
+    <li><strong>CH-10 Bathurst</strong> &mdash; <a href="north-new-brunswick.html">northern New Brunswick</a>: Restigouche, Chaleur, the Acadian Peninsula, Miramichi, and the Hauts-Plateaux; English and French.</li>
+    <li><strong>CH-11 Moncton</strong> &mdash; <a href="moncton.html">southeast New Brunswick</a>: Moncton&ndash;Dieppe, Shediac, Cap-Pel&eacute;, Memramcook, Tantramar, and the Kent coast; English and French.</li>
+    <li><strong>CH-12 Charlottetown</strong> &mdash; <a href="prince-edward-island.html">Prince Edward Island</a>: the &Eacute;vang&eacute;line region, Tignish and Alberton, Rustico, Souris and Rollo Bay; English and French.</li>
+    <li><strong>CH-9 Halifax</strong> &mdash; <a href="nova-scotia.html">Nova Scotia</a>: Clare, Argyle, Grand-Pr&eacute;, Chezzetcook, Pomquet, Isle Madame, Ch&eacute;ticamp, and Cape Breton; English and French.</li>
+    <li><strong>CH-13 Cap-aux-Meules</strong> &mdash; <a href="madeleine-gaspesie.html">the Magdalen Islands and the Gasp&eacute;sie coast</a>, Qu&eacute;bec&rsquo;s Acadian territories on the map; English and French.</li>
+    <li><strong>CH-14 Stephenville</strong> &mdash; <a href="western-newfoundland.html">western Newfoundland</a>: the Port-au-Port Peninsula and Bay St. George, the map&rsquo;s northeastern Acadian shore; English and French.</li>
     <li><strong>CH-7 Lafayette</strong> and <strong>CH-8 Paris / Bretagne</strong> are the diaspora sister desks &mdash; Louisiana and Brittany are part of the wider Acadian story, but they are not shown on this Atlantic Canada and Maine map.</li>
     <li>CH-4 Estcourt, CH-5 Clayton Lake, and CH-6 Millinocket are the Weather in the NMW woods stations sharing the radio network; they are not Acadian-region channels on this map.</li>
   </ul>
@@ -155,7 +160,7 @@
   <div class="section-heading"><div><p class="eyebrow">HOW IT WORKS</p><h2>Sources &amp; honesty rules</h2></div></div>
   <ul style="max-width:860px;line-height:1.9;font-size:14px;color:#38566b">
     <li><strong>U.S. stations</strong> (Madawaska via KFVE Frenchville, Estcourt ESCM1, Clayton Lake K40B, Millinocket KMLT): live National Weather Service observations and gridpoint forecasts.</li>
-    <li><strong>Canadian stations</strong> (Grand Falls, Pohénégamook, Halifax): Open-Meteo model conditions and forecast, labelled as model data on air — never presented as an ECCC observation. Official ECCC forecasts live at <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a>.</li>
+    <li><strong>Canadian stations</strong> (Grand Falls, Pohénégamook, Halifax, Bathurst, Moncton, Charlottetown, Cap-aux-Meules, Stephenville): Open-Meteo model conditions and forecast, labelled as model data on air — never presented as an ECCC observation. Official ECCC forecasts live at <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a>.</li>
     <li><strong>Alerts:</strong> live NWS alerts for Maine zones and live ECCC alerts for the valley. A failed alert feed is announced as <em>unavailable</em> — never as “no alerts.” Only a successful check that comes back empty earns the all-clear wording.</li>
     <li><strong>Stale data:</strong> an observation older than 90 minutes is flagged STALE on the card and announced with its observation time on air.</li>
     <li><strong>Rivers:</strong> Saint John River at Fort Kent (USGS 01014000) on the valley stations; the 10 Weather in the NMW USGS gauges, with ice-affected count, on the woods stations.</li>
@@ -167,7 +172,7 @@
 <footer class="site-footer">
   <div class="footer-main">
     <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
-    <p>Acadia Weather Radio — the Acadia Weather and Weather in the NMW desks on one network. Madawaska · Grand Falls · Pohénégamook · Estcourt · Clayton Lake · Millinocket · Lafayette · Paris · Halifax.</p>
+    <p>Acadia Weather Radio — the Acadia Weather and Weather in the NMW desks on one network. Madawaska · Grand Falls · Pohénégamook · Estcourt · Clayton Lake · Millinocket · Lafayette · Paris · Halifax · Bathurst · Moncton · Charlottetown · Cap-aux-Meules · Stephenville.</p>
     <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
   </div>
   <nav class="footer-links" aria-label="Official sources">
@@ -194,7 +199,7 @@ const STATIONS=[
  {ch:1,id:"madawaska",name:"Madawaska",place:"Madawaska, Maine",desk:"Acadia Weather · Main station",
   lat:47.3553,lon:-68.3217,obs:"KFVE",obsName:"Northern Aroostook Regional Airport, Frenchville",
   zones:["MEZ001"],eccc:false,river:"valley",tz:"America/New_York",
-  serves:"Madawaska, Frenchville, Grand Isle, Saint Agatha, Fort Kent and Allagash, Maine",
+  serves:"Madawaska, Frenchville, Grand Isle, Saint Agatha, Fort Kent, Allagash and Van Buren, Maine",
   area:"the Upper Saint John Valley, Maine side"},
  {ch:2,id:"grand-falls",name:"Grand Falls",place:"Grand Falls, New Brunswick",desk:"Acadia Weather · Remote station, New Brunswick side",
   lat:47.0476,lon:-67.7408,obs:null,model:true,
@@ -231,8 +236,28 @@ const STATIONS=[
   area:"Paris and Brittany, France"},
  {ch:9,id:"halifax",name:"Halifax",place:"Halifax, Nova Scotia",desk:"Acadia Weather Nova Scotia · Halifax channel holder, Nova Scotian territories",
   lat:44.6474,lon:-63.5907,obs:null,model:true,zones:[],eccc:true,river:null,tz:"America/Halifax",
-  serves:"Halifax, Grand-Pré, Meteghan and Baie Sainte-Marie in Clare, Pubnico in Argyle, Chezzetcook, Pomquet, Arichat on Isle Madame, and Chéticamp, Nova Scotia",
-  area:"the Acadian territories of Nova Scotia"}
+  serves:"Halifax, Grand-Pré, Meteghan and Baie Sainte-Marie in Clare, Pubnico in Argyle, Chezzetcook, Pomquet, Arichat on Isle Madame, Chéticamp, Sydney, and the Acadian territories of Nova Scotia and Cape Breton",
+  area:"the Acadian territories of Nova Scotia"},
+ {ch:10,id:"bathurst",name:"Bathurst",place:"Bathurst, New Brunswick",desk:"Acadia Weather Northern New Brunswick · Bathurst channel holder",
+  lat:47.618,lon:-65.651,obs:null,model:true,zones:[],eccc:true,ecccAreas:["north-nb"],river:null,tz:"America/Moncton",
+  serves:"Bathurst, Campbellton and Dalhousie in Restigouche, Caraquet, Shippagan and Tracadie-Sheila on the Acadian Peninsula, Miramichi, and Saint-Quentin in the Hauts-Plateaux, New Brunswick",
+  area:"the Acadian territories of northern New Brunswick"},
+ {ch:11,id:"moncton",name:"Moncton",place:"Moncton, New Brunswick",desk:"Acadia Weather Southeast New Brunswick · Moncton channel holder",
+  lat:46.087,lon:-64.778,obs:null,model:true,zones:[],eccc:true,ecccAreas:["southeast-nb"],river:null,tz:"America/Moncton",
+  serves:"Moncton, Dieppe, Shediac, Cap-Pelé, Memramcook, Sackville in Tantramar, and Bouctouche and Richibucto on the Kent coast, New Brunswick",
+  area:"the Acadian territories of southeast New Brunswick"},
+ {ch:12,id:"charlottetown",name:"Charlottetown",place:"Charlottetown, Prince Edward Island",desk:"Acadia Weather Prince Edward Island · Charlottetown channel holder",
+  lat:46.238,lon:-63.131,obs:null,model:true,zones:[],eccc:true,ecccAreas:["pei"],river:null,tz:"America/Halifax",
+  serves:"Charlottetown, Abram-Village and Wellington in the Évangéline region, Summerside, Tignish, Alberton, Rustico, and Souris, Prince Edward Island",
+  area:"the Acadian territories of Prince Edward Island"},
+ {ch:13,id:"cap-aux-meules",name:"Cap-aux-Meules",place:"Cap-aux-Meules, Îles de la Madeleine, Québec",desk:"Météo Acadie Madeleine–Gaspésie · Cap-aux-Meules channel holder",
+  lat:47.384,lon:-61.864,obs:null,model:true,zones:[],eccc:true,ecccAreas:["madeleine","gaspesie"],river:null,tz:"America/Toronto",
+  serves:"Cap-aux-Meules, Havre-Aubert and Grande-Entrée in the Magdalen Islands, and Bonaventure, Carleton-sur-Mer, New Richmond, Maria and Gaspé on the Gaspésie coast, Québec",
+  area:"the Magdalen Islands and the Gaspésie coast"},
+ {ch:14,id:"stephenville",name:"Stephenville",place:"Stephenville, Newfoundland and Labrador",desk:"Acadia Weather Western Newfoundland · Stephenville channel holder",
+  lat:48.551,lon:-58.584,obs:null,model:true,zones:[],eccc:true,ecccAreas:["western-nl"],river:null,tz:"America/St_Johns",
+  serves:"Stephenville, Kippens, Port au Port, Piccadilly, Mainland, Lourdes, L'Anse-aux-Canards and Cap-Saint-Georges, on the Port-au-Port Peninsula and Bay St. George, Newfoundland",
+  area:"the Acadian territories of western Newfoundland"}
 ];
 const NMW_GAUGES=[
  {id:"01010000",name:"St. John River at Ninemile Bridge",office:"Estcourt, QC Office"},
@@ -248,7 +273,7 @@ const NMW_GAUGES=[
 const WMO={0:"clear sky",1:"mainly clear",2:"partly cloudy",3:"overcast",45:"fog",48:"depositing rime fog",51:"light drizzle",53:"drizzle",55:"dense drizzle",56:"light freezing drizzle",57:"freezing drizzle",61:"light rain",63:"rain",65:"heavy rain",66:"light freezing rain",67:"freezing rain",71:"light snow",73:"snow",75:"heavy snow",77:"snow grains",80:"light rain showers",81:"rain showers",82:"violent rain showers",85:"light snow showers",86:"snow showers",95:"thunderstorms",96:"thunderstorms with hail",99:"thunderstorms with hail"};
 
 /* ---------- feed state: every feed keeps its own honest state ---------- */
-const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},ecccAlertsNS:{state:"loading"},riverValley:{state:"loading"},riverWoods:{state:"loading"},towns:{state:"loading"}};
+const feeds={nwsObs:{},nwsFc:{},model:{state:"loading"},nwsAlerts:{state:"loading"},ecccAlerts:{state:"loading"},ecccByArea:{},riverValley:{state:"loading"},riverWoods:{state:"loading"},towns:{state:"loading"}};
 let cycleBuiltAt=null;
 let bulletinNo=0,passNo=0,lastTestDay=null;
 
@@ -257,7 +282,13 @@ const cToF=c=>c*9/5+32, kmhToMph=k=>k*0.621371;
 function compass(deg){if(deg==null||isNaN(deg))return null;const p=["north","north-northeast","northeast","east-northeast","east","east-southeast","southeast","south-southeast","south","south-southwest","southwest","west-southwest","west","west-northwest","northwest","north-northwest"];return p[Math.round(deg/22.5)%16]}
 function ageMin(iso){return Math.round((Date.now()-new Date(iso))/60000)}
 function timeIn(tz,iso){return new Date(iso||Date.now()).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:tz})}
-function tzName(tz){return (tz==="America/Moncton"||tz==="America/Halifax")?"Atlantic time":tz==="America/Chicago"?"Central time":tz==="Europe/Paris"?"heure de Paris":"Eastern time"}
+function tzName(tz){return (tz==="America/Moncton"||tz==="America/Halifax")?"Atlantic time":tz==="America/St_Johns"?"Newfoundland time":tz==="America/Chicago"?"Central time":tz==="Europe/Paris"?"heure de Paris":"Eastern time"}
+/* One ECCC alert check area per Acadian territory, so a channel only ever
+   reads alerts for its own territory — never another desk's. */
+const ECCC_AREAS={"valley":"-70.2,46.4,-67.5,47.6","ns":"-66.6,43.2,-59.4,47.3",
+ "north-nb":"-68.6,46.3,-64.4,48.15","southeast-nb":"-65.3,45.5,-64.2,46.8",
+ "pei":"-64.5,46.0,-61.9,47.1","madeleine":"-62.3,47.2,-61.4,47.7",
+ "gaspesie":"-67.6,48.0,-64.0,49.3","western-nl":"-59.6,48.2,-57.8,49.0"};
 function spokenTempF(f){return Math.round(f)+" degrees Fahrenheit, "+Math.round((f-32)*5/9)+" Celsius"}
 
 async function loadObs(st){
@@ -292,25 +323,21 @@ async function loadModel(){
   }catch(e){feeds.model={state:"failed",err:e.message}}
 }
 async function loadAlerts(){
-  feeds.nwsAlerts={state:"loading"};feeds.ecccAlerts={state:"loading"};feeds.ecccAlertsNS={state:"loading"};
+  feeds.nwsAlerts={state:"loading"};feeds.ecccAlerts={state:"loading"};feeds.ecccByArea={};
   try{
     const d=await getJSON("https://api.weather.gov/alerts/active?area=ME");
     feeds.nwsAlerts={state:"ok",items:(d.features||[]).map(f=>f.properties)};
   }catch(e){feeds.nwsAlerts={state:"failed",err:e.message}}
-  try{
-    const d=await getJSON("https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-70.2,46.4,-67.5,47.6&limit=50");
-    const seen=new Set(),items=[];
-    for(const f of (d.features||[])){const p=f.properties;const k=(p.alert_name_en||"")+"|"+(p.feature_name_en||"");
-      if(!seen.has(k)){seen.add(k);items.push(p)}}
-    feeds.ecccAlerts={state:"ok",items};
-  }catch(e){feeds.ecccAlerts={state:"failed",err:e.message}}
-  try{
-    const d=await getJSON("https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox=-66.6,43.2,-59.4,47.3&limit=100");
-    const seen=new Set(),items=[];
-    for(const f of (d.features||[])){const p=f.properties;const k=(p.alert_name_en||"")+"|"+(p.feature_name_en||"");
-      if(!seen.has(k)){seen.add(k);items.push(p)}}
-    feeds.ecccAlertsNS={state:"ok",items};
-  }catch(e){feeds.ecccAlertsNS={state:"failed",err:e.message}}
+  await Promise.all(Object.entries(ECCC_AREAS).map(async([area,bbox])=>{
+    try{
+      const d=await getJSON("https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox="+bbox+"&limit=100");
+      const seen=new Set(),items=[];
+      for(const f of (d.features||[])){const p=f.properties;const k=(p.alert_name_en||"")+"|"+(p.feature_name_en||"");
+        if(!seen.has(k)){seen.add(k);items.push(p)}}
+      feeds.ecccByArea[area]={state:"ok",items};
+    }catch(e){feeds.ecccByArea[area]={state:"failed",err:e.message}}
+  }));
+  feeds.ecccAlerts=feeds.ecccByArea["valley"]||{state:"failed"};
 }
 async function loadRivers(){
   feeds.riverValley={state:"loading"};feeds.riverWoods={state:"loading"};
@@ -363,11 +390,20 @@ function stationAlerts(st){
     }else failed.push("National Weather Service");
   }
   if(st.eccc){
-    const ecccFeed=st.id==="halifax"?feeds.ecccAlertsNS:feeds.ecccAlerts;
-    if(ecccFeed.state==="ok"){
-      for(const p of ecccFeed.items)
-        out.push({src:"Environment and Climate Change Canada",event:p.alert_name_en,area:p.feature_name_en,ends:p.expiration_datetime});
-    }else failed.push("Environment and Climate Change Canada");
+    const areas=st.ecccAreas||(st.id==="halifax"?["ns"]:["valley"]);
+    const seen=new Set();let anyFailed=false;
+    for(const area of areas){
+      const ecccFeed=feeds.ecccByArea[area];
+      if(ecccFeed&&ecccFeed.state==="ok"){
+        for(const p of ecccFeed.items){
+          const k=(p.alert_name_en||"")+"|"+(p.feature_name_en||"");
+          if(!seen.has(k)){seen.add(k);
+            out.push({src:"Environment and Climate Change Canada",event:p.alert_name_en,area:p.feature_name_en,ends:p.expiration_datetime});}
+        }
+      }else anyFailed=true;
+    }
+    if(anyFailed&&!out.length)failed.push("Environment and Climate Change Canada");
+    else if(anyFailed)failed.push("part of the Environment and Climate Change Canada feed");
   }
   return{items:out,failed};
 }
@@ -389,7 +425,7 @@ function buildStationSegments(st,nextSt){
     alertText="The following alerts are in effect for "+st.area+". "+
       al.items.map(a=>titleCase(a.event)+", issued by the "+a.src+(a.area?", for "+a.area:"")+
         (a.ends?", in effect until "+new Date(a.ends).toLocaleString("en-US",{weekday:"long",hour:"numeric",minute:"2-digit",timeZone:st.tz})+" "+tzName(st.tz):"")+".").join(" ")+
-      " For the full text of these alerts, see the Acadia Weather alerts page, or the official source.";
+      (al.failed.length?" Part of the alert feed is unavailable right now, so this list may be incomplete.":"")+" For the full text of these alerts, see the Acadia Weather alerts page, or the official source.";
   }else if(al.failed.length){
     alertText="The alert feed from "+al.failed.join(" and ")+" is unavailable right now. "+
       "This does not mean there are no alerts in effect for "+st.area+". "+
@@ -602,7 +638,7 @@ function frBulletin(st,seg){
 }
 function buildCycle(){
   const segs=[];
-  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(st.id==="grand-falls"||st.id==="pohenegamook"||st.id==="paris"||st.id==="lafayette"||st.id==="halifax"){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
+  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(["grand-falls","pohenegamook","paris","lafayette","halifax","bathurst","moncton","charlottetown","cap-aux-meules","stephenville"].includes(st.id)){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
   return segs;
 }
 
@@ -785,7 +821,7 @@ async function playFrom(startIndex){
 function stopPlayback(){
   utteranceSeq++;playing=false;paused=false;
   if(synth)synth.cancel();
-  setDial("STANDBY",mode==="network"?"Network loop · all nine stations":null,"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
+  setDial("STANDBY",mode==="network"?"Network loop · all fourteen stations":null,"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
   document.querySelectorAll(".transcript .seg.on").forEach(e=>e.classList.remove("on"));
   updateButtons();
 }
@@ -825,8 +861,8 @@ $("#btn-stop").addEventListener("click",stopPlayback);
 $("#btn-network").addEventListener("click",()=>{
   unlockAudio();
   mode="network";tunedId=null;renderCards();updateButtons();
-  setDial(playing?"ON AIR":"STANDBY","Network loop · all nine stations",
-    playing?"Network loop — all nine stations from the next segment.":"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
+  setDial(playing?"ON AIR":"STANDBY","Network loop · all fourteen stations",
+    playing?"Network loop — all fourteen stations from the next segment.":"24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");
   if(playing)playFrom(0);
 });
 $("#btn-test").addEventListener("click",async()=>{
@@ -838,7 +874,7 @@ $("#btn-test").addEventListener("click",async()=>{
   await speak("This is a test of Acadia Weather Radio. This test is conducted each weekday between eight oh five and eight forty-seven A M Eastern time, during study hall, and never on weekends, to make sure the broadcast is working. "+
     "If this had been an actual emergency, official information would follow from the National Weather Service, and Environment and Climate Change Canada. "+
     "This concludes this test of Acadia Weather Radio.",seq);
-  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all nine stations","Daily test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
+  if(seq===utteranceSeq){playing=false;setDial("STANDBY","Network loop · all fourteen stations","Daily test complete. 24/7 broadcast — bulletins around the clock, always more coming. Press play to listen.");updateButtons()}
 });
 /* 24/7: keep screen awake while on air, resume voice after tab switch */
 let wakeLock=null;

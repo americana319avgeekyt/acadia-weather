@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acadia Weather Northern New Brunswick — Bathurst | Acadia Weather</title><link rel="stylesheet" href="assets/css/styles.css"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<style>.desk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0}.desk-card{border:1px solid #2a4a66;border-radius:14px;padding:16px}.desk-card .t{font-size:38px;font-weight:800}</style></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span><strong>ACADIA WEATHER</strong><small>SISTER DESK · CH-10 BATHURST</small></span></a>
+<nav id="main-nav"><a href="index.html">Home</a><a href="radio.html">Radio</a><a href="south.html">Acadia South</a><a href="bretagne.html">Bretagne</a><a href="nova-scotia.html">Nova Scotia</a><a href="north-new-brunswick.html" class="active" aria-current="page">North NB</a><a href="moncton.html">Moncton</a><a href="prince-edward-island.html">PEI</a><a href="madeleine-gaspesie.html">Madeleine</a><a href="western-newfoundland.html">W. Newfoundland</a><a href="about.html">About</a></nav></header>
+<main><section class="section"><p class="eyebrow">SISTER DESK · CH-10 BATHURST</p><h1>Acadia Weather Northern New Brunswick — Bathurst</h1><p class="section-intro">The northern New Brunswick desk, held by Bathurst on <strong>CH-10</strong>, for the Acadian territories of the north and east coast: Restigouche, Chaleur, the Acadian Peninsula, Miramichi, and the Hauts-Plateaux. <span lang="fr">Le bureau du nord du Nouveau-Brunswick, tenu par Bathurst sur le canal 10, pour le Restigouche, Chaleur, la Péninsule acadienne, Miramichi et les Hauts-Plateaux.</span> This is a sister desk — it does not change Acadia Weather's 23-community Upper Saint John Valley forecast coverage.</p>
+<div id="alerts" class="callout">Loading Environment and Climate Change Canada alerts for northern New Brunswick…</div><div class="desk-grid" id="grid"><p>Loading live conditions…</p></div>
+<div class="callout"><strong>Weather authority: Environment and Climate Change Canada — <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a>. / <span lang="fr">Autorité météo : Environnement et Changement climatique Canada.</span></strong></div><p class="data-note">Live model data: Open-Meteo, labelled model, never presented as an ECCC observation. Times are Atlantic time (America/Moncton). Acadia Weather is independent, not a government agency, and does not replace official ECCC warnings.</p></section></main>
+<script>
+const TOWNS=[["Bathurst", 47.618, -65.651], ["Campbellton (Restigouche)", 48.006, -66.673], ["Dalhousie", 48.063, -66.372], ["Caraquet (Acadian Peninsula)", 47.794, -64.937], ["Shippagan", 47.744, -64.704], ["Tracadie-Sheila", 47.514, -64.913], ["Miramichi", 47.017, -65.502], ["Saint-Quentin (Hauts-Plateaux)", 47.516, -67.392]];
+const BBOXES=["-68.6,46.3,-64.4,48.15"];
+const WMO={0:"Clear",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",51:"Light drizzle",53:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Light snow",73:"Snow",80:"Light showers",81:"Showers",82:"Violent showers",95:"Thunderstorms",96:"Thunderstorms, hail",99:"Thunderstorms, hail"};
+const WMO_FR={0:"Dégagé",1:"Principalement dégagé",2:"Partiellement nuageux",3:"Couvert",45:"Brouillard",51:"Bruine légère",53:"Bruine",61:"Pluie légère",63:"Pluie",65:"Pluie forte",71:"Neige légère",73:"Neige",80:"Averses légères",81:"Averses",82:"Averses violentes",95:"Orages",96:"Orages, grêle",99:"Orages, grêle"};
+async function load(){
+ try{
+  const q="latitude="+TOWNS.map(t=>t[1]).join(",")+"&longitude="+TOWNS.map(t=>t[2]).join(",")+"&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FMoncton&forecast_days=7";
+  const r=await fetch("https://api.open-meteo.com/v1/forecast?"+q); if(!r.ok)throw 0;
+  const d=await r.json(),arr=Array.isArray(d)?d:[d];
+  document.getElementById("grid").innerHTML=TOWNS.map((t,i)=>{const c=arr[i].current,dy=arr[i].daily;return `<article class="desk-card"><h3>${t[0]}</h3><div class="t">${Math.round(c.temperature_2m)}°F / ${Math.round((c.temperature_2m-32)*5/9)}°C</div><p>${(WMO[c.weather_code]||"—")} · ${(WMO_FR[c.weather_code]||"—")}<br>Feels like ${Math.round(c.apparent_temperature)}°F · Wind ${Math.round(c.wind_speed_10m)} mph · Humidity ${Math.round(c.relative_humidity_2m)}%<br>Today ${Math.round(dy.temperature_2m_max[0])}° / ${Math.round(dy.temperature_2m_min[0])}° · Tomorrow ${Math.round(dy.temperature_2m_max[1])}° / ${Math.round(dy.temperature_2m_min[1])}°<br><strong>7-day forecast:</strong> ${dy.temperature_2m_max.map((h,i)=>Math.round(h)+'°/'+Math.round(dy.temperature_2m_min[i])+'°').join(' · ')}</p></article>`}).join("");
+ }catch(e){document.getElementById("grid").innerHTML="<p>Live model feed unavailable right now — no substitute numbers shown.</p>"}
+ try{
+  const seen=new Set(),items=[];
+  for(const bbox of BBOXES){
+    const r=await fetch("https://api.weather.gc.ca/collections/weather-alerts/items?f=json&bbox="+bbox+"&limit=100"); if(!r.ok)throw 0;
+    const d=await r.json();
+    for(const f of (d.features||[])){const p=f.properties,k=(p.alert_name_en||"")+"|"+(p.feature_name_en||"");if(!seen.has(k)){seen.add(k);items.push(p)}}
+  }
+  document.getElementById("alerts").innerHTML=items.length?"<strong>ECCC alerts in effect in northern New Brunswick:</strong> "+items.map(p=>p.alert_name_en+(p.feature_name_en?" ("+p.feature_name_en+")":"")).join(" · ")+" — official text at weather.gc.ca":"No ECCC alerts returned for northern New Brunswick at this check. Official warnings: weather.gc.ca.";
+ }catch(e){document.getElementById("alerts").textContent="ECCC alert feed unavailable right now — this does not mean no alerts. Check weather.gc.ca."}
+}
+load();setInterval(load,600000);
+</script></body></html>
