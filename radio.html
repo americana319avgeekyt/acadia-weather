@@ -184,10 +184,10 @@ const STATIONS=[
   lat:30.2241,lon:-92.0198,obs:null,model:true,zones:[],eccc:false,river:null,tz:"America/Chicago",
   serves:"Lafayette, Opelousas, Saint Martinville, New Iberia, Houma, Eunice, Lake Charles and Baton Rouge, Louisiana",
   area:"Cajun country, Louisiana"},
- {ch:8,id:"belle-ile",name:"Belle-Île",place:"Le Palais, Belle-Île-en-Mer, Bretagne",desk:"Météo Acadie Bretagne · Breton sister desk",
-  lat:47.3469,lon:-3.1547,obs:null,model:true,zones:[],eccc:false,river:null,tz:"Europe/Paris",
-  serves:"Le Palais, Saint-Malo, Rennes, Brest, Vannes, Lorient, Quimper and Saint-Brieuc, Bretagne",
-  area:"Brittany, France"}
+ {ch:8,id:"paris",name:"Paris",place:"Paris, France",desk:"Météo Acadie Bretagne · Paris channel holder, Breton sister desk",
+  lat:48.8566,lon:2.3522,obs:null,model:true,zones:[],eccc:false,river:null,tz:"Europe/Paris",
+  serves:"Paris, Le Palais on Belle-Île-en-Mer, Saint-Malo, Rennes, Brest, Vannes, Lorient, Quimper and Saint-Brieuc",
+  area:"Paris and Brittany, France"}
 ];
 const NMW_GAUGES=[
  {id:"01010000",name:"St. John River at Ninemile Bridge",office:"Estcourt, QC Office"},
@@ -549,7 +549,7 @@ function frBulletin(st,seg){
 }
 function buildCycle(){
   const segs=[];
-  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(st.id==="grand-falls"||st.id==="pohenegamook"||st.id==="belle-ile"||st.id==="lafayette"){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
+  STATIONS.forEach((st,i)=>{const mine=[...buildStationSegments(st,STATIONS[i+1]||null),...extraBulletins(st)];if(st.id==="grand-falls"||st.id==="pohenegamook"||st.id==="paris"||st.id==="lafayette"){for(const sg of mine){segs.push(sg);segs.push(frBulletin(st,sg))}}else segs.push(...mine)});
   return segs;
 }
 
