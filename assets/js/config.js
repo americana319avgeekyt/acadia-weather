@@ -79,10 +79,10 @@ window.AW = {
      by ChatGPT from the data (standing OWS role split); this site shows data only. */
   BROADCAST: {
     day: "Saturday", time: "8:30 PM ET", coverage: "Sunday–Saturday",
-    nextBroadcast: "Saturday, December 12, 2026, 8:30 PM ET",
-    nextCoverage: "Sunday, December 13 – Saturday, December 19, 2026",
-    lastBroadcast: "Saturday, December 5, 2026, 8:30 PM ET",
-    lastCoverage: "Sunday, December 6 – Saturday, December 12, 2026",
+    nextBroadcast: "Saturday, December 26, 2026, 8:30 PM ET",
+    nextCoverage: "Sunday, December 27, 2026 – Saturday, January 2, 2027",
+    lastBroadcast: "Saturday, December 19, 2026, 8:30 PM ET",
+    lastCoverage: "Sunday, December 20 – Saturday, December 26, 2026",
     note: "Scheduled broadcast time. A broadcast script is prepared from the weekly data; the site publishes data, not a promise that a script is finished."
   },
   /* KFVE — nearest NWS reporting station for all four Maine towns
