@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-20T23:45:49Z",
-  "checked_at_et": "2026-12-20 6:45 PM EST",
+  "checked_at_utc": "2026-12-21T00:32:16Z",
+  "checked_at_et": "2026-12-20 7:32 PM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -79,7 +79,7 @@
       "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 9,
       "tonight_short_forecast": "Isolated Snow Showers then Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at Tonight.",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
         {
           "name": "Tonight",
@@ -87,8 +87,8 @@
           "is_daytime": false,
           "temperature_f": 9,
           "short_forecast": "Isolated Snow Showers then Mostly Cloudy",
-          "wind": "1 to 7 mph NW",
-          "precip_chance_pct": 18
+          "wind": "1 to 5 mph NW",
+          "precip_chance_pct": 17
         },
         {
           "name": "Monday",
@@ -246,7 +246,7 @@
       "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 9,
       "tonight_short_forecast": "Isolated Snow Showers then Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at Tonight.",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
         {
           "name": "Tonight",
@@ -254,8 +254,8 @@
           "is_daytime": false,
           "temperature_f": 9,
           "short_forecast": "Isolated Snow Showers then Mostly Cloudy",
-          "wind": "1 to 6 mph NW",
-          "precip_chance_pct": 18
+          "wind": "1 to 5 mph NW",
+          "precip_chance_pct": 17
         },
         {
           "name": "Monday",
@@ -382,7 +382,7 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 63,194",
-      "forecast_updated": "2026-12-20T20:02:08+00:00",
+      "forecast_updated": "2026-12-20T22:50:39+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
@@ -409,29 +409,20 @@
         "station_distance_mi": 7.7,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 22,
-      "today_short_forecast": "Mostly Cloudy",
+      "today_high_f": 24,
+      "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 11,
-      "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at This Afternoon.",
+      "tonight_short_forecast": "Isolated Snow Showers then Mostly Cloudy",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
-        {
-          "name": "This Afternoon",
-          "start": "2026-12-20",
-          "is_daytime": true,
-          "temperature_f": 22,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "2 mph N",
-          "precip_chance_pct": 13
-        },
         {
           "name": "Tonight",
           "start": "2026-12-20",
           "is_daytime": false,
           "temperature_f": 11,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "2 mph NW",
-          "precip_chance_pct": 12
+          "short_forecast": "Isolated Snow Showers then Mostly Cloudy",
+          "wind": "1 to 5 mph NW",
+          "precip_chance_pct": 21
         },
         {
           "name": "Monday",
@@ -540,6 +531,15 @@
           "short_forecast": "Mostly Cloudy",
           "wind": "5 to 8 mph SW",
           "precip_chance_pct": 9
+        },
+        {
+          "name": "Sunday",
+          "start": "2026-12-27",
+          "is_daytime": true,
+          "temperature_f": 33,
+          "short_forecast": "Partly Sunny",
+          "wind": "5 mph W",
+          "precip_chance_pct": 9
         }
       ]
     },
@@ -549,7 +549,7 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 58,190",
-      "forecast_updated": "2026-12-20T20:02:08+00:00",
+      "forecast_updated": "2026-12-20T22:50:39+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
@@ -576,29 +576,20 @@
         "station_distance_mi": 2.9,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 20,
-      "today_short_forecast": "Mostly Cloudy",
+      "today_high_f": 22,
+      "today_short_forecast": "Mostly Sunny",
       "tonight_low_f": 9,
-      "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at This Afternoon.",
+      "tonight_short_forecast": "Isolated Snow Showers then Mostly Cloudy",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
-        {
-          "name": "This Afternoon",
-          "start": "2026-12-20",
-          "is_daytime": true,
-          "temperature_f": 20,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "3 mph N",
-          "precip_chance_pct": 8
-        },
         {
           "name": "Tonight",
           "start": "2026-12-20",
           "is_daytime": false,
           "temperature_f": 9,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "3 mph N",
-          "precip_chance_pct": 5
+          "short_forecast": "Isolated Snow Showers then Mostly Cloudy",
+          "wind": "2 to 7 mph NW",
+          "precip_chance_pct": 17
         },
         {
           "name": "Monday",
@@ -707,6 +698,15 @@
           "short_forecast": "Mostly Cloudy",
           "wind": "8 mph SW",
           "precip_chance_pct": 6
+        },
+        {
+          "name": "Sunday",
+          "start": "2026-12-27",
+          "is_daytime": true,
+          "temperature_f": 32,
+          "short_forecast": "Partly Sunny",
+          "wind": "6 mph W",
+          "precip_chance_pct": 6
         }
       ]
     },
@@ -716,7 +716,7 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 28,194",
-      "forecast_updated": "2026-12-20T20:02:08+00:00",
+      "forecast_updated": "2026-12-20T22:50:39+00:00",
       "observation": {
         "station": "ESCM1 — Estcourt Station 4ESE MAWS (HADS network)",
         "station_id": "ESCM1",
@@ -744,28 +744,19 @@
         "note": "Pinned station ESCM1 always (Owen Dec 13, 2026), no fallback substitute; dual-source NWS + ECCC. Official history: https://www.weather.gov/wrh/timeseries?site=ESCM1&hours=72",
         "temperature_reported": false
       },
-      "today_high_f": 21,
-      "today_short_forecast": "Mostly Cloudy",
+      "today_high_f": 24,
+      "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 5,
       "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
-        {
-          "name": "This Afternoon",
-          "start": "2026-12-20",
-          "is_daytime": true,
-          "temperature_f": 21,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "0 mph",
-          "precip_chance_pct": 2
-        },
         {
           "name": "Tonight",
           "start": "2026-12-20",
           "is_daytime": false,
           "temperature_f": 5,
           "short_forecast": "Mostly Cloudy",
-          "wind": "0 mph",
+          "wind": "0 to 5 mph N",
           "precip_chance_pct": 8
         },
         {
@@ -875,6 +866,15 @@
           "short_forecast": "Mostly Cloudy",
           "wind": "2 to 6 mph SW",
           "precip_chance_pct": 8
+        },
+        {
+          "name": "Sunday",
+          "start": "2026-12-27",
+          "is_daytime": true,
+          "temperature_f": 34,
+          "short_forecast": "Partly Sunny",
+          "wind": "3 mph W",
+          "precip_chance_pct": 6
         }
       ]
     },
@@ -884,20 +884,20 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 26,153",
-      "forecast_updated": "2026-12-20T20:02:08+00:00",
+      "forecast_updated": "2026-12-20T22:50:39+00:00",
       "observation": {
         "station": "K40B — Clayton Lake TG (NonFedAWOS)",
         "station_id": "K40B",
         "observed_at": "2026-12-20T23:20:00+00:00",
-        "temperature_c": null,
-        "temperature_f": null,
+        "temperature_c": -9.2,
+        "temperature_f": 15.4,
         "condition": "",
-        "dew_point_c": null,
-        "dew_point_f": null,
-        "wind_speed_kmh": null,
-        "wind_speed_mph": null,
-        "wind_direction_deg": null,
-        "wind_direction": null,
+        "dew_point_c": -10.6,
+        "dew_point_f": 12.9,
+        "wind_speed_kmh": 0,
+        "wind_speed_mph": 0.0,
+        "wind_direction_deg": 0,
+        "wind_direction": "N",
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
@@ -905,36 +905,27 @@
         "heat_index_c": null,
         "feels_like_c": null,
         "feels_like_f": null,
-        "humidity_pct": null,
-        "raw_metar": "K40B 202320Z AUTO 00000KT M09/M11 RMK AO1 SLPNO T10921106",
+        "humidity_pct": 89.553591274518,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/K40B/observations/latest",
         "station_distance_mi": 0.7,
         "note": "Pinned station K40B always (Owen Dec 13, 2026), no fallback substitute; dual-source NWS + ECCC. Official forecast: https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215",
-        "temperature_reported": false
+        "temperature_reported": true
       },
-      "today_high_f": 23,
+      "today_high_f": 24,
       "today_short_forecast": "Mostly Cloudy",
       "tonight_low_f": 8,
       "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
-        {
-          "name": "This Afternoon",
-          "start": "2026-12-20",
-          "is_daytime": true,
-          "temperature_f": 23,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "0 mph",
-          "precip_chance_pct": 6
-        },
         {
           "name": "Tonight",
           "start": "2026-12-20",
           "is_daytime": false,
           "temperature_f": 8,
           "short_forecast": "Mostly Cloudy",
-          "wind": "0 mph",
-          "precip_chance_pct": 4
+          "wind": "0 to 5 mph N",
+          "precip_chance_pct": 6
         },
         {
           "name": "Monday",
@@ -1043,6 +1034,15 @@
           "short_forecast": "Mostly Cloudy",
           "wind": "2 to 9 mph SW",
           "precip_chance_pct": 8
+        },
+        {
+          "name": "Sunday",
+          "start": "2026-12-27",
+          "is_daytime": true,
+          "temperature_f": 34,
+          "short_forecast": "Partly Sunny",
+          "wind": "0 to 5 mph W",
+          "precip_chance_pct": 7
         }
       ]
     },
@@ -1052,7 +1052,7 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 50,189",
-      "forecast_updated": "2026-12-20T20:02:08+00:00",
+      "forecast_updated": "2026-12-20T22:50:39+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
@@ -1079,29 +1079,20 @@
         "station_distance_mi": 13.4,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 22,
-      "today_short_forecast": "Mostly Cloudy",
+      "today_high_f": 24,
+      "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 9,
       "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
-        {
-          "name": "This Afternoon",
-          "start": "2026-12-20",
-          "is_daytime": true,
-          "temperature_f": 22,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "2 mph N",
-          "precip_chance_pct": 2
-        },
         {
           "name": "Tonight",
           "start": "2026-12-20",
           "is_daytime": false,
           "temperature_f": 9,
           "short_forecast": "Mostly Cloudy",
-          "wind": "2 mph N",
-          "precip_chance_pct": 4
+          "wind": "0 to 6 mph NW",
+          "precip_chance_pct": 12
         },
         {
           "name": "Monday",
@@ -1210,6 +1201,15 @@
           "short_forecast": "Mostly Cloudy",
           "wind": "5 to 8 mph SW",
           "precip_chance_pct": 7
+        },
+        {
+          "name": "Sunday",
+          "start": "2026-12-27",
+          "is_daytime": true,
+          "temperature_f": 34,
+          "short_forecast": "Partly Sunny",
+          "wind": "6 mph W",
+          "precip_chance_pct": 6
         }
       ]
     },
@@ -1219,7 +1219,7 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 37,178",
-      "forecast_updated": "2026-12-20T20:02:08+00:00",
+      "forecast_updated": "2026-12-20T22:50:39+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
@@ -1246,28 +1246,19 @@
         "station_distance_mi": 37.3,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 22,
-      "today_short_forecast": "Mostly Cloudy",
+      "today_high_f": 25,
+      "today_short_forecast": "Partly Sunny",
       "tonight_low_f": 8,
       "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-20 6:39 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-20 7:26 PM EST; NWS forecast periods start at Tonight.",
       "periods": [
-        {
-          "name": "This Afternoon",
-          "start": "2026-12-20",
-          "is_daytime": true,
-          "temperature_f": 22,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "0 mph",
-          "precip_chance_pct": 2
-        },
         {
           "name": "Tonight",
           "start": "2026-12-20",
           "is_daytime": false,
           "temperature_f": 8,
           "short_forecast": "Mostly Cloudy",
-          "wind": "0 mph",
+          "wind": "0 to 3 mph NW",
           "precip_chance_pct": 3
         },
         {
@@ -1377,6 +1368,15 @@
           "short_forecast": "Mostly Cloudy",
           "wind": "5 to 8 mph SW",
           "precip_chance_pct": 9
+        },
+        {
+          "name": "Sunday",
+          "start": "2026-12-27",
+          "is_daytime": true,
+          "temperature_f": 35,
+          "short_forecast": "Partly Sunny",
+          "wind": "6 mph W",
+          "precip_chance_pct": 7
         }
       ]
     }
@@ -1427,10 +1427,10 @@
     },
     "eccc": {
       "source": "ECCC api.weather.gc.ca/collections/weather-alerts/items?bbox=-70.2,46.4,-67.5,47.6",
-      "valley_bbox_active": 0,
+      "valley_bbox_active": null,
       "events": []
     },
-    "checked_at_utc": "2026-12-20T23:45:49Z"
+    "checked_at_utc": "2026-12-21T00:32:16Z"
   },
   "river": {
     "site": "01014000",
@@ -1453,14 +1453,14 @@
       "site": "01011000",
       "name": "Allagash River near Allagash, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-20T18:00:00.000-05:00",
+      "flow_observed_at": "2026-12-20T19:00:00.000-05:00",
       "flow_qualifiers": [
         "P",
         "Ice"
       ],
       "flow_note": "Ice-affected — discharge not published as a number",
-      "gage_height_ft": 3.72,
-      "gage_height_observed_at": "2026-12-20T18:00:00.000-05:00",
+      "gage_height_ft": 3.69,
+      "gage_height_observed_at": "2026-12-20T19:00:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -1481,14 +1481,6 @@
       ]
     },
     {
-      "site": "01AD004",
-      "name": "Saint John River at Edmundston, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-20T23:00:00Z",
-      "level_m": 135.204,
-      "discharge_m3s": null
-    },
-    {
       "site": "01AF002",
       "name": "Saint John River at Grand Falls, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
@@ -1497,25 +1489,17 @@
       "discharge_m3s": 337.0
     },
     {
-      "site": "01AF007",
-      "name": "Grande Rivière at Violette Bridge, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-20T23:05:00Z",
-      "level_m": 0.67,
-      "discharge_m3s": 9.46
-    },
-    {
       "site": "01AF009",
       "name": "Iroquois River at Moulin Morneault, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-20T22:20:00Z",
-      "level_m": 3.777,
-      "discharge_m3s": 6.33
+      "observed_at": "2026-12-20T23:20:00Z",
+      "level_m": 3.785,
+      "discharge_m3s": 6.52
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1797810000,
-    "latest_frame_utc": "2026-12-20T23:40:00Z",
+    "latest_frame_unix": 1797813000,
+    "latest_frame_utc": "2026-12-21T00:30:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -1560,6 +1544,9 @@
   },
   "omitted_sources": [
     "openmeteo: HTTP 429",
+    "eccc_alerts: RemoteDisconnected: Remote end closed connection without response",
+    "wsc_01AD004: RemoteDisconnected: Remote end closed connection without response",
+    "wsc_01AF007: RemoteDisconnected: Remote end closed connection without response",
     "camera fort_kent_webcam: Remote end closed connection without response"
   ],
   "stale": []
