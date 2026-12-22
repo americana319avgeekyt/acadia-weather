@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-22T21:27:48Z",
-  "checked_at_et": "2026-12-22 4:27 PM EST",
+  "checked_at_utc": "2026-12-22T22:12:10Z",
+  "checked_at_et": "2026-12-22 5:12 PM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -52,7 +52,7 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-22T20:30:00+00:00",
+        "observed_at": "2026-12-22T21:35:00+00:00",
         "temperature_c": -7,
         "temperature_f": 19.4,
         "condition": "Clear",
@@ -62,9 +62,9 @@
         "wind_speed_mph": 8.1,
         "wind_direction_deg": 300,
         "wind_direction": "WNW",
-        "pressure_pa": 102302.8,
-        "pressure_inhg": 30.21,
-        "pressure_hpa": 1023.0,
+        "pressure_pa": 102370.52,
+        "pressure_inhg": 30.23,
+        "pressure_hpa": 1023.7,
         "wind_chill_c": -12.52118727554861,
         "heat_index_c": null,
         "feels_like_c": -12.52118727554861,
@@ -79,7 +79,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 6,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -219,7 +219,7 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-22T20:30:00+00:00",
+        "observed_at": "2026-12-22T21:35:00+00:00",
         "temperature_c": -7,
         "temperature_f": 19.4,
         "condition": "Clear",
@@ -229,9 +229,9 @@
         "wind_speed_mph": 8.1,
         "wind_direction_deg": 300,
         "wind_direction": "WNW",
-        "pressure_pa": 102302.8,
-        "pressure_inhg": 30.21,
-        "pressure_hpa": 1023.0,
+        "pressure_pa": 102370.52,
+        "pressure_inhg": 30.23,
+        "pressure_hpa": 1023.7,
         "wind_chill_c": -12.52118727554861,
         "heat_index_c": null,
         "feels_like_c": -12.52118727554861,
@@ -246,7 +246,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 7,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -254,7 +254,7 @@
           "is_daytime": true,
           "temperature_f": 23,
           "short_forecast": "Sunny",
-          "wind": "3 mph NW",
+          "wind": "2 mph NW",
           "precip_chance_pct": 0
         },
         {
@@ -386,7 +386,7 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-22T20:30:00+00:00",
+        "observed_at": "2026-12-22T21:35:00+00:00",
         "temperature_c": -7,
         "temperature_f": 19.4,
         "condition": "Clear",
@@ -396,9 +396,9 @@
         "wind_speed_mph": 8.1,
         "wind_direction_deg": 300,
         "wind_direction": "WNW",
-        "pressure_pa": 102302.8,
-        "pressure_inhg": 30.21,
-        "pressure_hpa": 1023.0,
+        "pressure_pa": 102370.52,
+        "pressure_inhg": 30.23,
+        "pressure_hpa": 1023.7,
         "wind_chill_c": -12.52118727554861,
         "heat_index_c": null,
         "feels_like_c": -12.52118727554861,
@@ -413,7 +413,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 7,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -553,7 +553,7 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-22T20:30:00+00:00",
+        "observed_at": "2026-12-22T21:35:00+00:00",
         "temperature_c": -7,
         "temperature_f": 19.4,
         "condition": "Clear",
@@ -563,9 +563,9 @@
         "wind_speed_mph": 8.1,
         "wind_direction_deg": 300,
         "wind_direction": "WNW",
-        "pressure_pa": 102302.8,
-        "pressure_inhg": 30.21,
-        "pressure_hpa": 1023.0,
+        "pressure_pa": 102370.52,
+        "pressure_inhg": 30.23,
+        "pressure_hpa": 1023.7,
         "wind_chill_c": -12.52118727554861,
         "heat_index_c": null,
         "feels_like_c": -12.52118727554861,
@@ -580,7 +580,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 6,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -720,12 +720,12 @@
       "observation": {
         "station": "ESCM1 — Estcourt Station 4ESE MAWS (HADS network)",
         "station_id": "ESCM1",
-        "observed_at": "2026-12-22T18:52:00+00:00",
-        "temperature_c": -3.5,
-        "temperature_f": 25.7,
+        "observed_at": "2026-12-22T21:07:00+00:00",
+        "temperature_c": -7.9,
+        "temperature_f": 17.8,
         "condition": "",
-        "dew_point_c": null,
-        "dew_point_f": null,
+        "dew_point_c": -11,
+        "dew_point_f": 12.2,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
@@ -735,9 +735,9 @@
         "pressure_hpa": null,
         "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -3.5,
-        "feels_like_f": 25.7,
-        "humidity_pct": null,
+        "feels_like_c": -7.9,
+        "feels_like_f": 17.8,
+        "humidity_pct": 78.397604327844,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/ESCM1/observations/latest",
         "station_distance_mi": null,
@@ -748,7 +748,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 8,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -888,12 +888,12 @@
       "observation": {
         "station": "K40B — Clayton Lake TG (NonFedAWOS)",
         "station_id": "K40B",
-        "observed_at": "2026-12-22T20:20:00+00:00",
-        "temperature_c": -3.8,
-        "temperature_f": 25.2,
+        "observed_at": "2026-12-22T21:20:00+00:00",
+        "temperature_c": -4.7,
+        "temperature_f": 23.5,
         "condition": "",
-        "dew_point_c": -6.2,
-        "dew_point_f": 20.8,
+        "dew_point_c": -6.1,
+        "dew_point_f": 21.0,
         "wind_speed_kmh": 0,
         "wind_speed_mph": 0.0,
         "wind_direction_deg": 0,
@@ -903,10 +903,10 @@
         "pressure_hpa": null,
         "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -3.8,
-        "feels_like_f": 25.2,
-        "humidity_pct": 83.406959791158,
-        "raw_metar": "",
+        "feels_like_c": -4.7,
+        "feels_like_f": 23.5,
+        "humidity_pct": 89.925026037487,
+        "raw_metar": "K40B 222120Z AUTO 00000KT M05/M06 RMK AO1 SLPNO T10471061",
         "source": "NWS api.weather.gov/stations/K40B/observations/latest",
         "station_distance_mi": 0.7,
         "note": "Pinned station K40B always (Owen Dec 13, 2026), no fallback substitute; dual-source NWS + ECCC. Official forecast: https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215",
@@ -916,7 +916,7 @@
       "today_short_forecast": "Mostly Sunny",
       "tonight_low_f": 12,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -1056,7 +1056,7 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-22T20:30:00+00:00",
+        "observed_at": "2026-12-22T21:35:00+00:00",
         "temperature_c": -7,
         "temperature_f": 19.4,
         "condition": "Clear",
@@ -1066,9 +1066,9 @@
         "wind_speed_mph": 8.1,
         "wind_direction_deg": 300,
         "wind_direction": "WNW",
-        "pressure_pa": 102302.8,
-        "pressure_inhg": 30.21,
-        "pressure_hpa": 1023.0,
+        "pressure_pa": 102370.52,
+        "pressure_inhg": 30.23,
+        "pressure_hpa": 1023.7,
         "wind_chill_c": -12.52118727554861,
         "heat_index_c": null,
         "feels_like_c": -12.52118727554861,
@@ -1083,7 +1083,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 9,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -1223,7 +1223,7 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-22T20:30:00+00:00",
+        "observed_at": "2026-12-22T21:35:00+00:00",
         "temperature_c": -7,
         "temperature_f": 19.4,
         "condition": "Clear",
@@ -1233,9 +1233,9 @@
         "wind_speed_mph": 8.1,
         "wind_direction_deg": 300,
         "wind_direction": "WNW",
-        "pressure_pa": 102302.8,
-        "pressure_inhg": 30.21,
-        "pressure_hpa": 1023.0,
+        "pressure_pa": 102370.52,
+        "pressure_inhg": 30.23,
+        "pressure_hpa": 1023.7,
         "wind_chill_c": -12.52118727554861,
         "heat_index_c": null,
         "feels_like_c": -12.52118727554861,
@@ -1250,7 +1250,7 @@
       "today_short_forecast": "Sunny",
       "tonight_low_f": 11,
       "tonight_short_forecast": "Patchy Fog",
-      "today_high_low_note": "Checked 2026-12-22 4:27 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-22 5:11 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -1546,7 +1546,7 @@
       "valley_bbox_active": null,
       "events": []
     },
-    "checked_at_utc": "2026-12-22T21:27:48Z"
+    "checked_at_utc": "2026-12-22T22:12:10Z"
   },
   "river": {
     "site": "01014000",
@@ -1600,22 +1600,22 @@
       "site": "01AF002",
       "name": "Saint John River at Grand Falls, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-22T20:05:00Z",
+      "observed_at": "2026-12-22T21:05:00Z",
       "level_m": 90.237,
       "discharge_m3s": 282.0
     },
     {
-      "site": "01AF007",
-      "name": "Grande Rivière at Violette Bridge, NB",
+      "site": "01AF009",
+      "name": "Iroquois River at Moulin Morneault, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-22T20:05:00Z",
-      "level_m": 0.631,
-      "discharge_m3s": 8.36
+      "observed_at": "2026-12-22T21:20:00Z",
+      "level_m": 3.93,
+      "discharge_m3s": 10.5
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1797973800,
-    "latest_frame_utc": "2026-12-22T21:10:00Z",
+    "latest_frame_unix": 1797976800,
+    "latest_frame_utc": "2026-12-22T22:00:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -1668,14 +1668,8 @@
     "openmeteo: HTTP 429",
     "eccc_alerts: RemoteDisconnected: Remote end closed connection without response",
     "wsc_01AD004: RemoteDisconnected: Remote end closed connection without response",
-    "wsc_01AF009: RemoteDisconnected: Remote end closed connection without response",
+    "wsc_01AF007: RemoteDisconnected: Remote end closed connection without response",
     "camera fort_kent_webcam: Remote end closed connection without response"
   ],
-  "stale": [
-    {
-      "station": "ESCM1",
-      "observed_at": "2026-12-22T18:52:00+00:00",
-      "age_minutes": 156
-    }
-  ]
+  "stale": []
 }
