@@ -417,23 +417,32 @@ function buildStationSegments(st,nextSt){
     "Acadia Weather Radio is an independent broadcast from Acadia Weather in Madawaska, Maine, combining the Acadia Weather and Weather in the North Maine Woods desks on one network. "+
     "The time is "+now+" "+tzName(st.tz)+".";
 
-  /* alerts */
+  /* identification first, with no tone; then every alert is its own
+     bulletin with the alert tone immediately before it (Owen, Dec 22) */
+  segs.push({station:st,kind:"Identification",text:idText});
   const al=stationAlerts(st);
-  let alertText,tone=false;
   if(al.items.length){
-    tone=true;
-    alertText="The following alerts are in effect for "+st.area+". "+
-      al.items.map(a=>titleCase(a.event)+", issued by the "+a.src+(a.area?", for "+a.area:"")+
-        (a.ends?", in effect until "+new Date(a.ends).toLocaleString("en-US",{weekday:"long",hour:"numeric",minute:"2-digit",timeZone:st.tz})+" "+tzName(st.tz):"")+".").join(" ")+
-      (al.failed.length?" Part of the alert feed is unavailable right now, so this list may be incomplete.":"")+" For the full text of these alerts, see the Acadia Weather alerts page, or the official source.";
+    for(const a of al.items){
+      const until=a.ends?new Date(a.ends).toLocaleString("en-US",{weekday:"long",hour:"numeric",minute:"2-digit",timeZone:st.tz})+" "+tzName(st.tz):null;
+      segs.push({station:st,kind:"Alert — "+titleCase(a.event),tone:true,
+        text:titleCase(a.event)+", issued by the "+a.src+(a.area?", for "+a.area:"")+
+          (until?", in effect until "+until:"")+
+          ". For the full text of this alert, see the Acadia Weather alerts page, or the official source.",
+        fr:"Alerte : "+titleCase(a.event)+", émise par "+(a.src==="National Weather Service"?"le National Weather Service":"Environnement et Changement climatique Canada")+
+          (a.area?", pour "+a.area:"")+
+          (a.ends?", en vigueur jusqu'au "+new Date(a.ends).toLocaleString("fr-CA",{weekday:"long",hour:"numeric",minute:"2-digit",timeZone:st.tz}):"")+
+          ". Pour le texte complet de cette alerte, consultez meteo.gc.ca et weather.gov."});
+    }
+    if(al.failed.length)segs.push({station:st,kind:"Alerts feed unavailable",
+      text:"Part of the alert feed is unavailable right now, so the alerts just broadcast for "+st.area+" may be incomplete. Check weather dot gov and weather dot gc dot ca directly for official warnings."});
   }else if(al.failed.length){
-    alertText="The alert feed from "+al.failed.join(" and ")+" is unavailable right now. "+
-      "This does not mean there are no alerts in effect for "+st.area+". "+
-      "Check weather dot gov and weather dot gc dot ca directly for official warnings.";
+    segs.push({station:st,kind:"Alerts feed unavailable",
+      text:"The alert feed from "+al.failed.join(" and ")+" is unavailable right now. "+
+        "This does not mean there are no alerts in effect for "+st.area+". "+
+        "Check weather dot gov and weather dot gc dot ca directly for official warnings."});
   }else{
-    alertText="There are no watches, warnings, or advisories in effect for "+st.area+" at this time.";
+    segs.push({station:st,kind:"Alerts",text:"There are no watches, warnings, or advisories in effect for "+st.area+" at this time."});
   }
-  segs.push({station:st,kind:"Identification and alerts",text:idText+" "+alertText,tone});
 
   /* Weather in the NMW desk statements, in the desk's own bulletin format.
      River Ice Notice is issued from Clayton Lake and carried on the Estcourt
@@ -662,7 +671,8 @@ function frBulletin(st,seg){
   const c=feeds.model.state==="ok"&&feeds.model.byId[st.id]?feeds.model.byId[st.id].current:null;
   const d=feeds.model.state==="ok"&&feeds.model.byId[st.id]?feeds.model.byId[st.id].daily:null;
   let t;
-  if(/Identification|alerts/i.test(seg.kind))t="Ici Radio Météo Acadie, station "+st.name+", canal "+st.ch+", au service de "+st.serves+". Radio Météo Acadie est une diffusion indépendante d'Acadia Weather à Madawaska, au Maine. Pour les avertissements officiels, consultez meteo.gc.ca et weather.gov.";
+  if(seg.fr)t=seg.fr;
+  else if(/Identification|alerts/i.test(seg.kind))t="Ici Radio Météo Acadie, station "+st.name+", canal "+st.ch+", au service de "+st.serves+". Radio Météo Acadie est une diffusion indépendante d'Acadia Weather à Madawaska, au Maine. Pour les avertissements officiels, consultez meteo.gc.ca et weather.gov.";
   else if(/Current conditions/i.test(seg.kind)&&c)t="Conditions actuelles à "+st.name+", selon le modèle Open-Meteo — données de modèle, pas une observation officielle. Ciel, "+(WMO_FR[c.weather_code]||"non signalé")+". Température "+Math.round((c.temperature_2m-32)*5/9)+" degrés Celsius, "+Math.round(c.temperature_2m)+" Fahrenheit. Vent à "+Math.round(c.wind_speed_10m)+" milles à l'heure. Humidité relative "+Math.round(c.relative_humidity_2m)+" pour cent.";
   else if(/Forecast/i.test(seg.kind)&&d)t="Prévisions pour "+st.name+", selon le modèle Open-Meteo. Aujourd'hui : "+(WMO_FR[d.weather_code[0]]||"conditions non signalées")+", maximum "+Math.round((d.temperature_2m_max[0]-32)*5/9)+" degrés Celsius, minimum "+Math.round((d.temperature_2m_min[0]-32)*5/9)+". Demain : "+(WMO_FR[d.weather_code[1]]||"conditions non signalées")+", maximum "+Math.round((d.temperature_2m_max[1]-32)*5/9)+", minimum "+Math.round((d.temperature_2m_min[1]-32)*5/9)+". Pour les prévisions officielles d'Environnement et Changement climatique Canada, consultez meteo.gc.ca.";
   else if(/Town conditions/i.test(seg.kind))t="Bulletin des conditions par communauté. "+seg.kind.replace("Town conditions — ","")+" : consultez le bulletin en anglais qui vient d'être diffusé pour les chiffres actuels, mis à jour au fil de la diffusion. Données de modèle Open-Meteo.";
@@ -675,7 +685,7 @@ function frBulletin(st,seg){
   else if(/Heavy Rain and Flooding/i.test(seg.kind))t="Bulletin de fortes pluies et d'inondations. Le centre Weather in the NMW à Millinocket a émis un bulletin de fortes pluies et d'inondations pour le sud des bois du nord du Maine. La pluie sur la neige fera monter les ruisseaux, inondera les endroits bas et les ponceaux, et rendra les routes forestières difficiles. Ne conduisez jamais sur une route inondée et restez loin des ruisseaux en crue.";
   else if(/River/i.test(seg.kind))t="Conditions des rivières. Les niveaux du fleuve Saint-Jean et des rivières de la région viennent d'être annoncés. La surveillance complète des rivières est sur le site d'Acadia Weather.";
   else t="Bulletin de Radio Météo Acadie, station "+st.name+", canal "+st.ch+". Les bulletins continuent jour et nuit, en anglais et en français sur les stations canadiennes.";
-  return {station:st,kind:seg.kind+" (français)",lang:"fr-CA",text:t};
+  return {station:st,kind:seg.kind+" (français)",lang:"fr-CA",text:t,tone:!!seg.tone};
 }
 function buildCycle(){
   const segs=[];
@@ -746,11 +756,35 @@ let mode="network",tunedId=null,playing=false,paused=false,segIndex=0,playQueue=
 const synth=window.speechSynthesis;
 function pickVoice(lang){
   const vs=synth?synth.getVoices():[];
-  if(lang)return vs.find(v=>new RegExp(lang.slice(0,2),"i").test(v.lang))||null;
+  if(lang){
+    /* French bulletins must use a real French voice. Prefer fr-CA, then
+       any fr voice, then a voice whose name says French. If the device
+       has no French voice loaded, return null and let u.lang="fr-CA"
+       make the system pick one — never hand French text to an English
+       voice, which mangles it (Owen, Dec 22, 2026). */
+    return vs.find(v=>/^fr[-_]CA/i.test(v.lang))||
+           vs.find(v=>/^fr/i.test(v.lang))||
+           vs.find(v=>/french|français|amelie|amélie|thomas|audrey|marie|chantal|nicolas/i.test(v.name))||
+           null;
+  }
   return vs.find(v=>/en[-_]US/i.test(v.lang)&&/male|david|daniel|alex|fred/i.test(v.name))||
          vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;
 }
-if(synth)synth.onvoiceschanged=()=>{};
+/* Voices often load asynchronously; wait for the list (French included)
+   before the first bulletin so pickVoice is not choosing from an empty
+   list and falling back to the default English voice. */
+let voicesReady=null;
+function ensureVoices(){
+  if(!synth)return Promise.resolve();
+  if(synth.getVoices().length)return Promise.resolve();
+  if(!voicesReady)voicesReady=new Promise(res=>{
+    let done=false;const finish=()=>{if(!done){done=true;res()}};
+    synth.onvoiceschanged=()=>{if(synth.getVoices().length)finish()};
+    setTimeout(finish,2500);
+  });
+  return voicesReady;
+}
+if(synth){synth.getVoices();synth.onvoiceschanged=()=>{}}
 /* Acadia Weather Radio alert tone — our own hybrid, not EAS and not Alert Ready.
    A pulse (U.S. side): 853 + 1050 Hz, panned left.
    B pulse (Canadian side): 932.33 + 659.26 + soft 3135.96 Hz, panned right.
@@ -804,7 +838,9 @@ function speak(text,seq){
     const next=()=>{
       if(seq!==utteranceSeq||i>=chunks.length)return res();
       const u=new SpeechSynthesisUtterance(chunks[i++].trim());
-      const v=pickVoice(window._segLang);if(v)u.voice=v;if(window._segLang)u.lang=window._segLang;
+      const v=pickVoice(window._segLang);
+      if(window._segLang){u.lang=window._segLang;if(v)u.voice=v}
+      else if(v)u.voice=v;
       u.rate=parseFloat($("#sel-rate").value);u.pitch=0.85;
       u.onend=next;u.onerror=next;
       synth.speak(u);
@@ -823,6 +859,7 @@ function highlight(i){
   if(el){el.classList.add("on");el.scrollIntoView({block:"nearest",behavior:"smooth"})}
 }
 async function playFrom(startIndex){
+  await ensureVoices();
   const seq=++utteranceSeq;
   playing=true;paused=false;updateButtons();
   playQueue=mode==="network"?currentCycle:currentCycle.filter(s=>s.station.id===tunedId);
