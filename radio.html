@@ -440,9 +440,9 @@ function buildStationSegments(st,nextSt){
      and Clayton Lake stations, listing each ice-affected gauge with its
      office. Blowing Snow / Flash Freeze comes from Clayton Lake; the Low
      River Statement from Millinocket. */
-  const bulletin=(title,office,body)=>title+". The Weather in the NMW Center in "+office+
+  const bulletin=(title,office,body,until)=>title+". The Weather in the NMW Center in "+office+
     " has issued a "+title+". Precautionary, preparedness actions. "+body+
-    " Additional details. In effect until further notice. "+
+    " Additional details. "+(until||"In effect until further notice")+". "+
     "Weather in the NMW is an independent Acadia Weather desk, not NWS or ECCC. "+
     "Official warnings: weather dot gov, weather dot gc dot ca.";
   if((st.id==="estcourt"||st.id==="clayton-lake")&&feeds.riverWoods.state==="ok"&&feeds.riverWoods.iceGauges.length){
@@ -463,6 +463,45 @@ function buildStationSegments(st,nextSt){
         "East Branch Penobscot below Grand Lake Matagamon (U.S.G.S. 01029100) gage height "+
         feeds.riverWoods.matagamonHeight.toFixed(2)+" feet. Action stage 7.5 feet, flood stage 8.5 feet, "+
         "minimum operational limit 1.91 feet. Exposed rocks and shallows may be hazardous.")});
+  }
+
+  /* Acadia Weather Special Weather Statement, Christmas Eve/Day storm
+     (issued 3:45 PM EST Tue Dec 22, 2026; airs on the valley and woods
+     stations serving the 23 communities, drops after the Friday night
+     flash freeze). Official ice alerts air in the alerts segment above. */
+  if(["madawaska","grand-falls","pohenegamook","estcourt","clayton-lake"].includes(st.id)&&
+     new Date()<new Date("2026-12-26T05:00:00Z")){
+    segs.push({station:st,kind:"Special Weather Statement",tone:true,
+      text:"Special Weather Statement. Acadia Weather, Madawaska, Maine, has issued a Special Weather Statement "+
+      "for Christmas Eve and Christmas Day rain, wind and ponding water, for all twenty-three Acadia Weather communities. "+
+      "A warm storm brings rain on snow Wednesday night through Christmas Day, Thursday into Friday, December twenty-fourth and twenty-fifth. "+
+      "Around one to one and three-quarter inches of rain is possible in the valley, with temperatures rising into the upper forties to near fifty degrees Fahrenheit, "+
+      "around nine to ten degrees Celsius, Thursday, before falling back below freezing Friday night. "+
+      "Expect ponding water on roads and in low spots, rising small streams and ditches, slush and standing water refreezing Friday night, and difficult holiday travel. "+
+      "Southeast winds of ten to twenty miles per hour Thursday and Thursday night could bring down weakened branches and cause isolated power outages. "+
+      "The Flood Watch in effect farther south and west in Maine does not include the Upper Saint John Valley at this time, and main-stem river flooding is not expected. "+
+      "Official alerts cover the ice part of this storm: a National Weather Service Winter Weather Advisory for Northwest and Northeast Aroostook "+
+      "from seven P.M. Eastern Wednesday to seven A.M. Eastern Thursday, and an Environment and Climate Change Canada Freezing Rain Warning "+
+      "for Edmundston and Madawaska County and for Grand Falls and Victoria County. "+
+      "Precautionary, preparedness actions. Clear snow away from storm drains and culverts where you safely can. Do not drive through flooded roadways. "+
+      "Charge phones and flashlights ahead of possible outages, secure loose outdoor items, and allow extra time for holiday travel Wednesday night through Friday night. "+
+      "Acadia Weather is independent and is not the National Weather Service or Environment and Climate Change Canada."});
+  }
+  /* WITNMW Heavy Rain and Flooding Statement: triggers live off an NWS
+     Flood Watch anywhere in the Maine feed, carried on the central and
+     southern woods stations, drops when the watch expires. */
+  if((st.id==="clayton-lake"||st.id==="millinocket")&&feeds.nwsAlerts.state==="ok"){
+    const flood=feeds.nwsAlerts.items.find(a=>/flood watch/i.test(a.event||""));
+    if(flood){
+      segs.push({station:st,kind:"Heavy Rain and Flooding Statement",tone:true,
+        text:bulletin("Heavy Rain and Flooding Statement","Millinocket",
+          "Heavy rain on snow will affect the southern North Maine Woods, especially the Millinocket tier and the Central Penobscot and Central Piscataquis side of the woods. "+
+          "Official National Weather Service Flood Watch area: "+(flood.areaDesc||"")+". "+
+          "Expect rising streams, flooded low spots and culverts, washed or soft woods roads, and difficult travel on the Golden Road and checkpoint roads. "+
+          "Ice-affected gauges may rise quickly and readings may not tell the whole story. "+
+          "Do not drive through flooded roadways, keep clear of swollen streams, and expect a flash freeze on wet surfaces when temperatures fall back below freezing after the rain.",
+          "In effect for the duration of the official National Weather Service Flood Watch")});
+    }
   }
 
   if(!segs.some(x=>/Notice|Statement/.test(x.kind)))
@@ -632,6 +671,8 @@ function frBulletin(st,seg){
   else if(/Time check/i.test(seg.kind))t="Il est "+timeIn(st.tz)+" "+(st.tz==="America/Moncton"?"heure de l'Atlantique":"heure de l'Est")+", sur Radio Météo Acadie, station "+st.name+", canal "+st.ch+". Les bulletins continuent jour et nuit.";
   else if(/Community/i.test(seg.kind))t="Pleins feux sur nos communautés. Radio Météo Acadie couvre vingt-trois communautés au Maine, au Nouveau-Brunswick et au Québec, plus les secteurs du nord du Maine. Les conditions sont mises à jour jour et nuit sur le site d'Acadia Weather.";
   else if(/Sunrise/i.test(seg.kind))t="Bulletin d'astronomie. Le lever et le coucher du soleil pour demain viennent d'être annoncés. Les journées rallongent après le solstice d'hiver dans la vallée supérieure du fleuve Saint-Jean.";
+  else if(/Special Weather Statement/i.test(seg.kind))t="Bulletin météorologique spécial. Acadia Weather, à Madawaska, au Maine, a émis un bulletin météorologique spécial pour la pluie, le vent et l'eau stagnante de la veille de Noël et du jour de Noël, pour nos vingt-trois communautés. Une tempête chaude apporte de la pluie sur la neige de mercredi soir jusqu'au jour de Noël, jeudi et vendredi, les vingt-quatre et vingt-cinq décembre. Environ vingt-cinq à quarante-cinq millimètres de pluie sont possibles dans la vallée, avec des températures près de neuf à dix degrés Celsius jeudi, avant un retour sous le point de congélation vendredi soir. Attendez-vous à de l'eau stagnante sur les routes, à la montée des petits ruisseaux, et à un regel rapide vendredi soir. L'avertissement de pluie verglaçante d'Environnement et Changement climatique Canada couvre la partie verglas de cette tempête pour le comté de Madawaska et le comté de Victoria. Ne conduisez jamais sur une route inondée. Acadia Weather est indépendant et n'est ni le National Weather Service ni Environnement et Changement climatique Canada.";
+  else if(/Heavy Rain and Flooding/i.test(seg.kind))t="Bulletin de fortes pluies et d'inondations. Le centre Weather in the NMW à Millinocket a émis un bulletin de fortes pluies et d'inondations pour le sud des bois du nord du Maine. La pluie sur la neige fera monter les ruisseaux, inondera les endroits bas et les ponceaux, et rendra les routes forestières difficiles. Ne conduisez jamais sur une route inondée et restez loin des ruisseaux en crue.";
   else if(/River/i.test(seg.kind))t="Conditions des rivières. Les niveaux du fleuve Saint-Jean et des rivières de la région viennent d'être annoncés. La surveillance complète des rivières est sur le site d'Acadia Weather.";
   else t="Bulletin de Radio Météo Acadie, station "+st.name+", canal "+st.ch+". Les bulletins continuent jour et nuit, en anglais et en français sur les stations canadiennes.";
   return {station:st,kind:seg.kind+" (français)",lang:"fr-CA",text:t};
