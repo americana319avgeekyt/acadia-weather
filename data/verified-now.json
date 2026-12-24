@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-24T16:54:49Z",
-  "checked_at_et": "2026-12-24 11:54 AM EST",
+  "checked_at_utc": "2026-12-24T17:40:21Z",
+  "checked_at_et": "2026-12-24 12:40 PM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -52,19 +52,19 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T16:30:00+00:00",
+        "observed_at": "2026-12-24T17:05:00+00:00",
         "temperature_c": 3,
         "temperature_f": 37.4,
-        "condition": "Rain and Fog/Mist",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3,
         "dew_point_f": 37.4,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 102133.48,
-        "pressure_inhg": 30.16,
-        "pressure_hpa": 1021.3,
+        "pressure_pa": 102031.89,
+        "pressure_inhg": 30.13,
+        "pressure_hpa": 1020.3,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": 3,
@@ -79,15 +79,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 42,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 49,
           "short_forecast": "Light Rain",
-          "wind": "14 to 20 mph SE",
+          "wind": "16 to 20 mph SE",
           "precip_chance_pct": 94
         },
         {
@@ -219,19 +219,19 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T16:30:00+00:00",
+        "observed_at": "2026-12-24T17:05:00+00:00",
         "temperature_c": 3,
         "temperature_f": 37.4,
-        "condition": "Rain and Fog/Mist",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3,
         "dew_point_f": 37.4,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 102133.48,
-        "pressure_inhg": 30.16,
-        "pressure_hpa": 1021.3,
+        "pressure_pa": 102031.89,
+        "pressure_inhg": 30.13,
+        "pressure_hpa": 1020.3,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": 3,
@@ -246,15 +246,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 42,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 50,
           "short_forecast": "Light Rain",
-          "wind": "16 to 22 mph SE",
+          "wind": "18 to 22 mph SE",
           "precip_chance_pct": 95
         },
         {
@@ -386,19 +386,19 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T16:30:00+00:00",
+        "observed_at": "2026-12-24T17:05:00+00:00",
         "temperature_c": 3,
         "temperature_f": 37.4,
-        "condition": "Rain and Fog/Mist",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3,
         "dew_point_f": 37.4,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 102133.48,
-        "pressure_inhg": 30.16,
-        "pressure_hpa": 1021.3,
+        "pressure_pa": 102031.89,
+        "pressure_inhg": 30.13,
+        "pressure_hpa": 1020.3,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": 3,
@@ -413,15 +413,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 43,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 50,
           "short_forecast": "Light Rain",
-          "wind": "14 to 20 mph SE",
+          "wind": "16 to 20 mph SE",
           "precip_chance_pct": 95
         },
         {
@@ -553,19 +553,19 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T16:30:00+00:00",
+        "observed_at": "2026-12-24T17:05:00+00:00",
         "temperature_c": 3,
         "temperature_f": 37.4,
-        "condition": "Rain and Fog/Mist",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3,
         "dew_point_f": 37.4,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 102133.48,
-        "pressure_inhg": 30.16,
-        "pressure_hpa": 1021.3,
+        "pressure_pa": 102031.89,
+        "pressure_inhg": 30.13,
+        "pressure_hpa": 1020.3,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": 3,
@@ -580,15 +580,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 41,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 49,
           "short_forecast": "Light Rain",
-          "wind": "16 to 22 mph SE",
+          "wind": "18 to 22 mph SE",
           "precip_chance_pct": 95
         },
         {
@@ -720,24 +720,24 @@
       "observation": {
         "station": "ESCM1 — Estcourt Station 4ESE MAWS (HADS network)",
         "station_id": "ESCM1",
-        "observed_at": "2026-12-24T16:07:00+00:00",
-        "temperature_c": 4.9,
-        "temperature_f": 40.8,
+        "observed_at": "2026-12-24T17:07:00+00:00",
+        "temperature_c": 6,
+        "temperature_f": 42.8,
         "condition": "",
-        "dew_point_c": 3.72,
-        "dew_point_f": 38.7,
-        "wind_speed_kmh": 4.824,
-        "wind_speed_mph": 3.0,
-        "wind_direction_deg": 125,
+        "dew_point_c": 4.61,
+        "dew_point_f": 40.3,
+        "wind_speed_kmh": 11.268,
+        "wind_speed_mph": 7.0,
+        "wind_direction_deg": 135,
         "wind_direction": "SE",
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
-        "wind_chill_c": null,
+        "wind_chill_c": 3.6174569719305554,
         "heat_index_c": null,
-        "feels_like_c": 4.9,
-        "feels_like_f": 40.8,
-        "humidity_pct": 92.070404020021,
+        "feels_like_c": 3.6174569719305554,
+        "feels_like_f": 38.5,
+        "humidity_pct": 90.79721755794,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/ESCM1/observations/latest",
         "station_distance_mi": null,
@@ -748,10 +748,10 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 36,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 51,
@@ -894,19 +894,19 @@
         "condition": "",
         "dew_point_c": 6.3,
         "dew_point_f": 43.3,
-        "wind_speed_kmh": 9.252,
-        "wind_speed_mph": 5.7,
+        "wind_speed_kmh": 9.36,
+        "wind_speed_mph": 5.8,
         "wind_direction_deg": null,
         "wind_direction": null,
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
-        "wind_chill_c": 4.622002955051666,
+        "wind_chill_c": 4.5986877513961115,
         "heat_index_c": null,
-        "feels_like_c": 4.622002955051666,
+        "feels_like_c": 4.5986877513961115,
         "feels_like_f": 40.3,
         "humidity_pct": 98.632528555749,
-        "raw_metar": "",
+        "raw_metar": "K40B 241620Z AUTO VRB05G16KT 07/06 RMK AO1 SLPNO T00650063 P0005",
         "source": "NWS api.weather.gov/stations/K40B/observations/latest",
         "station_distance_mi": 0.7,
         "note": "Pinned station K40B always (Owen Dec 13, 2026), no fallback substitute; dual-source NWS + ECCC. Official forecast: https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215",
@@ -916,15 +916,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 34,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 52,
           "short_forecast": "Light Rain",
-          "wind": "18 to 29 mph SE",
+          "wind": "20 to 29 mph SE",
           "precip_chance_pct": 94
         },
         {
@@ -1056,19 +1056,19 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T16:30:00+00:00",
+        "observed_at": "2026-12-24T17:05:00+00:00",
         "temperature_c": 3,
         "temperature_f": 37.4,
-        "condition": "Rain and Fog/Mist",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3,
         "dew_point_f": 37.4,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 102133.48,
-        "pressure_inhg": 30.16,
-        "pressure_hpa": 1021.3,
+        "pressure_pa": 102031.89,
+        "pressure_inhg": 30.13,
+        "pressure_hpa": 1020.3,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": 3,
@@ -1083,15 +1083,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 41,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 50,
           "short_forecast": "Light Rain",
-          "wind": "15 to 21 mph SE",
+          "wind": "17 to 21 mph SE",
           "precip_chance_pct": 94
         },
         {
@@ -1223,19 +1223,19 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T16:30:00+00:00",
+        "observed_at": "2026-12-24T17:05:00+00:00",
         "temperature_c": 3,
         "temperature_f": 37.4,
-        "condition": "Rain and Fog/Mist",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3,
         "dew_point_f": 37.4,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 102133.48,
-        "pressure_inhg": 30.16,
-        "pressure_hpa": 1021.3,
+        "pressure_pa": 102031.89,
+        "pressure_inhg": 30.13,
+        "pressure_hpa": 1020.3,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": 3,
@@ -1250,15 +1250,15 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 37,
       "tonight_short_forecast": "Heavy Rain",
-      "today_high_low_note": "Checked 2026-12-24 11:54 AM EST; NWS forecast periods start at Today.",
+      "today_high_low_note": "Checked 2026-12-24 12:39 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
-          "name": "Today",
+          "name": "This Afternoon",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 52,
           "short_forecast": "Light Rain",
-          "wind": "15 to 20 mph SE",
+          "wind": "16 to 20 mph SE",
           "precip_chance_pct": 95
         },
         {
@@ -1697,37 +1697,37 @@
         }
       ]
     },
-    "checked_at_utc": "2026-12-24T16:54:49Z"
+    "checked_at_utc": "2026-12-24T17:40:21Z"
   },
   "river": {
     "site": "01014000",
     "name": "St. John River below Fish River, near Fort Kent, Maine",
     "source": "USGS waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000,01011000&parameterCd=00065,00060",
-    "flow_observed_at": "2026-12-24T10:30:00.000-05:00",
+    "flow_observed_at": "2026-12-24T11:30:00.000-05:00",
     "flow_qualifiers": [
       "P"
     ],
-    "flow_ft3s": 6870.0,
-    "gage_height_ft": 5.59,
-    "gage_height_observed_at": "2026-12-24T10:30:00.000-05:00",
+    "flow_ft3s": 6950.0,
+    "gage_height_ft": 5.62,
+    "gage_height_observed_at": "2026-12-24T11:30:00.000-05:00",
     "gage_height_qualifiers": [
       "P"
     ],
-    "observed_at": "2026-12-24T10:30:00.000-05:00"
+    "observed_at": "2026-12-24T11:30:00.000-05:00"
   },
   "river_gauges": [
     {
       "site": "01011000",
       "name": "Allagash River near Allagash, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-24T11:00:00.000-05:00",
+      "flow_observed_at": "2026-12-24T12:00:00.000-05:00",
       "flow_qualifiers": [
         "P",
         "Ice"
       ],
       "flow_note": "Ice-affected — discharge not published as a number",
       "gage_height_ft": 3.28,
-      "gage_height_observed_at": "2026-12-24T11:00:00.000-05:00",
+      "gage_height_observed_at": "2026-12-24T12:00:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -1736,45 +1736,37 @@
       "site": "01014000",
       "name": "St. John River below Fish R, nr Fort Kent, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-24T10:30:00.000-05:00",
+      "flow_observed_at": "2026-12-24T11:30:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
-      "flow_ft3s": 6870.0,
-      "gage_height_ft": 5.59,
-      "gage_height_observed_at": "2026-12-24T10:30:00.000-05:00",
+      "flow_ft3s": 6950.0,
+      "gage_height_ft": 5.62,
+      "gage_height_observed_at": "2026-12-24T11:30:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
     },
     {
-      "site": "01AD004",
-      "name": "Saint John River at Edmundston, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T16:00:00Z",
-      "level_m": 135.123,
-      "discharge_m3s": null
-    },
-    {
       "site": "01AF007",
       "name": "Grande Rivière at Violette Bridge, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T16:05:00Z",
-      "level_m": 0.656,
-      "discharge_m3s": 9.06
+      "observed_at": "2026-12-24T17:05:00Z",
+      "level_m": 0.65,
+      "discharge_m3s": 8.89
     },
     {
       "site": "01AF009",
       "name": "Iroquois River at Moulin Morneault, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T15:20:00Z",
-      "level_m": 3.737,
-      "discharge_m3s": 5.43
+      "observed_at": "2026-12-24T16:20:00Z",
+      "level_m": 3.728,
+      "discharge_m3s": 5.23
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1798130400,
-    "latest_frame_utc": "2026-12-24T16:40:00Z",
+    "latest_frame_unix": 1798133400,
+    "latest_frame_utc": "2026-12-24T17:30:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -1790,16 +1782,16 @@
       "name": "Emergency Drought Warning",
       "in_effect": "until further notice, pending the next weekly U.S. Drought Monitor update",
       "area": "D3 Extreme Drought (red) area of northwestern Maine, Maine side only",
-      "source": "Acadia Weather alerts.html, verified live this run; data U.S. Drought Monitor Dec 15, 2026 map released Dec 17, 2026"
+      "source": "Acadia Weather alerts.html, verified live this run; data U.S. Drought Monitor Dec 22, 2026 map released Dec 24, 2026; D3 unchanged at 5.82% statewide"
     },
     {
       "name": "Drought Statement",
       "in_effect": "until further notice, pending the next weekly U.S. Drought Monitor update",
-      "area": "D2 Severe Drought (orange) area including Madawaska/Upper Saint John Valley, Maine side only",
-      "source": "Acadia Weather alerts.html, verified live this run; data U.S. Drought Monitor Dec 15, 2026 map released Dec 17, 2026"
+      "area": "Remaining D2 Severe Drought (orange) band around the D3 core in western Aroostook County west/southwest of Fort Kent and northern/western Piscataquis County, Maine side only; Madawaska/Frenchville/Grand Isle/St. Agatha improved to D1 and no longer covered",
+      "source": "Acadia Weather alerts.html, verified live this run; data U.S. Drought Monitor Dec 22, 2026 map released Dec 24, 2026; D3 unchanged at 5.82% statewide"
     }
   ],
-  "acadia_alerts_note": "Three Acadia Weather local alerts in effect as of this check, verified on alerts.html this run, each its own separate block: Special Weather Statement for Christmas Eve/Day rain, wind and ponding water (issued 3:45 PM EST Dec 22, 2026, updated 10:21 AM EST Dec 24, 2026 after the Dense Fog Advisory for Northwest/Northeast Aroostook expired at 10 AM EST Thu Dec 24, NWS Caribou reissued the Wind Advisory Thu 4 PM-Fri 7 AM EST at 10:03 AM EST, and ECCC freezing rain warnings ended with Rainfall Warnings now in effect for Edmundston and Madawaska County and Grand Falls and Victoria County, with the Piscataquis River Flood Warning and High Wind Warnings farther south unchanged, Winter Weather Advisory expired 4 AM EST, all 23 communities, next statement with 8 PM EST Outlook Dec 24), plus Emergency Drought Warning (D3) and Drought Statement (D2) posted Dec 19, 2026 evening at Owen direction, both until further notice pending the next weekly U.S. Drought Monitor update; drought pair always separate, never combined. Low River Statement and Snow and Ice Advisory remain removed (Dec 15, 2026 evening, Owen) and are not in effect.",
+  "acadia_alerts_note": "Three Acadia Weather local alerts in effect as of this check, verified on alerts.html this run, each its own separate block: Special Weather Statement for Christmas Eve/Day rain, wind and ponding water (issued 3:45 PM EST Dec 22, 2026, updated 10:21 AM EST Dec 24, 2026 after the Dense Fog Advisory for Northwest/Northeast Aroostook expired at 10 AM EST Thu Dec 24, NWS Caribou reissued the Wind Advisory Thu 4 PM-Fri 7 AM EST at 10:03 AM EST, and ECCC freezing rain warnings ended with Rainfall Warnings now in effect for Edmundston and Madawaska County and Grand Falls and Victoria County, with the Piscataquis River Flood Warning and High Wind Warnings farther south unchanged, Winter Weather Advisory expired 4 AM EST, all 23 communities, next statement with 8 PM EST Outlook Dec 24), plus Emergency Drought Warning (D3) and Drought Statement (D2) posted Dec 19, 2026 evening at Owen direction and updated 10:46 AM EST Dec 24, 2026 from the Dec 22, 2026 U.S. Drought Monitor map released Dec 24 (D3 unchanged 5.82% statewide; Madawaska/Frenchville/Grand Isle/St. Agatha improved to D1, D2 statement now covers only the remaining D2 band west/southwest of Fort Kent and northern/western Piscataquis), both until further notice pending the next weekly update; drought pair always separate, never combined. Low River Statement and Snow and Ice Advisory remain removed (Dec 15, 2026 evening, Owen) and are not in effect.",
   "cameras": {
     "faa_kfve": {
       "name": "FAA weather camera — KFVE (Frenchville airport)",
@@ -1824,6 +1816,7 @@
   },
   "omitted_sources": [
     "openmeteo: HTTP 429",
+    "wsc_01AD004: RemoteDisconnected: Remote end closed connection without response",
     "wsc_01AF002: RemoteDisconnected: Remote end closed connection without response"
   ],
   "stale": []
