@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-24T20:42:05Z",
-  "checked_at_et": "2026-12-24 3:42 PM EST",
+  "checked_at_utc": "2026-12-24T21:45:54Z",
+  "checked_at_et": "2026-12-24 4:45 PM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -52,24 +52,24 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T20:15:00+00:00",
+        "observed_at": "2026-12-24T21:10:00+00:00",
         "temperature_c": 4,
         "temperature_f": 39.2,
-        "condition": "Light Rain",
-        "dew_point_c": 3,
-        "dew_point_f": 37.4,
-        "wind_speed_kmh": 35.172,
-        "wind_speed_mph": 21.9,
-        "wind_direction_deg": 150,
-        "wind_direction": "SSE",
-        "pressure_pa": 101625.52,
-        "pressure_inhg": 30.01,
-        "pressure_hpa": 1016.3,
-        "wind_chill_c": -1.6706029602911112,
+        "condition": "Rain and Fog/Mist",
+        "dew_point_c": 4,
+        "dew_point_f": 39.2,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 101591.66,
+        "pressure_inhg": 30.0,
+        "pressure_hpa": 1015.9,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -1.6706029602911112,
-        "feels_like_f": 29.0,
-        "humidity_pct": 93.195121939331,
+        "feels_like_c": 4,
+        "feels_like_f": 39.2,
+        "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 4.9,
@@ -79,7 +79,7 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 39,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -87,8 +87,8 @@
           "is_daytime": true,
           "temperature_f": 46,
           "short_forecast": "Light Rain",
-          "wind": "17 mph SE",
-          "precip_chance_pct": 100
+          "wind": "16 mph SE",
+          "precip_chance_pct": 99
         },
         {
           "name": "Tonight",
@@ -219,24 +219,24 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T20:15:00+00:00",
+        "observed_at": "2026-12-24T21:10:00+00:00",
         "temperature_c": 4,
         "temperature_f": 39.2,
-        "condition": "Light Rain",
-        "dew_point_c": 3,
-        "dew_point_f": 37.4,
-        "wind_speed_kmh": 35.172,
-        "wind_speed_mph": 21.9,
-        "wind_direction_deg": 150,
-        "wind_direction": "SSE",
-        "pressure_pa": 101625.52,
-        "pressure_inhg": 30.01,
-        "pressure_hpa": 1016.3,
-        "wind_chill_c": -1.6706029602911112,
+        "condition": "Rain and Fog/Mist",
+        "dew_point_c": 4,
+        "dew_point_f": 39.2,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 101591.66,
+        "pressure_inhg": 30.0,
+        "pressure_hpa": 1015.9,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -1.6706029602911112,
-        "feels_like_f": 29.0,
-        "humidity_pct": 93.195121939331,
+        "feels_like_c": 4,
+        "feels_like_f": 39.2,
+        "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 3.6,
@@ -246,7 +246,7 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 39,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -254,7 +254,7 @@
           "is_daytime": true,
           "temperature_f": 46,
           "short_forecast": "Light Rain",
-          "wind": "20 mph SE",
+          "wind": "18 mph SE",
           "precip_chance_pct": 99
         },
         {
@@ -386,24 +386,24 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T20:15:00+00:00",
+        "observed_at": "2026-12-24T21:10:00+00:00",
         "temperature_c": 4,
         "temperature_f": 39.2,
-        "condition": "Light Rain",
-        "dew_point_c": 3,
-        "dew_point_f": 37.4,
-        "wind_speed_kmh": 35.172,
-        "wind_speed_mph": 21.9,
-        "wind_direction_deg": 150,
-        "wind_direction": "SSE",
-        "pressure_pa": 101625.52,
-        "pressure_inhg": 30.01,
-        "pressure_hpa": 1016.3,
-        "wind_chill_c": -1.6706029602911112,
+        "condition": "Rain and Fog/Mist",
+        "dew_point_c": 4,
+        "dew_point_f": 39.2,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 101591.66,
+        "pressure_inhg": 30.0,
+        "pressure_hpa": 1015.9,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -1.6706029602911112,
-        "feels_like_f": 29.0,
-        "humidity_pct": 93.195121939331,
+        "feels_like_c": 4,
+        "feels_like_f": 39.2,
+        "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 7.7,
@@ -413,7 +413,7 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 41,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -422,7 +422,7 @@
           "temperature_f": 47,
           "short_forecast": "Light Rain",
           "wind": "17 mph SE",
-          "precip_chance_pct": 100
+          "precip_chance_pct": 98
         },
         {
           "name": "Tonight",
@@ -553,24 +553,24 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T20:15:00+00:00",
+        "observed_at": "2026-12-24T21:10:00+00:00",
         "temperature_c": 4,
         "temperature_f": 39.2,
-        "condition": "Light Rain",
-        "dew_point_c": 3,
-        "dew_point_f": 37.4,
-        "wind_speed_kmh": 35.172,
-        "wind_speed_mph": 21.9,
-        "wind_direction_deg": 150,
-        "wind_direction": "SSE",
-        "pressure_pa": 101625.52,
-        "pressure_inhg": 30.01,
-        "pressure_hpa": 1016.3,
-        "wind_chill_c": -1.6706029602911112,
+        "condition": "Rain and Fog/Mist",
+        "dew_point_c": 4,
+        "dew_point_f": 39.2,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 101591.66,
+        "pressure_inhg": 30.0,
+        "pressure_hpa": 1015.9,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -1.6706029602911112,
-        "feels_like_f": 29.0,
-        "humidity_pct": 93.195121939331,
+        "feels_like_c": 4,
+        "feels_like_f": 39.2,
+        "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 2.9,
@@ -580,7 +580,7 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 39,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -588,7 +588,7 @@
           "is_daytime": true,
           "temperature_f": 46,
           "short_forecast": "Light Rain",
-          "wind": "20 mph SE",
+          "wind": "18 mph SE",
           "precip_chance_pct": 99
         },
         {
@@ -720,24 +720,24 @@
       "observation": {
         "station": "ESCM1 — Estcourt Station 4ESE MAWS (HADS network)",
         "station_id": "ESCM1",
-        "observed_at": "2026-12-24T19:07:00+00:00",
-        "temperature_c": 6.5,
-        "temperature_f": 43.7,
+        "observed_at": "2026-12-24T20:07:00+00:00",
+        "temperature_c": 6.9,
+        "temperature_f": 44.4,
         "condition": "",
-        "dew_point_c": 4.89,
-        "dew_point_f": 40.8,
-        "wind_speed_kmh": 5.616,
-        "wind_speed_mph": 3.5,
-        "wind_direction_deg": 115,
-        "wind_direction": "ESE",
+        "dew_point_c": 5.28,
+        "dew_point_f": 41.5,
+        "wind_speed_kmh": 2.88,
+        "wind_speed_mph": 1.8,
+        "wind_direction_deg": 221,
+        "wind_direction": "SW",
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
-        "wind_chill_c": 5.585018189156111,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": 5.585018189156111,
-        "feels_like_f": 42.1,
-        "humidity_pct": 89.451696240415,
+        "feels_like_c": 6.9,
+        "feels_like_f": 44.4,
+        "humidity_pct": 89.421557302623,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/ESCM1/observations/latest",
         "station_distance_mi": null,
@@ -748,7 +748,7 @@
       "today_short_forecast": "Rain",
       "tonight_low_f": 33,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -756,7 +756,7 @@
           "is_daytime": true,
           "temperature_f": 48,
           "short_forecast": "Rain",
-          "wind": "15 mph SE",
+          "wind": "14 mph SE",
           "precip_chance_pct": 99
         },
         {
@@ -888,25 +888,25 @@
       "observation": {
         "station": "K40B — Clayton Lake TG (NonFedAWOS)",
         "station_id": "K40B",
-        "observed_at": "2026-12-24T19:20:00+00:00",
-        "temperature_c": 8.3,
-        "temperature_f": 46.9,
+        "observed_at": "2026-12-24T20:20:00+00:00",
+        "temperature_c": 8.5,
+        "temperature_f": 47.3,
         "condition": "",
-        "dew_point_c": 7.9,
-        "dew_point_f": 46.2,
-        "wind_speed_kmh": 16.56,
-        "wind_speed_mph": 10.3,
+        "dew_point_c": 7.7,
+        "dew_point_f": 45.9,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
         "wind_direction_deg": 130,
         "wind_direction": "SE",
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
-        "wind_chill_c": 5.633482578938889,
+        "wind_chill_c": 6.654598603427222,
         "heat_index_c": null,
-        "feels_like_c": 5.633482578938889,
-        "feels_like_f": 42.1,
-        "humidity_pct": 97.319908812739,
-        "raw_metar": "K40B 241920Z AUTO 13009G23KT 060V210 08/08 RMK AO1 PK WND 13027/1909 SLPNO T00830079 P0006",
+        "feels_like_c": 6.654598603427222,
+        "feels_like_f": 44.0,
+        "humidity_pct": 94.711636722372,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/K40B/observations/latest",
         "station_distance_mi": 0.7,
         "note": "Pinned station K40B always (Owen Dec 13, 2026), no fallback substitute; dual-source NWS + ECCC. Official forecast: https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215",
@@ -916,7 +916,7 @@
       "today_short_forecast": "Rain",
       "tonight_low_f": 31,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -925,7 +925,7 @@
           "temperature_f": 49,
           "short_forecast": "Rain",
           "wind": "25 mph SE",
-          "precip_chance_pct": 99
+          "precip_chance_pct": 98
         },
         {
           "name": "Tonight",
@@ -1056,24 +1056,24 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T20:15:00+00:00",
+        "observed_at": "2026-12-24T21:10:00+00:00",
         "temperature_c": 4,
         "temperature_f": 39.2,
-        "condition": "Light Rain",
-        "dew_point_c": 3,
-        "dew_point_f": 37.4,
-        "wind_speed_kmh": 35.172,
-        "wind_speed_mph": 21.9,
-        "wind_direction_deg": 150,
-        "wind_direction": "SSE",
-        "pressure_pa": 101625.52,
-        "pressure_inhg": 30.01,
-        "pressure_hpa": 1016.3,
-        "wind_chill_c": -1.6706029602911112,
+        "condition": "Rain and Fog/Mist",
+        "dew_point_c": 4,
+        "dew_point_f": 39.2,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 101591.66,
+        "pressure_inhg": 30.0,
+        "pressure_hpa": 1015.9,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -1.6706029602911112,
-        "feels_like_f": 29.0,
-        "humidity_pct": 93.195121939331,
+        "feels_like_c": 4,
+        "feels_like_f": 39.2,
+        "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 13.4,
@@ -1083,7 +1083,7 @@
       "today_short_forecast": "Rain",
       "tonight_low_f": 38,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -1091,7 +1091,7 @@
           "is_daytime": true,
           "temperature_f": 47,
           "short_forecast": "Rain",
-          "wind": "18 mph SE",
+          "wind": "17 mph SE",
           "precip_chance_pct": 100
         },
         {
@@ -1223,24 +1223,24 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T20:15:00+00:00",
+        "observed_at": "2026-12-24T21:10:00+00:00",
         "temperature_c": 4,
         "temperature_f": 39.2,
-        "condition": "Light Rain",
-        "dew_point_c": 3,
-        "dew_point_f": 37.4,
-        "wind_speed_kmh": 35.172,
-        "wind_speed_mph": 21.9,
-        "wind_direction_deg": 150,
-        "wind_direction": "SSE",
-        "pressure_pa": 101625.52,
-        "pressure_inhg": 30.01,
-        "pressure_hpa": 1016.3,
-        "wind_chill_c": -1.6706029602911112,
+        "condition": "Rain and Fog/Mist",
+        "dew_point_c": 4,
+        "dew_point_f": 39.2,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 101591.66,
+        "pressure_inhg": 30.0,
+        "pressure_hpa": 1015.9,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -1.6706029602911112,
-        "feels_like_f": 29.0,
-        "humidity_pct": 93.195121939331,
+        "feels_like_c": 4,
+        "feels_like_f": 39.2,
+        "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 37.3,
@@ -1250,7 +1250,7 @@
       "today_short_forecast": "Light Rain",
       "tonight_low_f": 35,
       "tonight_short_forecast": "Rain",
-      "today_high_low_note": "Checked 2026-12-24 3:41 PM EST; NWS forecast periods start at This Afternoon.",
+      "today_high_low_note": "Checked 2026-12-24 4:45 PM EST; NWS forecast periods start at This Afternoon.",
       "periods": [
         {
           "name": "This Afternoon",
@@ -1258,7 +1258,7 @@
           "is_daytime": true,
           "temperature_f": 48,
           "short_forecast": "Light Rain",
-          "wind": "15 to 18 mph SE",
+          "wind": "17 mph SE",
           "precip_chance_pct": 100
         },
         {
@@ -1384,8 +1384,15 @@
   "alerts": {
     "nws": {
       "source": "NWS api.weather.gov/alerts/active (area ME, zones MEZ001/MEZ002, per-town points; no limit param)",
-      "area_ME_active": 19,
+      "area_ME_active": 20,
       "area_ME_events": [
+        {
+          "event": "Flash Flood Warning",
+          "headline": "Flash Flood Warning issued December 24 at 4:20PM EST until December 24 at 10:15PM EST by NWS Gray ME",
+          "onset": "2026-12-24T16:20:00-05:00",
+          "ends": "2026-12-24T22:15:00-05:00",
+          "area": "Oxford, ME"
+        },
         {
           "event": "Coastal Flood Advisory",
           "headline": "Coastal Flood Advisory issued December 24 at 2:51PM EST until December 25 at 1:00PM EST by NWS Gray ME",
@@ -1394,11 +1401,11 @@
           "area": "Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo"
         },
         {
-          "event": "High Wind Warning",
-          "headline": "High Wind Warning issued December 24 at 2:40PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+          "event": "Flood Watch",
+          "headline": "Flood Watch issued December 24 at 2:40PM EST until December 25 at 7:00PM EST by NWS Gray ME",
           "onset": "2026-12-24T14:40:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo"
+          "ends": "2026-12-25T19:00:00-05:00",
+          "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough"
         },
         {
           "event": "Wind Advisory",
@@ -1408,11 +1415,11 @@
           "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough"
         },
         {
-          "event": "Flood Watch",
-          "headline": "Flood Watch issued December 24 at 2:40PM EST until December 25 at 7:00PM EST by NWS Gray ME",
+          "event": "High Wind Warning",
+          "headline": "High Wind Warning issued December 24 at 2:40PM EST until December 25 at 7:00AM EST by NWS Gray ME",
           "onset": "2026-12-24T14:40:00-05:00",
-          "ends": "2026-12-25T19:00:00-05:00",
-          "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough"
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo"
         },
         {
           "event": "Coastal Flood Statement",
@@ -1429,11 +1436,11 @@
           "area": "Coastal Hancock; Coastal Washington"
         },
         {
-          "event": "High Wind Warning",
-          "headline": "High Wind Warning issued December 24 at 2:20PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T14:20:00-05:00",
+          "event": "Wind Advisory",
+          "headline": "Wind Advisory issued December 24 at 2:20PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T16:00:00-05:00",
           "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Coastal Hancock; Coastal Washington"
+          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
         },
         {
           "event": "High Wind Warning",
@@ -1443,11 +1450,11 @@
           "area": "Southern Penobscot; Interior Hancock; Central Washington"
         },
         {
-          "event": "Wind Advisory",
-          "headline": "Wind Advisory issued December 24 at 2:20PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T16:00:00-05:00",
+          "event": "High Wind Warning",
+          "headline": "High Wind Warning issued December 24 at 2:20PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T14:20:00-05:00",
           "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+          "area": "Coastal Hancock; Coastal Washington"
         },
         {
           "event": "Flood Watch",
@@ -1458,38 +1465,10 @@
         },
         {
           "event": "Flood Warning",
-          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 5:00PM EST by NWS Gray ME",
-          "onset": "2026-12-25T03:28:00-05:00",
-          "ends": "2026-12-26T17:00:00-05:00",
-          "area": "Franklin, ME; Somerset, ME"
-        },
-        {
-          "event": "Flood Warning",
-          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 4:00PM EST by NWS Gray ME",
-          "onset": "2026-12-25T10:15:00-05:00",
-          "ends": "2026-12-26T16:00:00-05:00",
-          "area": "Kennebec, ME"
-        },
-        {
-          "event": "Flood Warning",
-          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 11:36AM EST by NWS Gray ME",
-          "onset": "2026-12-24T19:06:00-05:00",
-          "ends": "2026-12-26T11:36:00-05:00",
-          "area": "Cumberland, ME; Oxford, ME; Carroll, NH"
-        },
-        {
-          "event": "Flood Warning",
-          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 9:00AM EST by NWS Gray ME",
-          "onset": "2026-12-25T09:17:00-05:00",
-          "ends": "2026-12-26T09:00:00-05:00",
-          "area": "Kennebec, ME; Somerset, ME"
-        },
-        {
-          "event": "Flood Warning",
-          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 25 at 11:32PM EST by NWS Gray ME",
-          "onset": "2026-12-25T01:00:00-05:00",
-          "ends": "2026-12-25T23:32:00-05:00",
-          "area": "Franklin, ME; Somerset, ME"
+          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 25 at 3:08PM EST by NWS Gray ME",
+          "onset": "2026-12-24T17:00:00-05:00",
+          "ends": "2026-12-25T15:08:00-05:00",
+          "area": "Oxford, ME"
         },
         {
           "event": "Flood Warning",
@@ -1500,10 +1479,38 @@
         },
         {
           "event": "Flood Warning",
-          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 25 at 3:08PM EST by NWS Gray ME",
-          "onset": "2026-12-24T17:00:00-05:00",
-          "ends": "2026-12-25T15:08:00-05:00",
-          "area": "Oxford, ME"
+          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 25 at 11:32PM EST by NWS Gray ME",
+          "onset": "2026-12-25T01:00:00-05:00",
+          "ends": "2026-12-25T23:32:00-05:00",
+          "area": "Franklin, ME; Somerset, ME"
+        },
+        {
+          "event": "Flood Warning",
+          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 9:00AM EST by NWS Gray ME",
+          "onset": "2026-12-25T09:17:00-05:00",
+          "ends": "2026-12-26T09:00:00-05:00",
+          "area": "Kennebec, ME; Somerset, ME"
+        },
+        {
+          "event": "Flood Warning",
+          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 11:36AM EST by NWS Gray ME",
+          "onset": "2026-12-24T19:06:00-05:00",
+          "ends": "2026-12-26T11:36:00-05:00",
+          "area": "Cumberland, ME; Oxford, ME; Carroll, NH"
+        },
+        {
+          "event": "Flood Warning",
+          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 4:00PM EST by NWS Gray ME",
+          "onset": "2026-12-25T10:15:00-05:00",
+          "ends": "2026-12-26T16:00:00-05:00",
+          "area": "Kennebec, ME"
+        },
+        {
+          "event": "Flood Warning",
+          "headline": "Flood Warning issued December 24 at 10:21AM EST until December 26 at 5:00PM EST by NWS Gray ME",
+          "onset": "2026-12-25T03:28:00-05:00",
+          "ends": "2026-12-26T17:00:00-05:00",
+          "area": "Franklin, ME; Somerset, ME"
         },
         {
           "event": "Flood Warning",
@@ -1641,86 +1648,40 @@
     },
     "eccc": {
       "source": "ECCC api.weather.gc.ca/collections/weather-alerts/items?bbox=-70.2,46.4,-67.5,47.6",
-      "valley_bbox_active": 5,
-      "events": [
-        {
-          "event": "rainfall warning",
-          "type": "warning",
-          "area": "Edmundston and Madawaska County",
-          "province": "NB",
-          "published": "2026-12-24T19:32:49.212Z",
-          "expires": "2026-12-25T11:32:49.212Z",
-          "ends": "2026-12-25T21:00:00.000Z"
-        },
-        {
-          "event": "rainfall warning",
-          "type": "warning",
-          "area": "Grand Falls and Victoria County",
-          "province": "NB",
-          "published": "2026-12-24T19:32:49.212Z",
-          "expires": "2026-12-25T11:32:49.212Z",
-          "ends": "2026-12-25T21:00:00.000Z"
-        },
-        {
-          "event": "rainfall warning",
-          "type": "warning",
-          "area": "western half of Restigouche County",
-          "province": "NB",
-          "published": "2026-12-24T19:32:49.212Z",
-          "expires": "2026-12-25T11:32:49.212Z",
-          "ends": "2026-12-25T21:00:00.000Z"
-        },
-        {
-          "event": "rainfall warning",
-          "type": "warning",
-          "area": "Woodstock and Carleton County",
-          "province": "NB",
-          "published": "2026-12-24T19:32:49.212Z",
-          "expires": "2026-12-25T11:32:49.212Z",
-          "ends": "2026-12-25T21:00:00.000Z"
-        },
-        {
-          "event": "rainfall warning",
-          "type": "warning",
-          "area": "La Malbaie area",
-          "province": "QC",
-          "published": "2026-12-24T20:32:26.587Z",
-          "expires": "2026-12-25T12:32:26.587Z",
-          "ends": "2026-12-25T11:00:00.000Z"
-        }
-      ]
+      "valley_bbox_active": null,
+      "events": []
     },
-    "checked_at_utc": "2026-12-24T20:42:05Z"
+    "checked_at_utc": "2026-12-24T21:45:54Z"
   },
   "river": {
     "site": "01014000",
     "name": "St. John River below Fish River, near Fort Kent, Maine",
     "source": "USGS waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000,01011000&parameterCd=00065,00060",
-    "flow_observed_at": "2026-12-24T14:30:00.000-05:00",
+    "flow_observed_at": "2026-12-24T15:30:00.000-05:00",
     "flow_qualifiers": [
       "P"
     ],
-    "flow_ft3s": 7190.0,
-    "gage_height_ft": 5.7,
-    "gage_height_observed_at": "2026-12-24T14:30:00.000-05:00",
+    "flow_ft3s": 7250.0,
+    "gage_height_ft": 5.72,
+    "gage_height_observed_at": "2026-12-24T15:30:00.000-05:00",
     "gage_height_qualifiers": [
       "P"
     ],
-    "observed_at": "2026-12-24T14:30:00.000-05:00"
+    "observed_at": "2026-12-24T15:30:00.000-05:00"
   },
   "river_gauges": [
     {
       "site": "01011000",
       "name": "Allagash River near Allagash, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-24T15:00:00.000-05:00",
+      "flow_observed_at": "2026-12-24T16:00:00.000-05:00",
       "flow_qualifiers": [
         "P",
         "Ice"
       ],
       "flow_note": "Ice-affected — discharge not published as a number",
-      "gage_height_ft": 3.31,
-      "gage_height_observed_at": "2026-12-24T15:00:00.000-05:00",
+      "gage_height_ft": 3.33,
+      "gage_height_observed_at": "2026-12-24T16:00:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -1729,37 +1690,21 @@
       "site": "01014000",
       "name": "St. John River below Fish R, nr Fort Kent, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-24T14:30:00.000-05:00",
+      "flow_observed_at": "2026-12-24T15:30:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
-      "flow_ft3s": 7190.0,
-      "gage_height_ft": 5.7,
-      "gage_height_observed_at": "2026-12-24T14:30:00.000-05:00",
+      "flow_ft3s": 7250.0,
+      "gage_height_ft": 5.72,
+      "gage_height_observed_at": "2026-12-24T15:30:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
-    },
-    {
-      "site": "01AD004",
-      "name": "Saint John River at Edmundston, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T20:00:00Z",
-      "level_m": 135.149,
-      "discharge_m3s": null
-    },
-    {
-      "site": "01AF007",
-      "name": "Grande Rivière at Violette Bridge, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T20:05:00Z",
-      "level_m": 0.668,
-      "discharge_m3s": 9.4
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1798144200,
-    "latest_frame_utc": "2026-12-24T20:30:00Z",
+    "latest_frame_unix": 1798147800,
+    "latest_frame_utc": "2026-12-24T21:30:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -1799,7 +1744,8 @@
     "fort_kent_webcam": {
       "name": "Fort Kent Outdoor Center webcam",
       "url": "https://www.fortkentoc.org/webcam",
-      "http_status": 200
+      "http_status": null,
+      "error": "Remote end closed connection without response"
     },
     "windy_sainte_anne": {
       "name": "Windy webcam — Sainte-Anne-de-Madawaska",
@@ -1809,14 +1755,18 @@
   },
   "omitted_sources": [
     "openmeteo: HTTP 429",
+    "eccc_alerts: RemoteDisconnected: Remote end closed connection without response",
+    "wsc_01AD004: RemoteDisconnected: Remote end closed connection without response",
     "wsc_01AF002: RemoteDisconnected: Remote end closed connection without response",
-    "wsc_01AF009: RemoteDisconnected: Remote end closed connection without response"
+    "wsc_01AF007: RemoteDisconnected: Remote end closed connection without response",
+    "wsc_01AF009: RemoteDisconnected: Remote end closed connection without response",
+    "camera fort_kent_webcam: Remote end closed connection without response"
   ],
   "stale": [
     {
       "station": "ESCM1",
-      "observed_at": "2026-12-24T19:07:00+00:00",
-      "age_minutes": 95
+      "observed_at": "2026-12-24T20:07:00+00:00",
+      "age_minutes": 99
     }
   ]
 }
