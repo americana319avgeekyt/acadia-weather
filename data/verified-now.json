@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-24T06:19:25Z",
-  "checked_at_et": "2026-12-24 1:19 AM EST",
+  "checked_at_utc": "2026-12-24T07:06:31Z",
+  "checked_at_et": "2026-12-24 2:06 AM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -36,7 +36,7 @@
       "assets/images/acadia-weather-logo.jpg",
       "assets/images/favicon.svg"
     ],
-    "live_matches_local_working_copy": true,
+    "live_matches_local_working_copy": false,
     "logo_loads": true,
     "broken_internal_links": false,
     "pending_local_fixes_this_run": []
@@ -48,83 +48,83 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 57,195",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T05:55:00+00:00",
+        "observed_at": "2026-12-24T06:35:00+00:00",
         "temperature_c": -1,
         "temperature_f": 30.2,
-        "condition": "Light Freezing Rain and Fog/Mist",
+        "condition": "Freezing Rain and Fog/Mist",
         "dew_point_c": -1,
         "dew_point_f": 30.2,
-        "wind_speed_kmh": 12.96,
-        "wind_speed_mph": 8.1,
-        "wind_direction_deg": 110,
+        "wind_speed_kmh": 18.504,
+        "wind_speed_mph": 11.5,
+        "wind_direction_deg": 120,
         "wind_direction": "ESE",
         "pressure_pa": 102709.16,
         "pressure_inhg": 30.33,
         "pressure_hpa": 1027.1,
-        "wind_chill_c": -5.210890200130556,
+        "wind_chill_c": -6.249647469851666,
         "heat_index_c": null,
-        "feels_like_c": -5.210890200130556,
-        "feels_like_f": 22.6,
+        "feels_like_c": -6.249647469851666,
+        "feels_like_f": 20.8,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 4.9,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 48,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_high_f": 49,
+      "today_short_forecast": "Patchy Fog then Light Rain",
       "tonight_low_f": 25,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Freezing Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 25,
-          "short_forecast": "Areas Of Fog",
+          "short_forecast": "Freezing Rain Likely",
           "wind": "8 mph SE",
-          "precip_chance_pct": 45
+          "precip_chance_pct": 59
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
-          "temperature_f": 48,
-          "short_forecast": "Areas Of Fog then Light Rain",
+          "temperature_f": 49,
+          "short_forecast": "Patchy Fog then Light Rain",
           "wind": "9 to 20 mph SE",
-          "precip_chance_pct": 96
+          "precip_chance_pct": 94
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 33,
-          "short_forecast": "Rain",
-          "wind": "16 to 20 mph S",
+          "temperature_f": 31,
+          "short_forecast": "Heavy Rain",
+          "wind": "15 to 18 mph SE",
           "precip_chance_pct": 100
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
-          "temperature_f": 42,
-          "short_forecast": "Rain And Snow",
-          "wind": "9 to 13 mph SW",
-          "precip_chance_pct": 98
+          "temperature_f": 44,
+          "short_forecast": "Sleet",
+          "wind": "13 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 24,
+          "temperature_f": 22,
           "short_forecast": "Mostly Cloudy",
-          "wind": "13 mph SW",
-          "precip_chance_pct": 11
+          "wind": "12 mph SW",
+          "precip_chance_pct": 5
         },
         {
           "name": "Saturday",
@@ -132,7 +132,7 @@
           "is_daytime": true,
           "temperature_f": 33,
           "short_forecast": "Mostly Cloudy",
-          "wind": "7 to 14 mph SW",
+          "wind": "8 to 13 mph SW",
           "precip_chance_pct": 0
         },
         {
@@ -141,8 +141,8 @@
           "is_daytime": false,
           "temperature_f": 28,
           "short_forecast": "Mostly Cloudy",
-          "wind": "7 mph SW",
-          "precip_chance_pct": 1
+          "wind": "5 to 8 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
@@ -150,8 +150,8 @@
           "is_daytime": true,
           "temperature_f": 36,
           "short_forecast": "Mostly Cloudy",
-          "wind": "5 mph SW",
-          "precip_chance_pct": 3
+          "wind": "6 mph SW",
+          "precip_chance_pct": 1
         },
         {
           "name": "Sunday Night",
@@ -159,53 +159,53 @@
           "is_daytime": false,
           "temperature_f": 25,
           "short_forecast": "Mostly Cloudy",
-          "wind": "2 mph S",
-          "precip_chance_pct": 12
+          "wind": "2 mph SE",
+          "precip_chance_pct": 13
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Chance Light Snow",
-          "wind": "3 to 13 mph NE",
-          "precip_chance_pct": 53
+          "short_forecast": "Rain And Snow Likely",
+          "wind": "3 to 14 mph NE",
+          "precip_chance_pct": 67
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
-          "temperature_f": 28,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "13 to 17 mph NE",
-          "precip_chance_pct": 73
+          "temperature_f": 27,
+          "short_forecast": "Rain And Snow",
+          "wind": "15 mph NE",
+          "precip_chance_pct": 78
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 32,
+          "temperature_f": 31,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "13 to 16 mph NW",
-          "precip_chance_pct": 71
+          "wind": "12 to 15 mph NW",
+          "precip_chance_pct": 70
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 19,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "13 mph NW",
-          "precip_chance_pct": 51
+          "temperature_f": 15,
+          "short_forecast": "Chance Light Snow",
+          "wind": "7 to 12 mph W",
+          "precip_chance_pct": 26
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 25,
-          "short_forecast": "Chance Light Snow",
-          "wind": "10 mph NW",
-          "precip_chance_pct": 27
+          "temperature_f": 24,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "9 mph W",
+          "precip_chance_pct": 19
         }
       ]
     },
@@ -215,83 +215,83 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 56,191",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T05:55:00+00:00",
+        "observed_at": "2026-12-24T06:35:00+00:00",
         "temperature_c": -1,
         "temperature_f": 30.2,
-        "condition": "Light Freezing Rain and Fog/Mist",
+        "condition": "Freezing Rain and Fog/Mist",
         "dew_point_c": -1,
         "dew_point_f": 30.2,
-        "wind_speed_kmh": 12.96,
-        "wind_speed_mph": 8.1,
-        "wind_direction_deg": 110,
+        "wind_speed_kmh": 18.504,
+        "wind_speed_mph": 11.5,
+        "wind_direction_deg": 120,
         "wind_direction": "ESE",
         "pressure_pa": 102709.16,
         "pressure_inhg": 30.33,
         "pressure_hpa": 1027.1,
-        "wind_chill_c": -5.210890200130556,
+        "wind_chill_c": -6.249647469851666,
         "heat_index_c": null,
-        "feels_like_c": -5.210890200130556,
-        "feels_like_f": 22.6,
+        "feels_like_c": -6.249647469851666,
+        "feels_like_f": 20.8,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 3.6,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 49,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_high_f": 50,
+      "today_short_forecast": "Patchy Fog then Light Rain",
       "tonight_low_f": 26,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Freezing Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 26,
-          "short_forecast": "Areas Of Fog",
+          "short_forecast": "Freezing Rain Likely",
           "wind": "7 to 10 mph SE",
-          "precip_chance_pct": 46
+          "precip_chance_pct": 60
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
-          "temperature_f": 49,
-          "short_forecast": "Areas Of Fog then Light Rain",
-          "wind": "10 to 22 mph SE",
-          "precip_chance_pct": 96
+          "temperature_f": 50,
+          "short_forecast": "Patchy Fog then Light Rain",
+          "wind": "12 to 22 mph SE",
+          "precip_chance_pct": 95
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 33,
-          "short_forecast": "Rain",
-          "wind": "17 to 22 mph S",
+          "temperature_f": 31,
+          "short_forecast": "Heavy Rain",
+          "wind": "16 to 21 mph S",
           "precip_chance_pct": 100
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
-          "temperature_f": 43,
-          "short_forecast": "Rain And Snow",
-          "wind": "10 to 15 mph SW",
-          "precip_chance_pct": 98
+          "temperature_f": 44,
+          "short_forecast": "Sleet",
+          "wind": "14 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 25,
+          "temperature_f": 23,
           "short_forecast": "Mostly Cloudy",
-          "wind": "15 mph SW",
-          "precip_chance_pct": 10
+          "wind": "14 mph SW",
+          "precip_chance_pct": 5
         },
         {
           "name": "Saturday",
@@ -308,17 +308,17 @@
           "is_daytime": false,
           "temperature_f": 29,
           "short_forecast": "Mostly Cloudy",
-          "wind": "8 mph SW",
-          "precip_chance_pct": 1
+          "wind": "6 to 9 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
           "start": "2026-12-27",
           "is_daytime": true,
-          "temperature_f": 36,
+          "temperature_f": 37,
           "short_forecast": "Mostly Cloudy",
-          "wind": "6 mph SW",
-          "precip_chance_pct": 3
+          "wind": "7 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
@@ -327,52 +327,52 @@
           "temperature_f": 26,
           "short_forecast": "Mostly Cloudy",
           "wind": "3 mph SE",
-          "precip_chance_pct": 12
+          "precip_chance_pct": 14
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "5 to 15 mph NE",
-          "precip_chance_pct": 55
+          "short_forecast": "Chance Rain And Snow",
+          "wind": "3 to 15 mph NE",
+          "precip_chance_pct": 67
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
-          "temperature_f": 29,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "15 to 18 mph N",
-          "precip_chance_pct": 73
+          "temperature_f": 28,
+          "short_forecast": "Rain And Snow",
+          "wind": "16 mph NE",
+          "precip_chance_pct": 77
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 33,
+          "temperature_f": 32,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "14 to 18 mph NW",
-          "precip_chance_pct": 71
+          "wind": "16 mph NW",
+          "precip_chance_pct": 69
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 19,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "10 to 14 mph NW",
-          "precip_chance_pct": 49
+          "temperature_f": 16,
+          "short_forecast": "Chance Light Snow",
+          "wind": "8 to 13 mph W",
+          "precip_chance_pct": 25
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 25,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "12 mph NW",
-          "precip_chance_pct": 26
+          "temperature_f": 24,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "7 to 10 mph W",
+          "precip_chance_pct": 18
         }
       ]
     },
@@ -382,83 +382,83 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 63,194",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T05:55:00+00:00",
+        "observed_at": "2026-12-24T06:35:00+00:00",
         "temperature_c": -1,
         "temperature_f": 30.2,
-        "condition": "Light Freezing Rain and Fog/Mist",
+        "condition": "Freezing Rain and Fog/Mist",
         "dew_point_c": -1,
         "dew_point_f": 30.2,
-        "wind_speed_kmh": 12.96,
-        "wind_speed_mph": 8.1,
-        "wind_direction_deg": 110,
+        "wind_speed_kmh": 18.504,
+        "wind_speed_mph": 11.5,
+        "wind_direction_deg": 120,
         "wind_direction": "ESE",
         "pressure_pa": 102709.16,
         "pressure_inhg": 30.33,
         "pressure_hpa": 1027.1,
-        "wind_chill_c": -5.210890200130556,
+        "wind_chill_c": -6.249647469851666,
         "heat_index_c": null,
-        "feels_like_c": -5.210890200130556,
-        "feels_like_f": 22.6,
+        "feels_like_c": -6.249647469851666,
+        "feels_like_f": 20.8,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 7.7,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 49,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_high_f": 50,
+      "today_short_forecast": "Patchy Fog then Light Rain",
       "tonight_low_f": 25,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Freezing Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 25,
-          "short_forecast": "Areas Of Fog",
+          "short_forecast": "Freezing Rain Likely",
           "wind": "8 mph SE",
-          "precip_chance_pct": 45
+          "precip_chance_pct": 60
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
-          "temperature_f": 49,
-          "short_forecast": "Areas Of Fog then Light Rain",
-          "wind": "8 to 20 mph SE",
+          "temperature_f": 50,
+          "short_forecast": "Patchy Fog then Light Rain",
+          "wind": "9 to 20 mph SE",
           "precip_chance_pct": 95
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 34,
-          "short_forecast": "Rain",
-          "wind": "16 to 20 mph SE",
+          "temperature_f": 32,
+          "short_forecast": "Heavy Rain",
+          "wind": "18 mph SE",
           "precip_chance_pct": 100
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
-          "temperature_f": 44,
-          "short_forecast": "Rain then Rain And Snow",
-          "wind": "8 to 14 mph SW",
-          "precip_chance_pct": 99
+          "temperature_f": 45,
+          "short_forecast": "Light Rain then Patchy Fog",
+          "wind": "10 to 14 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 26,
+          "temperature_f": 24,
           "short_forecast": "Mostly Cloudy",
-          "wind": "13 mph SW",
-          "precip_chance_pct": 13
+          "wind": "12 mph SW",
+          "precip_chance_pct": 6
         },
         {
           "name": "Saturday",
@@ -466,7 +466,7 @@
           "is_daytime": true,
           "temperature_f": 34,
           "short_forecast": "Mostly Cloudy",
-          "wind": "8 to 14 mph SW",
+          "wind": "9 to 13 mph SW",
           "precip_chance_pct": 0
         },
         {
@@ -476,70 +476,70 @@
           "temperature_f": 29,
           "short_forecast": "Mostly Cloudy",
           "wind": "5 to 8 mph SW",
-          "precip_chance_pct": 1
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
           "start": "2026-12-27",
           "is_daytime": true,
-          "temperature_f": 36,
+          "temperature_f": 37,
           "short_forecast": "Mostly Cloudy",
-          "wind": "5 mph SW",
-          "precip_chance_pct": 3
+          "wind": "6 mph S",
+          "precip_chance_pct": 1
         },
         {
           "name": "Sunday Night",
           "start": "2026-12-27",
           "is_daytime": false,
-          "temperature_f": 27,
+          "temperature_f": 26,
           "short_forecast": "Mostly Cloudy",
-          "wind": "3 mph S",
-          "precip_chance_pct": 13
+          "wind": "2 mph SE",
+          "precip_chance_pct": 14
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 37,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "3 to 13 mph NE",
-          "precip_chance_pct": 55
+          "short_forecast": "Chance Rain And Snow",
+          "wind": "3 to 15 mph NE",
+          "precip_chance_pct": 68
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
-          "temperature_f": 30,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "14 to 17 mph NE",
-          "precip_chance_pct": 74
+          "temperature_f": 29,
+          "short_forecast": "Rain And Snow",
+          "wind": "16 mph NE",
+          "precip_chance_pct": 80
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 34,
+          "temperature_f": 32,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "13 to 16 mph NW",
+          "wind": "12 to 15 mph NW",
           "precip_chance_pct": 72
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 21,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "13 mph NW",
-          "precip_chance_pct": 52
+          "temperature_f": 18,
+          "short_forecast": "Chance Light Snow",
+          "wind": "7 to 12 mph W",
+          "precip_chance_pct": 26
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 26,
-          "short_forecast": "Chance Light Snow",
-          "wind": "10 mph NW",
-          "precip_chance_pct": 26
+          "temperature_f": 24,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "6 to 9 mph W",
+          "precip_chance_pct": 19
         }
       ]
     },
@@ -549,91 +549,91 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 58,190",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T05:55:00+00:00",
+        "observed_at": "2026-12-24T06:35:00+00:00",
         "temperature_c": -1,
         "temperature_f": 30.2,
-        "condition": "Light Freezing Rain and Fog/Mist",
+        "condition": "Freezing Rain and Fog/Mist",
         "dew_point_c": -1,
         "dew_point_f": 30.2,
-        "wind_speed_kmh": 12.96,
-        "wind_speed_mph": 8.1,
-        "wind_direction_deg": 110,
+        "wind_speed_kmh": 18.504,
+        "wind_speed_mph": 11.5,
+        "wind_direction_deg": 120,
         "wind_direction": "ESE",
         "pressure_pa": 102709.16,
         "pressure_inhg": 30.33,
         "pressure_hpa": 1027.1,
-        "wind_chill_c": -5.210890200130556,
+        "wind_chill_c": -6.249647469851666,
         "heat_index_c": null,
-        "feels_like_c": -5.210890200130556,
-        "feels_like_f": 22.6,
+        "feels_like_c": -6.249647469851666,
+        "feels_like_f": 20.8,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 2.9,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
-      "today_high_f": 48,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_high_f": 49,
+      "today_short_forecast": "Patchy Fog then Light Rain",
       "tonight_low_f": 25,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Freezing Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 25,
-          "short_forecast": "Areas Of Fog",
-          "wind": "7 to 10 mph SE",
-          "precip_chance_pct": 46
+          "short_forecast": "Freezing Rain Likely",
+          "wind": "10 mph SE",
+          "precip_chance_pct": 59
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
-          "temperature_f": 48,
-          "short_forecast": "Areas Of Fog then Light Rain",
+          "temperature_f": 49,
+          "short_forecast": "Patchy Fog then Light Rain",
           "wind": "12 to 22 mph SE",
-          "precip_chance_pct": 96
+          "precip_chance_pct": 95
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 32,
-          "short_forecast": "Rain",
-          "wind": "18 to 23 mph S",
+          "temperature_f": 30,
+          "short_forecast": "Heavy Rain",
+          "wind": "17 to 22 mph S",
           "precip_chance_pct": 100
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
-          "temperature_f": 42,
-          "short_forecast": "Slight Chance Sleet",
-          "wind": "12 to 15 mph SW",
-          "precip_chance_pct": 98
+          "temperature_f": 43,
+          "short_forecast": "Patchy Fog",
+          "wind": "15 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 25,
+          "temperature_f": 23,
           "short_forecast": "Mostly Cloudy",
-          "wind": "15 mph SW",
-          "precip_chance_pct": 10
+          "wind": "14 mph SW",
+          "precip_chance_pct": 5
         },
         {
           "name": "Saturday",
           "start": "2026-12-26",
           "is_daytime": true,
-          "temperature_f": 34,
+          "temperature_f": 33,
           "short_forecast": "Mostly Cloudy",
-          "wind": "9 to 15 mph SW",
+          "wind": "10 to 15 mph SW",
           "precip_chance_pct": 0
         },
         {
@@ -642,8 +642,8 @@
           "is_daytime": false,
           "temperature_f": 28,
           "short_forecast": "Mostly Cloudy",
-          "wind": "6 to 9 mph SW",
-          "precip_chance_pct": 1
+          "wind": "7 to 10 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
@@ -651,8 +651,8 @@
           "is_daytime": true,
           "temperature_f": 36,
           "short_forecast": "Mostly Cloudy",
-          "wind": "6 mph SW",
-          "precip_chance_pct": 3
+          "wind": "7 mph S",
+          "precip_chance_pct": 1
         },
         {
           "name": "Sunday Night",
@@ -661,52 +661,52 @@
           "temperature_f": 25,
           "short_forecast": "Mostly Cloudy",
           "wind": "3 mph SE",
-          "precip_chance_pct": 13
+          "precip_chance_pct": 14
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "5 to 14 mph NE",
-          "precip_chance_pct": 55
+          "short_forecast": "Chance Rain And Snow",
+          "wind": "5 to 15 mph NE",
+          "precip_chance_pct": 67
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
           "temperature_f": 28,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "14 to 17 mph N",
-          "precip_chance_pct": 74
+          "short_forecast": "Rain And Snow",
+          "wind": "16 mph NE",
+          "precip_chance_pct": 78
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 32,
+          "temperature_f": 31,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "14 to 17 mph NW",
-          "precip_chance_pct": 72
+          "wind": "16 mph NW",
+          "precip_chance_pct": 70
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 19,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "10 to 14 mph NW",
-          "precip_chance_pct": 49
+          "temperature_f": 16,
+          "short_forecast": "Chance Light Snow",
+          "wind": "8 to 13 mph W",
+          "precip_chance_pct": 25
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 24,
-          "short_forecast": "Chance Light Snow",
-          "wind": "12 mph NW",
-          "precip_chance_pct": 25
+          "temperature_f": 23,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "10 mph W",
+          "precip_chance_pct": 18
         }
       ]
     },
@@ -716,28 +716,28 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 28,194",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "ESCM1 — Estcourt Station 4ESE MAWS (HADS network)",
         "station_id": "ESCM1",
-        "observed_at": "2026-12-24T05:07:00+00:00",
-        "temperature_c": -2.5,
-        "temperature_f": 27.5,
+        "observed_at": "2026-12-24T06:07:00+00:00",
+        "temperature_c": -1.5,
+        "temperature_f": 29.3,
         "condition": "",
-        "dew_point_c": -3.94,
-        "dew_point_f": 24.9,
-        "wind_speed_kmh": 0.324,
-        "wind_speed_mph": 0.2,
-        "wind_direction_deg": 71,
-        "wind_direction": "ENE",
+        "dew_point_c": -2.78,
+        "dew_point_f": 27.0,
+        "wind_speed_kmh": 1.296,
+        "wind_speed_mph": 0.8,
+        "wind_direction_deg": 89,
+        "wind_direction": "E",
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
         "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -2.5,
-        "feels_like_f": 27.5,
-        "humidity_pct": 89.829991815724,
+        "feels_like_c": -1.5,
+        "feels_like_f": 29.3,
+        "humidity_pct": 90.984465813041,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/ESCM1/observations/latest",
         "station_distance_mi": null,
@@ -745,55 +745,55 @@
         "temperature_reported": true
       },
       "today_high_f": 51,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_short_forecast": "Light Rain",
       "tonight_low_f": 25,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Freezing Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 25,
-          "short_forecast": "Areas Of Fog",
+          "short_forecast": "Freezing Rain Likely",
           "wind": "2 to 6 mph SE",
-          "precip_chance_pct": 47
+          "precip_chance_pct": 58
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 51,
-          "short_forecast": "Areas Of Fog then Light Rain",
+          "short_forecast": "Light Rain",
           "wind": "7 to 16 mph SE",
-          "precip_chance_pct": 94
+          "precip_chance_pct": 93
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 32,
-          "short_forecast": "Rain",
-          "wind": "9 to 14 mph S",
-          "precip_chance_pct": 100
+          "temperature_f": 31,
+          "short_forecast": "Heavy Rain",
+          "wind": "8 to 14 mph S",
+          "precip_chance_pct": 97
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
           "temperature_f": 38,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "7 to 10 mph SW",
-          "precip_chance_pct": 76
+          "short_forecast": "Slight Chance Sleet",
+          "wind": "10 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 22,
+          "temperature_f": 19,
           "short_forecast": "Mostly Cloudy",
           "wind": "8 to 12 mph SW",
-          "precip_chance_pct": 6
+          "precip_chance_pct": 3
         },
         {
           "name": "Saturday",
@@ -811,25 +811,25 @@
           "temperature_f": 27,
           "short_forecast": "Mostly Cloudy",
           "wind": "6 mph SW",
-          "precip_chance_pct": 1
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
           "start": "2026-12-27",
           "is_daytime": true,
-          "temperature_f": 36,
+          "temperature_f": 37,
           "short_forecast": "Mostly Cloudy",
-          "wind": "3 mph SW",
-          "precip_chance_pct": 3
+          "wind": "0 to 5 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
           "start": "2026-12-27",
           "is_daytime": false,
-          "temperature_f": 23,
+          "temperature_f": 22,
           "short_forecast": "Mostly Cloudy",
           "wind": "0 mph",
-          "precip_chance_pct": 9
+          "precip_chance_pct": 14
         },
         {
           "name": "Monday",
@@ -837,44 +837,44 @@
           "is_daytime": true,
           "temperature_f": 36,
           "short_forecast": "Chance Light Snow",
-          "wind": "0 to 7 mph NE",
-          "precip_chance_pct": 51
+          "wind": "0 to 8 mph NE",
+          "precip_chance_pct": 66
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
-          "temperature_f": 24,
-          "short_forecast": "Light Snow Likely",
-          "wind": "6 to 9 mph N",
-          "precip_chance_pct": 73
+          "temperature_f": 23,
+          "short_forecast": "Rain And Snow",
+          "wind": "9 mph N",
+          "precip_chance_pct": 76
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 32,
+          "temperature_f": 30,
           "short_forecast": "Rain And Snow Likely",
           "wind": "10 mph NW",
-          "precip_chance_pct": 71
+          "precip_chance_pct": 68
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 15,
+          "temperature_f": 11,
           "short_forecast": "Chance Light Snow",
-          "wind": "7 mph NW",
-          "precip_chance_pct": 52
+          "wind": "3 to 7 mph W",
+          "precip_chance_pct": 25
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 25,
-          "short_forecast": "Chance Light Snow",
-          "wind": "5 to 8 mph W",
-          "precip_chance_pct": 33
+          "temperature_f": 23,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "6 mph W",
+          "precip_chance_pct": 21
         }
       ]
     },
@@ -884,102 +884,102 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 26,153",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "K40B — Clayton Lake TG (NonFedAWOS)",
         "station_id": "K40B",
-        "observed_at": "2026-12-24T05:20:00+00:00",
-        "temperature_c": 1,
-        "temperature_f": 33.8,
+        "observed_at": "2026-12-24T06:20:00+00:00",
+        "temperature_c": 2,
+        "temperature_f": 35.6,
         "condition": "",
         "dew_point_c": null,
         "dew_point_f": null,
-        "wind_speed_kmh": 0,
-        "wind_speed_mph": 0.0,
-        "wind_direction_deg": 0,
-        "wind_direction": "N",
+        "wind_speed_kmh": 7.56,
+        "wind_speed_mph": 4.7,
+        "wind_direction_deg": null,
+        "wind_direction": null,
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
-        "wind_chill_c": null,
+        "wind_chill_c": -0.2398976113188889,
         "heat_index_c": null,
-        "feels_like_c": 1,
-        "feels_like_f": 33.8,
+        "feels_like_c": -0.2398976113188889,
+        "feels_like_f": 31.6,
         "humidity_pct": null,
-        "raw_metar": "K40B 240520Z AUTO 00000KT 01/ RMK AO1 SLPNO T0014 400181081 P0001",
+        "raw_metar": "K40B 240620Z AUTO VRB04G12KT 02/ RMK AO1 SLPNO T0019 10020 20011 P0003 60007",
         "source": "NWS api.weather.gov/stations/K40B/observations/latest",
         "station_distance_mi": 0.7,
         "note": "Pinned station K40B always (Owen Dec 13, 2026), no fallback substitute; dual-source NWS + ECCC. Official forecast: https://forecast.weather.gov/MapClick.php?lat=46.6208&lon=-69.5215",
         "temperature_reported": true
       },
-      "today_high_f": 51,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_high_f": 52,
+      "today_short_forecast": "Light Rain",
       "tonight_low_f": 30,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Chance Light Rain",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 30,
-          "short_forecast": "Areas Of Fog",
-          "wind": "6 to 12 mph SE",
-          "precip_chance_pct": 50
+          "short_forecast": "Chance Light Rain",
+          "wind": "7 to 12 mph SE",
+          "precip_chance_pct": 30
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
-          "temperature_f": 51,
-          "short_forecast": "Areas Of Fog then Light Rain",
+          "temperature_f": 52,
+          "short_forecast": "Light Rain",
           "wind": "13 to 29 mph SE",
-          "precip_chance_pct": 98
+          "precip_chance_pct": 94
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 30,
-          "short_forecast": "Rain",
+          "temperature_f": 28,
+          "short_forecast": "Heavy Rain",
           "wind": "12 to 26 mph S",
-          "precip_chance_pct": 100
+          "precip_chance_pct": 99
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
           "temperature_f": 35,
-          "short_forecast": "Sleet",
-          "wind": "9 to 17 mph W",
-          "precip_chance_pct": 93
+          "short_forecast": "Areas Of Fog",
+          "wind": "10 to 18 mph W",
+          "precip_chance_pct": 97
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 22,
+          "temperature_f": 21,
           "short_forecast": "Mostly Cloudy",
           "wind": "17 mph SW",
-          "precip_chance_pct": 5
+          "precip_chance_pct": 2
         },
         {
           "name": "Saturday",
           "start": "2026-12-26",
           "is_daytime": true,
-          "temperature_f": 34,
+          "temperature_f": 35,
           "short_forecast": "Mostly Cloudy",
-          "wind": "8 to 16 mph SW",
+          "wind": "10 to 15 mph SW",
           "precip_chance_pct": 0
         },
         {
           "name": "Saturday Night",
           "start": "2026-12-26",
           "is_daytime": false,
-          "temperature_f": 29,
+          "temperature_f": 28,
           "short_forecast": "Mostly Cloudy",
-          "wind": "2 to 8 mph SW",
-          "precip_chance_pct": 3
+          "wind": "3 to 9 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
@@ -987,32 +987,32 @@
           "is_daytime": true,
           "temperature_f": 37,
           "short_forecast": "Mostly Cloudy",
-          "wind": "0 to 5 mph W",
-          "precip_chance_pct": 3
+          "wind": "0 to 5 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
           "start": "2026-12-27",
           "is_daytime": false,
-          "temperature_f": 26,
+          "temperature_f": 25,
           "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
           "wind": "0 mph",
-          "precip_chance_pct": 15
+          "precip_chance_pct": 23
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Chance Light Snow",
-          "wind": "0 to 17 mph NE",
-          "precip_chance_pct": 61
+          "short_forecast": "Rain And Snow Likely",
+          "wind": "0 to 20 mph NE",
+          "precip_chance_pct": 67
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
-          "temperature_f": 25,
+          "temperature_f": 24,
           "short_forecast": "Rain And Snow",
           "wind": "14 to 20 mph N",
           "precip_chance_pct": 75
@@ -1021,28 +1021,28 @@
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 31,
+          "temperature_f": 30,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "15 to 20 mph NW",
-          "precip_chance_pct": 70
+          "wind": "15 to 18 mph NW",
+          "precip_chance_pct": 61
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 17,
-          "short_forecast": "Chance Light Snow",
-          "wind": "8 to 16 mph NW",
-          "precip_chance_pct": 42
+          "temperature_f": 12,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "5 to 13 mph W",
+          "precip_chance_pct": 18
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 25,
-          "short_forecast": "Chance Light Snow",
-          "wind": "12 mph W",
-          "precip_chance_pct": 25
+          "temperature_f": 24,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "5 to 9 mph W",
+          "precip_chance_pct": 19
         }
       ]
     },
@@ -1052,27 +1052,27 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 50,189",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T05:55:00+00:00",
+        "observed_at": "2026-12-24T06:35:00+00:00",
         "temperature_c": -1,
         "temperature_f": 30.2,
-        "condition": "Light Freezing Rain and Fog/Mist",
+        "condition": "Freezing Rain and Fog/Mist",
         "dew_point_c": -1,
         "dew_point_f": 30.2,
-        "wind_speed_kmh": 12.96,
-        "wind_speed_mph": 8.1,
-        "wind_direction_deg": 110,
+        "wind_speed_kmh": 18.504,
+        "wind_speed_mph": 11.5,
+        "wind_direction_deg": 120,
         "wind_direction": "ESE",
         "pressure_pa": 102709.16,
         "pressure_inhg": 30.33,
         "pressure_hpa": 1027.1,
-        "wind_chill_c": -5.210890200130556,
+        "wind_chill_c": -6.249647469851666,
         "heat_index_c": null,
-        "feels_like_c": -5.210890200130556,
-        "feels_like_f": 22.6,
+        "feels_like_c": -6.249647469851666,
+        "feels_like_f": 20.8,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
@@ -1080,55 +1080,55 @@
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
       "today_high_f": 50,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_short_forecast": "Patchy Fog then Light Rain",
       "tonight_low_f": 28,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Freezing Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 28,
-          "short_forecast": "Areas Of Fog",
+          "short_forecast": "Freezing Rain Likely",
           "wind": "5 to 8 mph SE",
-          "precip_chance_pct": 48
+          "precip_chance_pct": 59
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 50,
-          "short_forecast": "Areas Of Fog then Light Rain",
+          "short_forecast": "Patchy Fog then Light Rain",
           "wind": "9 to 21 mph SE",
-          "precip_chance_pct": 96
+          "precip_chance_pct": 94
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 33,
-          "short_forecast": "Rain",
-          "wind": "15 to 20 mph S",
+          "temperature_f": 32,
+          "short_forecast": "Heavy Rain",
+          "wind": "14 to 20 mph S",
           "precip_chance_pct": 100
         },
         {
           "name": "Christmas Day",
           "start": "2026-12-25",
           "is_daytime": true,
-          "temperature_f": 42,
-          "short_forecast": "Rain And Snow",
-          "wind": "13 mph SW",
-          "precip_chance_pct": 96
+          "temperature_f": 43,
+          "short_forecast": "Patchy Fog",
+          "wind": "14 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 26,
+          "temperature_f": 24,
           "short_forecast": "Mostly Cloudy",
-          "wind": "14 mph SW",
-          "precip_chance_pct": 10
+          "wind": "13 mph SW",
+          "precip_chance_pct": 4
         },
         {
           "name": "Saturday",
@@ -1136,26 +1136,26 @@
           "is_daytime": true,
           "temperature_f": 35,
           "short_forecast": "Mostly Cloudy",
-          "wind": "8 to 15 mph SW",
+          "wind": "9 to 14 mph SW",
           "precip_chance_pct": 0
         },
         {
           "name": "Saturday Night",
           "start": "2026-12-26",
           "is_daytime": false,
-          "temperature_f": 30,
+          "temperature_f": 29,
           "short_forecast": "Mostly Cloudy",
-          "wind": "7 mph SW",
-          "precip_chance_pct": 1
+          "wind": "5 to 9 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
           "start": "2026-12-27",
           "is_daytime": true,
-          "temperature_f": 37,
+          "temperature_f": 38,
           "short_forecast": "Mostly Cloudy",
-          "wind": "5 mph SW",
-          "precip_chance_pct": 2
+          "wind": "3 to 7 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
@@ -1163,53 +1163,53 @@
           "is_daytime": false,
           "temperature_f": 26,
           "short_forecast": "Mostly Cloudy",
-          "wind": "2 mph S",
-          "precip_chance_pct": 12
+          "wind": "2 mph SE",
+          "precip_chance_pct": 14
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 37,
-          "short_forecast": "Chance Light Snow",
-          "wind": "1 to 13 mph NE",
-          "precip_chance_pct": 55
+          "short_forecast": "Rain And Snow Likely",
+          "wind": "2 to 14 mph NE",
+          "precip_chance_pct": 67
         },
         {
           "name": "Monday Night",
           "start": "2026-12-28",
           "is_daytime": false,
-          "temperature_f": 29,
-          "short_forecast": "Rain And Snow Likely",
-          "wind": "12 to 15 mph N",
-          "precip_chance_pct": 73
+          "temperature_f": 28,
+          "short_forecast": "Rain And Snow",
+          "wind": "14 mph NE",
+          "precip_chance_pct": 77
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 33,
+          "temperature_f": 32,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "15 mph NW",
-          "precip_chance_pct": 70
+          "wind": "13 to 16 mph NW",
+          "precip_chance_pct": 68
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 20,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "12 mph NW",
-          "precip_chance_pct": 49
+          "temperature_f": 16,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "7 to 12 mph W",
+          "precip_chance_pct": 23
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 26,
-          "short_forecast": "Chance Light Snow",
-          "wind": "12 mph NW",
-          "precip_chance_pct": 26
+          "temperature_f": 24,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "6 to 10 mph W",
+          "precip_chance_pct": 18
         }
       ]
     },
@@ -1219,27 +1219,27 @@
       "country": "USA",
       "source": "NWS api.weather.gov",
       "forecast_source": "NWS gridpoint CAR 37,178",
-      "forecast_updated": "2026-12-24T02:33:24+00:00",
+      "forecast_updated": "2026-12-24T06:43:42+00:00",
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-24T05:55:00+00:00",
+        "observed_at": "2026-12-24T06:35:00+00:00",
         "temperature_c": -1,
         "temperature_f": 30.2,
-        "condition": "Light Freezing Rain and Fog/Mist",
+        "condition": "Freezing Rain and Fog/Mist",
         "dew_point_c": -1,
         "dew_point_f": 30.2,
-        "wind_speed_kmh": 12.96,
-        "wind_speed_mph": 8.1,
-        "wind_direction_deg": 110,
+        "wind_speed_kmh": 18.504,
+        "wind_speed_mph": 11.5,
+        "wind_direction_deg": 120,
         "wind_direction": "ESE",
         "pressure_pa": 102709.16,
         "pressure_inhg": 30.33,
         "pressure_hpa": 1027.1,
-        "wind_chill_c": -5.210890200130556,
+        "wind_chill_c": -6.249647469851666,
         "heat_index_c": null,
-        "feels_like_c": -5.210890200130556,
-        "feels_like_f": 22.6,
+        "feels_like_c": -6.249647469851666,
+        "feels_like_f": 20.8,
         "humidity_pct": 100,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
@@ -1247,36 +1247,36 @@
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
       },
       "today_high_f": 52,
-      "today_short_forecast": "Areas Of Fog then Light Rain",
+      "today_short_forecast": "Light Rain",
       "tonight_low_f": 29,
-      "tonight_short_forecast": "Areas Of Fog",
-      "today_high_low_note": "Checked 2026-12-24 1:19 AM EST; NWS forecast periods start at Overnight.",
+      "tonight_short_forecast": "Light Rain Likely",
+      "today_high_low_note": "Checked 2026-12-24 2:06 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
           "start": "2026-12-24",
           "is_daytime": false,
           "temperature_f": 29,
-          "short_forecast": "Areas Of Fog",
+          "short_forecast": "Light Rain Likely",
           "wind": "6 mph SE",
-          "precip_chance_pct": 47
+          "precip_chance_pct": 56
         },
         {
           "name": "Thursday",
           "start": "2026-12-24",
           "is_daytime": true,
           "temperature_f": 52,
-          "short_forecast": "Areas Of Fog then Light Rain",
+          "short_forecast": "Light Rain",
           "wind": "8 to 20 mph SE",
-          "precip_chance_pct": 96
+          "precip_chance_pct": 95
         },
         {
           "name": "Thursday Night",
           "start": "2026-12-24",
           "is_daytime": false,
-          "temperature_f": 32,
-          "short_forecast": "Rain",
-          "wind": "10 to 18 mph S",
+          "temperature_f": 31,
+          "short_forecast": "Heavy Rain",
+          "wind": "9 to 18 mph S",
           "precip_chance_pct": 100
         },
         {
@@ -1284,26 +1284,26 @@
           "start": "2026-12-25",
           "is_daytime": true,
           "temperature_f": 39,
-          "short_forecast": "Rain And Snow",
-          "wind": "9 to 13 mph SW",
-          "precip_chance_pct": 92
+          "short_forecast": "Sleet",
+          "wind": "9 to 14 mph SW",
+          "precip_chance_pct": 100
         },
         {
           "name": "Friday Night",
           "start": "2026-12-25",
           "is_daytime": false,
-          "temperature_f": 24,
+          "temperature_f": 23,
           "short_forecast": "Mostly Cloudy",
           "wind": "13 mph SW",
-          "precip_chance_pct": 8
+          "precip_chance_pct": 3
         },
         {
           "name": "Saturday",
           "start": "2026-12-26",
           "is_daytime": true,
-          "temperature_f": 35,
+          "temperature_f": 36,
           "short_forecast": "Mostly Cloudy",
-          "wind": "8 to 14 mph SW",
+          "wind": "9 to 14 mph SW",
           "precip_chance_pct": 0
         },
         {
@@ -1313,34 +1313,34 @@
           "temperature_f": 30,
           "short_forecast": "Mostly Cloudy",
           "wind": "5 to 8 mph SW",
-          "precip_chance_pct": 2
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday",
           "start": "2026-12-27",
           "is_daytime": true,
-          "temperature_f": 38,
+          "temperature_f": 39,
           "short_forecast": "Mostly Cloudy",
-          "wind": "5 mph SW",
-          "precip_chance_pct": 2
+          "wind": "2 to 6 mph SW",
+          "precip_chance_pct": 0
         },
         {
           "name": "Sunday Night",
           "start": "2026-12-27",
           "is_daytime": false,
-          "temperature_f": 25,
-          "short_forecast": "Mostly Cloudy",
-          "wind": "1 mph SE",
-          "precip_chance_pct": 12
+          "temperature_f": 26,
+          "short_forecast": "Mostly Cloudy then Slight Chance Light Snow",
+          "wind": "2 mph SE",
+          "precip_chance_pct": 17
         },
         {
           "name": "Monday",
           "start": "2026-12-28",
           "is_daytime": true,
           "temperature_f": 37,
-          "short_forecast": "Chance Light Snow",
-          "wind": "2 to 10 mph NE",
-          "precip_chance_pct": 58
+          "short_forecast": "Rain And Snow Likely",
+          "wind": "2 to 13 mph NE",
+          "precip_chance_pct": 67
         },
         {
           "name": "Monday Night",
@@ -1348,35 +1348,35 @@
           "is_daytime": false,
           "temperature_f": 27,
           "short_forecast": "Rain And Snow",
-          "wind": "10 to 14 mph N",
-          "precip_chance_pct": 75
+          "wind": "13 mph N",
+          "precip_chance_pct": 76
         },
         {
           "name": "Tuesday",
           "start": "2026-12-29",
           "is_daytime": true,
-          "temperature_f": 33,
+          "temperature_f": 32,
           "short_forecast": "Rain And Snow Likely",
-          "wind": "15 mph NW",
-          "precip_chance_pct": 72
+          "wind": "14 mph NW",
+          "precip_chance_pct": 66
         },
         {
           "name": "Tuesday Night",
           "start": "2026-12-29",
           "is_daytime": false,
-          "temperature_f": 18,
-          "short_forecast": "Chance Rain And Snow",
-          "wind": "8 to 12 mph NW",
-          "precip_chance_pct": 46
+          "temperature_f": 13,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "6 to 10 mph W",
+          "precip_chance_pct": 21
         },
         {
           "name": "Wednesday",
           "start": "2026-12-30",
           "is_daytime": true,
-          "temperature_f": 27,
-          "short_forecast": "Chance Light Snow",
-          "wind": "10 mph W",
-          "precip_chance_pct": 26
+          "temperature_f": 25,
+          "short_forecast": "Slight Chance Light Snow",
+          "wind": "8 mph W",
+          "precip_chance_pct": 20
         }
       ]
     },
@@ -1386,26 +1386,26 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Moncton",
-      "observed_at": "2026-12-24T02:15",
-      "observed_at_local": "2026-12-24T02:15 GMT-4",
-      "temperature_c": -1.3,
-      "temperature_f": 29.7,
-      "condition": "Freezing drizzle",
-      "weather_code": 57,
-      "feels_like_c": -5.3,
-      "feels_like_f": 22.5,
-      "dew_point_c": -2.1,
-      "dew_point_f": 28.2,
+      "observed_at": "2026-12-24T03:00",
+      "observed_at_local": "2026-12-24T03:00 GMT-4",
+      "temperature_c": -1.0,
+      "temperature_f": 30.2,
+      "condition": "Light freezing drizzle",
+      "weather_code": 56,
+      "feels_like_c": -5.1,
+      "feels_like_f": 22.8,
+      "dew_point_c": -1.8,
+      "dew_point_f": 28.8,
       "humidity_pct": 94,
-      "wind_speed_kmh": 10.8,
-      "wind_speed_mph": 6.7,
-      "wind_gust_kmh": 18.4,
-      "wind_gust_mph": 11.4,
-      "wind_direction_deg": 108,
+      "wind_speed_kmh": 11.5,
+      "wind_speed_mph": 7.1,
+      "wind_gust_kmh": 18.7,
+      "wind_gust_mph": 11.6,
+      "wind_direction_deg": 110,
       "wind_direction": "ESE",
-      "pressure_hpa": 1027.8,
-      "pressure_inhg": 30.35,
-      "precipitation_mm": 0.3,
+      "pressure_hpa": 1026.7,
+      "pressure_inhg": 30.32,
+      "precipitation_mm": 0.1,
       "today": "2026-12-24",
       "today_high_c": 8.1,
       "today_high_f": 46.6,
@@ -1420,7 +1420,7 @@
           "high_f": 46.6,
           "low_c": -2.9,
           "low_f": 26.8,
-          "precip_mm": 19.15,
+          "precip_mm": 16.42,
           "precip_prob_max_pct": 92,
           "weather_code": 63
         },
@@ -1492,31 +1492,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/New_York",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": -1.7,
-      "temperature_f": 28.9,
-      "condition": "Light freezing drizzle",
-      "weather_code": 56,
-      "feels_like_c": -5.9,
-      "feels_like_f": 21.4,
-      "dew_point_c": -3.0,
-      "dew_point_f": 26.6,
-      "humidity_pct": 91,
-      "wind_speed_kmh": 11.2,
-      "wind_speed_mph": 7.0,
-      "wind_gust_kmh": 15.8,
-      "wind_gust_mph": 9.8,
-      "wind_direction_deg": 104,
-      "wind_direction": "ESE",
-      "pressure_hpa": 1027.9,
-      "pressure_inhg": 30.35,
-      "precipitation_mm": 0.1,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": -1.4,
+      "temperature_f": 29.5,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "feels_like_c": -5.3,
+      "feels_like_f": 22.5,
+      "dew_point_c": -2.8,
+      "dew_point_f": 27.0,
+      "humidity_pct": 90,
+      "wind_speed_kmh": 9.3,
+      "wind_speed_mph": 5.8,
+      "wind_gust_kmh": 15.1,
+      "wind_gust_mph": 9.4,
+      "wind_direction_deg": 95,
+      "wind_direction": "E",
+      "pressure_hpa": 1026.8,
+      "pressure_inhg": 30.32,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 8.0,
       "today_high_f": 46.4,
-      "today_low_c": -2.5,
-      "today_low_f": 27.5,
+      "today_low_c": -2.4,
+      "today_low_f": 27.7,
       "sunrise": "2026-12-24T07:18",
       "sunset": "2026-12-24T15:47",
       "daily": [
@@ -1524,11 +1524,11 @@
           "date": "2026-12-24",
           "high_c": 8.0,
           "high_f": 46.4,
-          "low_c": -2.5,
-          "low_f": 27.5,
-          "precip_mm": 12.7,
+          "low_c": -2.4,
+          "low_f": 27.7,
+          "precip_mm": 12.62,
           "precip_prob_max_pct": 91,
-          "weather_code": 63
+          "weather_code": 61
         },
         {
           "date": "2026-12-25",
@@ -1598,31 +1598,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/New_York",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": -0.3,
-      "temperature_f": 31.5,
-      "condition": "Light freezing drizzle",
-      "weather_code": 56,
-      "feels_like_c": -4.4,
-      "feels_like_f": 24.1,
-      "dew_point_c": -1.2,
-      "dew_point_f": 29.8,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": -0.2,
+      "temperature_f": 31.6,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "feels_like_c": -4.2,
+      "feels_like_f": 24.4,
+      "dew_point_c": -1.1,
+      "dew_point_f": 30.0,
       "humidity_pct": 94,
-      "wind_speed_kmh": 12.5,
-      "wind_speed_mph": 7.8,
-      "wind_gust_kmh": 15.1,
-      "wind_gust_mph": 9.4,
-      "wind_direction_deg": 90,
+      "wind_speed_kmh": 11.8,
+      "wind_speed_mph": 7.3,
+      "wind_gust_kmh": 14.0,
+      "wind_gust_mph": 8.7,
+      "wind_direction_deg": 81,
       "wind_direction": "E",
-      "pressure_hpa": 1027.4,
-      "pressure_inhg": 30.34,
-      "precipitation_mm": 0.1,
+      "pressure_hpa": 1026.3,
+      "pressure_inhg": 30.31,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 8.4,
       "today_high_f": 47.1,
-      "today_low_c": -1.1,
-      "today_low_f": 30.0,
+      "today_low_c": -1.2,
+      "today_low_f": 29.8,
       "sunrise": "2026-12-24T07:19",
       "sunset": "2026-12-24T15:47",
       "daily": [
@@ -1630,11 +1630,11 @@
           "date": "2026-12-24",
           "high_c": 8.4,
           "high_f": 47.1,
-          "low_c": -1.1,
-          "low_f": 30.0,
-          "precip_mm": 18.17,
+          "low_c": -1.2,
+          "low_f": 29.8,
+          "precip_mm": 16.42,
           "precip_prob_max_pct": 92,
-          "weather_code": 63
+          "weather_code": 61
         },
         {
           "date": "2026-12-25",
@@ -1704,26 +1704,26 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/New_York",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": -1.4,
-      "temperature_f": 29.5,
-      "condition": "Light freezing drizzle",
-      "weather_code": 56,
-      "feels_like_c": -5.2,
-      "feels_like_f": 22.6,
-      "dew_point_c": -3.6,
-      "dew_point_f": 25.5,
-      "humidity_pct": 85,
-      "wind_speed_kmh": 8.3,
-      "wind_speed_mph": 5.2,
-      "wind_gust_kmh": 13.0,
-      "wind_gust_mph": 8.1,
-      "wind_direction_deg": 113,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": -1.0,
+      "temperature_f": 30.2,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "feels_like_c": -4.6,
+      "feels_like_f": 23.7,
+      "dew_point_c": -3.3,
+      "dew_point_f": 26.1,
+      "humidity_pct": 84,
+      "wind_speed_kmh": 7.2,
+      "wind_speed_mph": 4.5,
+      "wind_gust_kmh": 14.4,
+      "wind_gust_mph": 8.9,
+      "wind_direction_deg": 111,
       "wind_direction": "ESE",
-      "pressure_hpa": 1028.0,
-      "pressure_inhg": 30.36,
-      "precipitation_mm": 0.1,
+      "pressure_hpa": 1026.8,
+      "pressure_inhg": 30.32,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 8.3,
       "today_high_f": 46.9,
@@ -1738,7 +1738,7 @@
           "high_f": 46.9,
           "low_c": -2.1,
           "low_f": 28.2,
-          "precip_mm": 12.1,
+          "precip_mm": 12.32,
           "precip_prob_max_pct": 91,
           "weather_code": 61
         },
@@ -1810,25 +1810,25 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Moncton",
-      "observed_at": "2026-12-24T02:15",
-      "observed_at_local": "2026-12-24T02:15 GMT-4",
-      "temperature_c": -2.0,
-      "temperature_f": 28.4,
+      "observed_at": "2026-12-24T03:00",
+      "observed_at_local": "2026-12-24T03:00 GMT-4",
+      "temperature_c": -1.8,
+      "temperature_f": 28.8,
       "condition": "Overcast",
       "weather_code": 3,
-      "feels_like_c": -5.3,
-      "feels_like_f": 22.5,
-      "dew_point_c": -3.9,
-      "dew_point_f": 25.0,
-      "humidity_pct": 87,
-      "wind_speed_kmh": 3.8,
-      "wind_speed_mph": 2.4,
-      "wind_gust_kmh": 8.3,
-      "wind_gust_mph": 5.2,
-      "wind_direction_deg": 337,
-      "wind_direction": "NNW",
-      "pressure_hpa": 1027.1,
-      "pressure_inhg": 30.33,
+      "feels_like_c": -5.2,
+      "feels_like_f": 22.6,
+      "dew_point_c": -4.0,
+      "dew_point_f": 24.8,
+      "humidity_pct": 85,
+      "wind_speed_kmh": 4.7,
+      "wind_speed_mph": 2.9,
+      "wind_gust_kmh": 10.4,
+      "wind_gust_mph": 6.5,
+      "wind_direction_deg": 14,
+      "wind_direction": "NNE",
+      "pressure_hpa": 1026.0,
+      "pressure_inhg": 30.3,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 7.7,
@@ -1844,7 +1844,7 @@
           "high_f": 45.9,
           "low_c": -2.9,
           "low_f": 26.8,
-          "precip_mm": 19.33,
+          "precip_mm": 20.9,
           "precip_prob_max_pct": 94,
           "weather_code": 63
         },
@@ -1916,26 +1916,26 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Moncton",
-      "observed_at": "2026-12-24T02:15",
-      "observed_at_local": "2026-12-24T02:15 GMT-4",
-      "temperature_c": -1.2,
-      "temperature_f": 29.8,
-      "condition": "Freezing drizzle",
-      "weather_code": 57,
-      "feels_like_c": -5.1,
-      "feels_like_f": 22.8,
-      "dew_point_c": -3.6,
-      "dew_point_f": 25.5,
-      "humidity_pct": 84,
-      "wind_speed_kmh": 8.8,
-      "wind_speed_mph": 5.5,
-      "wind_gust_kmh": 13.0,
-      "wind_gust_mph": 8.1,
-      "wind_direction_deg": 99,
-      "wind_direction": "E",
-      "pressure_hpa": 1029.0,
-      "pressure_inhg": 30.39,
-      "precipitation_mm": 0.2,
+      "observed_at": "2026-12-24T03:00",
+      "observed_at_local": "2026-12-24T03:00 GMT-4",
+      "temperature_c": -0.6,
+      "temperature_f": 30.9,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "feels_like_c": -4.6,
+      "feels_like_f": 23.7,
+      "dew_point_c": -2.7,
+      "dew_point_f": 27.1,
+      "humidity_pct": 86,
+      "wind_speed_kmh": 10.1,
+      "wind_speed_mph": 6.3,
+      "wind_gust_kmh": 14.4,
+      "wind_gust_mph": 8.9,
+      "wind_direction_deg": 104,
+      "wind_direction": "ESE",
+      "pressure_hpa": 1027.8,
+      "pressure_inhg": 30.35,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 7.5,
       "today_high_f": 45.5,
@@ -1950,7 +1950,7 @@
           "high_f": 45.5,
           "low_c": -2.5,
           "low_f": 27.5,
-          "precip_mm": 9.23,
+          "precip_mm": 7.88,
           "precip_prob_max_pct": 98,
           "weather_code": 61
         },
@@ -2022,26 +2022,26 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Moncton",
-      "observed_at": "2026-12-24T02:15",
-      "observed_at_local": "2026-12-24T02:15 GMT-4",
-      "temperature_c": 0.9,
-      "temperature_f": 33.6,
-      "condition": "Light drizzle",
-      "weather_code": 51,
-      "feels_like_c": -3.3,
-      "feels_like_f": 26.1,
-      "dew_point_c": -0.2,
-      "dew_point_f": 31.6,
-      "humidity_pct": 92,
-      "wind_speed_kmh": 14.1,
-      "wind_speed_mph": 8.8,
-      "wind_gust_kmh": 20.9,
-      "wind_gust_mph": 13.0,
-      "wind_direction_deg": 141,
+      "observed_at": "2026-12-24T03:00",
+      "observed_at_local": "2026-12-24T03:00 GMT-4",
+      "temperature_c": 1.2,
+      "temperature_f": 34.2,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "feels_like_c": -3.2,
+      "feels_like_f": 26.2,
+      "dew_point_c": -0.1,
+      "dew_point_f": 31.8,
+      "humidity_pct": 91,
+      "wind_speed_kmh": 15.7,
+      "wind_speed_mph": 9.8,
+      "wind_gust_kmh": 23.4,
+      "wind_gust_mph": 14.5,
+      "wind_direction_deg": 140,
       "wind_direction": "SE",
-      "pressure_hpa": 1028.8,
-      "pressure_inhg": 30.38,
-      "precipitation_mm": 0.1,
+      "pressure_hpa": 1027.5,
+      "pressure_inhg": 30.34,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 8.4,
       "today_high_f": 47.1,
@@ -2056,9 +2056,9 @@
           "high_f": 47.1,
           "low_c": -0.8,
           "low_f": 30.6,
-          "precip_mm": 11.23,
+          "precip_mm": 10.13,
           "precip_prob_max_pct": 94,
-          "weather_code": 63
+          "weather_code": 61
         },
         {
           "date": "2026-12-25",
@@ -2128,31 +2128,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": -2.3,
-      "temperature_f": 27.9,
-      "condition": "Light freezing drizzle",
-      "weather_code": 56,
-      "feels_like_c": -6.2,
-      "feels_like_f": 20.8,
-      "dew_point_c": -4.1,
-      "dew_point_f": 24.6,
-      "humidity_pct": 88,
-      "wind_speed_kmh": 8.0,
-      "wind_speed_mph": 5.0,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": -2.0,
+      "temperature_f": 28.4,
+      "condition": "Overcast",
+      "weather_code": 3,
+      "feels_like_c": -5.8,
+      "feels_like_f": 21.6,
+      "dew_point_c": -3.6,
+      "dew_point_f": 25.5,
+      "humidity_pct": 89,
+      "wind_speed_kmh": 8.3,
+      "wind_speed_mph": 5.2,
       "wind_gust_kmh": 13.0,
       "wind_gust_mph": 8.1,
-      "wind_direction_deg": 81,
-      "wind_direction": "E",
-      "pressure_hpa": 1025.4,
-      "pressure_inhg": 30.28,
-      "precipitation_mm": 0.1,
+      "wind_direction_deg": 73,
+      "wind_direction": "ENE",
+      "pressure_hpa": 1024.4,
+      "pressure_inhg": 30.25,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.8,
       "today_high_f": 49.6,
-      "today_low_c": -3.1,
-      "today_low_f": 26.4,
+      "today_low_c": -3.2,
+      "today_low_f": 26.2,
       "sunrise": "2026-12-24T07:22",
       "sunset": "2026-12-24T15:50",
       "daily": [
@@ -2160,9 +2160,9 @@
           "date": "2026-12-24",
           "high_c": 9.8,
           "high_f": 49.6,
-          "low_c": -3.1,
-          "low_f": 26.4,
-          "precip_mm": 13.55,
+          "low_c": -3.2,
+          "low_f": 26.2,
+          "precip_mm": 17.63,
           "precip_prob_max_pct": 100,
           "weather_code": 63
         },
@@ -2234,31 +2234,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": 1.3,
-      "temperature_f": 34.3,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": 0.5,
+      "temperature_f": 32.9,
       "condition": "Overcast",
       "weather_code": 3,
-      "feels_like_c": -3.1,
-      "feels_like_f": 26.4,
-      "dew_point_c": 0.1,
-      "dew_point_f": 32.2,
-      "humidity_pct": 92,
+      "feels_like_c": -4.1,
+      "feels_like_f": 24.6,
+      "dew_point_c": -1.2,
+      "dew_point_f": 29.8,
+      "humidity_pct": 88,
       "wind_speed_kmh": 15.8,
       "wind_speed_mph": 9.8,
-      "wind_gust_kmh": 27.4,
-      "wind_gust_mph": 17.0,
-      "wind_direction_deg": 152,
+      "wind_gust_kmh": 28.1,
+      "wind_gust_mph": 17.5,
+      "wind_direction_deg": 154,
       "wind_direction": "SSE",
-      "pressure_hpa": 1024.0,
-      "pressure_inhg": 30.24,
+      "pressure_hpa": 1023.3,
+      "pressure_inhg": 30.22,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.2,
       "today_high_f": 48.6,
-      "today_low_c": -0.0,
-      "today_low_f": 32.0,
+      "today_low_c": -0.3,
+      "today_low_f": 31.5,
       "sunrise": "2026-12-24T07:23",
       "sunset": "2026-12-24T15:55",
       "daily": [
@@ -2266,11 +2266,11 @@
           "date": "2026-12-24",
           "high_c": 9.2,
           "high_f": 48.6,
-          "low_c": -0.0,
-          "low_f": 32.0,
-          "precip_mm": 17.87,
+          "low_c": -0.3,
+          "low_f": 31.5,
+          "precip_mm": 16.85,
           "precip_prob_max_pct": 100,
-          "weather_code": 61
+          "weather_code": 63
         },
         {
           "date": "2026-12-25",
@@ -2310,7 +2310,7 @@
           "low_f": 25.2,
           "precip_mm": 9.4,
           "precip_prob_max_pct": 72,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-29",
@@ -2330,7 +2330,7 @@
           "low_f": 2.3,
           "precip_mm": 0.0,
           "precip_prob_max_pct": 15,
-          "weather_code": 45
+          "weather_code": 3
         }
       ]
     },
@@ -2340,31 +2340,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
       "temperature_c": -0.3,
       "temperature_f": 31.5,
       "condition": "Overcast",
       "weather_code": 3,
-      "feels_like_c": -3.8,
-      "feels_like_f": 25.2,
-      "dew_point_c": -1.8,
-      "dew_point_f": 28.8,
-      "humidity_pct": 90,
-      "wind_speed_kmh": 7.6,
-      "wind_speed_mph": 4.7,
-      "wind_gust_kmh": 13.3,
-      "wind_gust_mph": 8.3,
-      "wind_direction_deg": 82,
+      "feels_like_c": -3.9,
+      "feels_like_f": 25.0,
+      "dew_point_c": -1.9,
+      "dew_point_f": 28.6,
+      "humidity_pct": 89,
+      "wind_speed_kmh": 8.6,
+      "wind_speed_mph": 5.3,
+      "wind_gust_kmh": 15.8,
+      "wind_gust_mph": 9.8,
+      "wind_direction_deg": 85,
       "wind_direction": "E",
-      "pressure_hpa": 1023.6,
-      "pressure_inhg": 30.23,
+      "pressure_hpa": 1022.9,
+      "pressure_inhg": 30.21,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.2,
       "today_high_f": 48.6,
-      "today_low_c": -0.6,
-      "today_low_f": 30.9,
+      "today_low_c": -1.0,
+      "today_low_f": 30.2,
       "sunrise": "2026-12-24T07:24",
       "sunset": "2026-12-24T15:55",
       "daily": [
@@ -2372,9 +2372,9 @@
           "date": "2026-12-24",
           "high_c": 9.2,
           "high_f": 48.6,
-          "low_c": -0.6,
-          "low_f": 30.9,
-          "precip_mm": 18.32,
+          "low_c": -1.0,
+          "low_f": 30.2,
+          "precip_mm": 17.82,
           "precip_prob_max_pct": 100,
           "weather_code": 61
         },
@@ -2416,7 +2416,7 @@
           "low_f": 23.9,
           "precip_mm": 10.1,
           "precip_prob_max_pct": 73,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-29",
@@ -2436,7 +2436,7 @@
           "low_f": 2.5,
           "precip_mm": 0.0,
           "precip_prob_max_pct": 16,
-          "weather_code": 45
+          "weather_code": 3
         }
       ]
     },
@@ -2446,31 +2446,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": 0.2,
-      "temperature_f": 32.4,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": 0.3,
+      "temperature_f": 32.5,
       "condition": "Overcast",
       "weather_code": 3,
       "feels_like_c": -3.4,
       "feels_like_f": 25.9,
-      "dew_point_c": -1.2,
-      "dew_point_f": 29.8,
-      "humidity_pct": 90,
-      "wind_speed_kmh": 9.0,
-      "wind_speed_mph": 5.6,
-      "wind_gust_kmh": 18.4,
-      "wind_gust_mph": 11.4,
-      "wind_direction_deg": 107,
+      "dew_point_c": -1.3,
+      "dew_point_f": 29.7,
+      "humidity_pct": 89,
+      "wind_speed_kmh": 10.1,
+      "wind_speed_mph": 6.3,
+      "wind_gust_kmh": 20.5,
+      "wind_gust_mph": 12.7,
+      "wind_direction_deg": 113,
       "wind_direction": "ESE",
-      "pressure_hpa": 1024.0,
-      "pressure_inhg": 30.24,
+      "pressure_hpa": 1023.3,
+      "pressure_inhg": 30.22,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.7,
       "today_high_f": 49.5,
-      "today_low_c": -0.1,
-      "today_low_f": 31.8,
+      "today_low_c": -0.3,
+      "today_low_f": 31.5,
       "sunrise": "2026-12-24T07:23",
       "sunset": "2026-12-24T15:55",
       "daily": [
@@ -2478,11 +2478,11 @@
           "date": "2026-12-24",
           "high_c": 9.7,
           "high_f": 49.5,
-          "low_c": -0.1,
-          "low_f": 31.8,
-          "precip_mm": 17.2,
+          "low_c": -0.3,
+          "low_f": 31.5,
+          "precip_mm": 18.08,
           "precip_prob_max_pct": 100,
-          "weather_code": 61
+          "weather_code": 63
         },
         {
           "date": "2026-12-25",
@@ -2522,7 +2522,7 @@
           "low_f": 25.3,
           "precip_mm": 9.8,
           "precip_prob_max_pct": 73,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-29",
@@ -2542,7 +2542,7 @@
           "low_f": 4.1,
           "precip_mm": 0.0,
           "precip_prob_max_pct": 16,
-          "weather_code": 45
+          "weather_code": 3
         }
       ]
     },
@@ -2552,31 +2552,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": 1.1,
-      "temperature_f": 34.0,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": 1.0,
+      "temperature_f": 33.8,
       "condition": "Overcast",
       "weather_code": 3,
       "feels_like_c": -2.9,
       "feels_like_f": 26.8,
-      "dew_point_c": 0.4,
-      "dew_point_f": 32.7,
-      "humidity_pct": 95,
-      "wind_speed_kmh": 13.3,
-      "wind_speed_mph": 8.3,
-      "wind_gust_kmh": 24.5,
-      "wind_gust_mph": 15.2,
-      "wind_direction_deg": 110,
+      "dew_point_c": 0.2,
+      "dew_point_f": 32.4,
+      "humidity_pct": 94,
+      "wind_speed_kmh": 12.4,
+      "wind_speed_mph": 7.7,
+      "wind_gust_kmh": 23.8,
+      "wind_gust_mph": 14.8,
+      "wind_direction_deg": 117,
       "wind_direction": "ESE",
-      "pressure_hpa": 1024.4,
-      "pressure_inhg": 30.25,
+      "pressure_hpa": 1023.8,
+      "pressure_inhg": 30.23,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.3,
       "today_high_f": 48.7,
-      "today_low_c": -0.2,
-      "today_low_f": 31.6,
+      "today_low_c": -0.4,
+      "today_low_f": 31.3,
       "sunrise": "2026-12-24T07:23",
       "sunset": "2026-12-24T15:53",
       "daily": [
@@ -2584,9 +2584,9 @@
           "date": "2026-12-24",
           "high_c": 9.3,
           "high_f": 48.7,
-          "low_c": -0.2,
-          "low_f": 31.6,
-          "precip_mm": 15.4,
+          "low_c": -0.4,
+          "low_f": 31.3,
+          "precip_mm": 16.12,
           "precip_prob_max_pct": 100,
           "weather_code": 61
         },
@@ -2628,7 +2628,7 @@
           "low_f": 25.9,
           "precip_mm": 8.0,
           "precip_prob_max_pct": 72,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-29",
@@ -2648,7 +2648,7 @@
           "low_f": 2.1,
           "precip_mm": 0.0,
           "precip_prob_max_pct": 16,
-          "weather_code": 45
+          "weather_code": 3
         }
       ]
     },
@@ -2658,31 +2658,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": 1.1,
-      "temperature_f": 34.0,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": 1.4,
+      "temperature_f": 34.5,
       "condition": "Overcast",
       "weather_code": 3,
-      "feels_like_c": -3.7,
-      "feels_like_f": 25.3,
-      "dew_point_c": 0.4,
-      "dew_point_f": 32.7,
-      "humidity_pct": 95,
-      "wind_speed_kmh": 18.7,
-      "wind_speed_mph": 11.6,
-      "wind_gust_kmh": 31.7,
-      "wind_gust_mph": 19.7,
-      "wind_direction_deg": 141,
+      "feels_like_c": -3.6,
+      "feels_like_f": 25.5,
+      "dew_point_c": 0.6,
+      "dew_point_f": 33.1,
+      "humidity_pct": 94,
+      "wind_speed_kmh": 20.7,
+      "wind_speed_mph": 12.9,
+      "wind_gust_kmh": 33.8,
+      "wind_gust_mph": 21.0,
+      "wind_direction_deg": 146,
       "wind_direction": "SE",
-      "pressure_hpa": 1024.0,
-      "pressure_inhg": 30.24,
+      "pressure_hpa": 1023.4,
+      "pressure_inhg": 30.22,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.3,
       "today_high_f": 48.7,
-      "today_low_c": 0.5,
-      "today_low_f": 32.9,
+      "today_low_c": 0.3,
+      "today_low_f": 32.5,
       "sunrise": "2026-12-24T07:24",
       "sunset": "2026-12-24T15:54",
       "daily": [
@@ -2690,9 +2690,9 @@
           "date": "2026-12-24",
           "high_c": 9.3,
           "high_f": 48.7,
-          "low_c": 0.5,
-          "low_f": 32.9,
-          "precip_mm": 19.78,
+          "low_c": 0.3,
+          "low_f": 32.5,
+          "precip_mm": 19.7,
           "precip_prob_max_pct": 100,
           "weather_code": 63
         },
@@ -2734,7 +2734,7 @@
           "low_f": 24.3,
           "precip_mm": 8.7,
           "precip_prob_max_pct": 73,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-29",
@@ -2754,7 +2754,7 @@
           "low_f": 2.1,
           "precip_mm": 0.0,
           "precip_prob_max_pct": 17,
-          "weather_code": 45
+          "weather_code": 3
         }
       ]
     },
@@ -2764,31 +2764,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
-      "temperature_c": 0.0,
-      "temperature_f": 32.0,
-      "condition": "Light drizzle",
-      "weather_code": 51,
-      "feels_like_c": -5.2,
-      "feels_like_f": 22.6,
-      "dew_point_c": -0.8,
-      "dew_point_f": 30.6,
-      "humidity_pct": 94,
-      "wind_speed_kmh": 20.4,
-      "wind_speed_mph": 12.7,
-      "wind_gust_kmh": 36.4,
-      "wind_gust_mph": 22.6,
-      "wind_direction_deg": 162,
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
+      "temperature_c": 0.1,
+      "temperature_f": 32.2,
+      "condition": "Fog",
+      "weather_code": 45,
+      "feels_like_c": -5.3,
+      "feels_like_f": 22.5,
+      "dew_point_c": -0.6,
+      "dew_point_f": 30.9,
+      "humidity_pct": 95,
+      "wind_speed_kmh": 22.2,
+      "wind_speed_mph": 13.8,
+      "wind_gust_kmh": 38.5,
+      "wind_gust_mph": 23.9,
+      "wind_direction_deg": 157,
       "wind_direction": "SSE",
-      "pressure_hpa": 1024.9,
-      "pressure_inhg": 30.27,
-      "precipitation_mm": 0.1,
+      "pressure_hpa": 1024.0,
+      "pressure_inhg": 30.24,
+      "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 8.1,
       "today_high_f": 46.6,
-      "today_low_c": -1.1,
-      "today_low_f": 30.0,
+      "today_low_c": -1.3,
+      "today_low_f": 29.7,
       "sunrise": "2026-12-24T07:23",
       "sunset": "2026-12-24T15:51",
       "daily": [
@@ -2796,9 +2796,9 @@
           "date": "2026-12-24",
           "high_c": 8.1,
           "high_f": 46.6,
-          "low_c": -1.1,
-          "low_f": 30.0,
-          "precip_mm": 21.73,
+          "low_c": -1.3,
+          "low_f": 29.7,
+          "precip_mm": 28.1,
           "precip_prob_max_pct": 100,
           "weather_code": 63
         },
@@ -2850,7 +2850,7 @@
           "low_f": 14.5,
           "precip_mm": 17.2,
           "precip_prob_max_pct": 72,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-30",
@@ -2870,31 +2870,31 @@
       "country": "Canada",
       "source": "Open-Meteo api.open-meteo.com/v1/forecast (one batched call for all 15 Canadian towns — 7 NB + 8 Québec, timezone=auto; ECCC first for alerts)",
       "timezone": "America/Toronto",
-      "observed_at": "2026-12-24T01:15",
-      "observed_at_local": "2026-12-24T01:15 GMT-5",
+      "observed_at": "2026-12-24T02:00",
+      "observed_at_local": "2026-12-24T02:00 GMT-5",
       "temperature_c": -0.8,
       "temperature_f": 30.6,
       "condition": "Overcast",
       "weather_code": 3,
       "feels_like_c": -4.6,
       "feels_like_f": 23.7,
-      "dew_point_c": -2.4,
-      "dew_point_f": 27.7,
-      "humidity_pct": 89,
-      "wind_speed_kmh": 9.7,
-      "wind_speed_mph": 6.0,
-      "wind_gust_kmh": 17.6,
-      "wind_gust_mph": 10.9,
-      "wind_direction_deg": 129,
+      "dew_point_c": -2.6,
+      "dew_point_f": 27.3,
+      "humidity_pct": 88,
+      "wind_speed_kmh": 9.0,
+      "wind_speed_mph": 5.6,
+      "wind_gust_kmh": 18.7,
+      "wind_gust_mph": 11.6,
+      "wind_direction_deg": 131,
       "wind_direction": "SE",
-      "pressure_hpa": 1024.3,
-      "pressure_inhg": 30.25,
+      "pressure_hpa": 1023.7,
+      "pressure_inhg": 30.23,
       "precipitation_mm": 0.0,
       "today": "2026-12-24",
       "today_high_c": 9.4,
       "today_high_f": 48.9,
-      "today_low_c": -1.2,
-      "today_low_f": 29.8,
+      "today_low_c": -1.3,
+      "today_low_f": 29.7,
       "sunrise": "2026-12-24T07:23",
       "sunset": "2026-12-24T15:54",
       "daily": [
@@ -2902,9 +2902,9 @@
           "date": "2026-12-24",
           "high_c": 9.4,
           "high_f": 48.9,
-          "low_c": -1.2,
-          "low_f": 29.8,
-          "precip_mm": 17.87,
+          "low_c": -1.3,
+          "low_f": 29.7,
+          "precip_mm": 17.98,
           "precip_prob_max_pct": 100,
           "weather_code": 63
         },
@@ -2946,7 +2946,7 @@
           "low_f": 26.6,
           "precip_mm": 9.3,
           "precip_prob_max_pct": 72,
-          "weather_code": 73
+          "weather_code": 75
         },
         {
           "date": "2026-12-29",
@@ -2966,7 +2966,7 @@
           "low_f": 1.8,
           "precip_mm": 0.0,
           "precip_prob_max_pct": 15,
-          "weather_code": 45
+          "weather_code": 3
         }
       ]
     }
@@ -2976,6 +2976,34 @@
       "source": "NWS api.weather.gov/alerts/active (area ME, zones MEZ001/MEZ002, per-town points; no limit param)",
       "area_ME_active": 16,
       "area_ME_events": [
+        {
+          "event": "Flood Watch",
+          "headline": "Flood Watch issued December 24 at 1:30AM EST until December 25 at 7:00PM EST by NWS Gray ME",
+          "onset": "2026-12-24T07:00:00-05:00",
+          "ends": "2026-12-25T19:00:00-05:00",
+          "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough"
+        },
+        {
+          "event": "Wind Advisory",
+          "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T16:00:00-05:00",
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+        },
+        {
+          "event": "High Wind Warning",
+          "headline": "High Wind Warning issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T13:00:00-05:00",
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Coastal Hancock; Coastal Washington"
+        },
+        {
+          "event": "High Wind Warning",
+          "headline": "High Wind Warning issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T15:00:00-05:00",
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Southern Penobscot; Interior Hancock; Central Washington"
+        },
         {
           "event": "Flood Watch",
           "headline": "Flood Watch issued December 24 at 1:17AM EST until December 25 at 7:00PM EST by NWS Caribou ME",
@@ -3005,18 +3033,18 @@
           "area": "Cumberland, ME; Oxford, ME; Carroll, NH"
         },
         {
-          "event": "Wind Advisory",
-          "headline": "Wind Advisory issued December 23 at 9:43PM EST until December 25 at 7:00AM EST by NWS Gray ME",
-          "onset": "2026-12-24T07:00:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Western And Central Hillsborough"
-        },
-        {
           "event": "High Wind Warning",
           "headline": "High Wind Warning issued December 23 at 9:43PM EST until December 25 at 7:00AM EST by NWS Gray ME",
           "onset": "2026-12-24T10:00:00-05:00",
           "ends": "2026-12-25T07:00:00-05:00",
           "area": "Sagadahoc; Lincoln; Knox; Coastal Waldo"
+        },
+        {
+          "event": "Wind Advisory",
+          "headline": "Wind Advisory issued December 23 at 9:43PM EST until December 25 at 7:00AM EST by NWS Gray ME",
+          "onset": "2026-12-24T07:00:00-05:00",
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Western And Central Hillsborough"
         },
         {
           "event": "Wind Advisory",
@@ -3040,13 +3068,6 @@
           "area": "Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Coastal Rockingham"
         },
         {
-          "event": "Flood Watch",
-          "headline": "Flood Watch issued December 23 at 2:41PM EST until December 25 at 7:00PM EST by NWS Gray ME",
-          "onset": "2026-12-24T07:00:00-05:00",
-          "ends": "2026-12-25T19:00:00-05:00",
-          "area": "Northern Oxford; Northern Franklin; Central Somerset; Southern Oxford; Southern Franklin; Southern Somerset; Interior York; Central Interior Cumberland; Androscoggin; Kennebec; Interior Waldo; Coastal York; Coastal Cumberland; Sagadahoc; Lincoln; Knox; Coastal Waldo; Interior Cumberland Highlands; Northern Coos; Southern Coos; Northern Grafton; Northern Carroll; Southern Grafton; Southern Carroll; Sullivan; Merrimack; Belknap; Strafford; Cheshire; Eastern Hillsborough; Interior Rockingham; Coastal Rockingham; Western And Central Hillsborough"
-        },
-        {
           "event": "Coastal Flood Watch",
           "headline": "Coastal Flood Watch issued December 23 at 1:50PM EST until December 25 at 1:00PM EST by NWS Caribou ME",
           "onset": "2026-12-25T09:00:00-05:00",
@@ -3061,27 +3082,6 @@
           "area": "Coastal Hancock; Coastal Washington"
         },
         {
-          "event": "High Wind Warning",
-          "headline": "High Wind Warning issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T18:00:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Coastal Hancock; Coastal Washington"
-        },
-        {
-          "event": "High Wind Warning",
-          "headline": "High Wind Warning issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T18:00:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Southern Penobscot; Interior Hancock; Central Washington"
-        },
-        {
-          "event": "Wind Advisory",
-          "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T18:00:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
-        },
-        {
           "event": "Wind Advisory",
           "headline": "The Wind Advisory has been replaced. Please see the latest information from NWS Gray ME on this developing situation.",
           "onset": "2026-12-24T10:00:00-05:00",
@@ -3092,35 +3092,35 @@
       "zone_MEZ001_active": 2,
       "zone_MEZ001_events": [
         {
+          "event": "Wind Advisory",
+          "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T16:00:00-05:00",
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+        },
+        {
           "event": "Winter Weather Advisory",
           "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
           "onset": "2026-12-24T01:08:00-05:00",
           "ends": "2026-12-24T04:00:00-05:00",
           "area": "Northwest Aroostook; Northeast Aroostook"
-        },
-        {
-          "event": "Wind Advisory",
-          "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T18:00:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
         }
       ],
       "zone_MEZ002_active": 2,
       "zone_MEZ002_events": [
         {
+          "event": "Wind Advisory",
+          "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+          "onset": "2026-12-24T16:00:00-05:00",
+          "ends": "2026-12-25T07:00:00-05:00",
+          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+        },
+        {
           "event": "Winter Weather Advisory",
           "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
           "onset": "2026-12-24T01:08:00-05:00",
           "ends": "2026-12-24T04:00:00-05:00",
           "area": "Northwest Aroostook; Northeast Aroostook"
-        },
-        {
-          "event": "Wind Advisory",
-          "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-          "onset": "2026-12-24T18:00:00-05:00",
-          "ends": "2026-12-25T07:00:00-05:00",
-          "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
         }
       ],
       "per_town": {
@@ -3128,18 +3128,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3147,18 +3147,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3166,18 +3166,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3185,18 +3185,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3204,18 +3204,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3223,18 +3223,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3242,18 +3242,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         },
@@ -3261,18 +3261,18 @@
           "active": 2,
           "events": [
             {
+              "event": "Wind Advisory",
+              "headline": "Wind Advisory issued December 24 at 1:20AM EST until December 25 at 7:00AM EST by NWS Caribou ME",
+              "onset": "2026-12-24T16:00:00-05:00",
+              "ends": "2026-12-25T07:00:00-05:00",
+              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
+            },
+            {
               "event": "Winter Weather Advisory",
               "headline": "Winter Weather Advisory issued December 24 at 1:08AM EST until December 24 at 4:00AM EST by NWS Caribou ME",
               "onset": "2026-12-24T01:08:00-05:00",
               "ends": "2026-12-24T04:00:00-05:00",
               "area": "Northwest Aroostook; Northeast Aroostook"
-            },
-            {
-              "event": "Wind Advisory",
-              "headline": "Wind Advisory issued December 23 at 1:27PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-              "onset": "2026-12-24T18:00:00-05:00",
-              "ends": "2026-12-25T07:00:00-05:00",
-              "area": "Northwest Aroostook; Northeast Aroostook; Northern Somerset; Northern Piscataquis; Northern Penobscot; Southeast Aroostook; Central Piscataquis; Central Penobscot; Southern Piscataquis; Northern Washington"
             }
           ]
         }
@@ -3446,37 +3446,37 @@
         }
       ]
     },
-    "checked_at_utc": "2026-12-24T06:19:25Z"
+    "checked_at_utc": "2026-12-24T07:06:31Z"
   },
   "river": {
     "site": "01014000",
     "name": "St. John River below Fish River, near Fort Kent, Maine",
     "source": "USGS waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000,01011000&parameterCd=00065,00060",
-    "flow_observed_at": "2026-12-23T23:30:00.000-05:00",
+    "flow_observed_at": "2026-12-24T00:30:00.000-05:00",
     "flow_qualifiers": [
       "P"
     ],
     "flow_ft3s": 6220.0,
     "gage_height_ft": 5.38,
-    "gage_height_observed_at": "2026-12-23T23:30:00.000-05:00",
+    "gage_height_observed_at": "2026-12-24T00:30:00.000-05:00",
     "gage_height_qualifiers": [
       "P"
     ],
-    "observed_at": "2026-12-23T23:30:00.000-05:00"
+    "observed_at": "2026-12-24T00:30:00.000-05:00"
   },
   "river_gauges": [
     {
       "site": "01011000",
       "name": "Allagash River near Allagash, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-24T00:00:00.000-05:00",
+      "flow_observed_at": "2026-12-24T01:00:00.000-05:00",
       "flow_qualifiers": [
         "P",
         "Ice"
       ],
       "flow_note": "Ice-affected — discharge not published as a number",
-      "gage_height_ft": 3.35,
-      "gage_height_observed_at": "2026-12-24T00:00:00.000-05:00",
+      "gage_height_ft": 3.33,
+      "gage_height_observed_at": "2026-12-24T01:00:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -3485,13 +3485,13 @@
       "site": "01014000",
       "name": "St. John River below Fish R, nr Fort Kent, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-23T23:30:00.000-05:00",
+      "flow_observed_at": "2026-12-24T00:30:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
       "flow_ft3s": 6220.0,
       "gage_height_ft": 5.38,
-      "gage_height_observed_at": "2026-12-23T23:30:00.000-05:00",
+      "gage_height_observed_at": "2026-12-24T00:30:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -3500,25 +3500,25 @@
       "site": "01AD004",
       "name": "Saint John River at Edmundston, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T05:00:00Z",
-      "level_m": 135.17,
+      "observed_at": "2026-12-24T06:00:00Z",
+      "level_m": 135.165,
       "discharge_m3s": null
     },
     {
       "site": "01AF002",
       "name": "Saint John River at Grand Falls, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T05:05:00Z",
-      "level_m": 90.415,
+      "observed_at": "2026-12-24T06:05:00Z",
+      "level_m": 90.417,
       "discharge_m3s": 330.0
     },
     {
       "site": "01AF007",
       "name": "Grande Rivière at Violette Bridge, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-24T05:05:00Z",
-      "level_m": 0.648,
-      "discharge_m3s": 8.83
+      "observed_at": "2026-12-24T06:05:00Z",
+      "level_m": 0.644,
+      "discharge_m3s": 8.72
     },
     {
       "site": "01AF009",
@@ -3530,8 +3530,8 @@
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1798092600,
-    "latest_frame_utc": "2026-12-24T06:10:00Z",
+    "latest_frame_unix": 1798095600,
+    "latest_frame_utc": "2026-12-24T07:00:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -3539,7 +3539,7 @@
   "acadia_alerts": [
     {
       "name": "Special Weather Statement",
-      "in_effect": "issued 3:45 PM EST Tue Dec 22, 2026, updated 2:16 PM EST Wed Dec 23, 2026; Christmas Eve/Day rain, wind and ponding water, flash freeze Fri night Dec 25; NWS Wind Advisory Northwest/Northeast Aroostook Thu Dec 24 6 PM-Fri Dec 25 7 AM EST; Winter Weather Advisory Wed Dec 23 10 PM-Thu Dec 24 4 AM EST; Flood Watch in southern NMW/Millinocket tier, the 23 valley communities themselves not in the Flood Watch; next statement with 8 PM EST Outlook Dec 23",
+      "in_effect": "issued 3:45 PM EST Tue Dec 22, 2026, updated 2:05 AM EST Thu Dec 24, 2026; Christmas Eve/Day rain, wind and ponding water, flash freeze Fri night Dec 25; NWS Wind Advisory Northwest/Northeast Aroostook Thu Dec 24 4 PM-Fri Dec 25 7 AM EST (moved up from 6 PM, reissued 1:20 AM EST Dec 24); Winter Weather Advisory in effect until Thu Dec 24 4 AM EST (reissued 1:08 AM EST Dec 24); Saint John River at Fort Kent 5.38 ft at 12:30 AM EST Dec 24; Flood Watch in southern NMW/Millinocket tier, the 23 valley communities themselves not in the Flood Watch; next statement with 8 PM EST Outlook Dec 24",
       "area": "all 23 Acadia Weather communities",
       "source": "Acadia Weather alerts.html, verified live this run"
     },
@@ -3556,7 +3556,7 @@
       "source": "Acadia Weather alerts.html, verified live this run; data U.S. Drought Monitor Dec 15, 2026 map released Dec 17, 2026"
     }
   ],
-  "acadia_alerts_note": "Three Acadia Weather local alerts in effect as of this check, verified on alerts.html this run, each its own separate block: Special Weather Statement for Christmas Eve/Day rain, wind and ponding water (issued 3:45 PM EST Dec 22, 2026, updated 2:16 PM EST Dec 23, 2026, all 23 communities, next statement with 8 PM EST Outlook Dec 23), plus Emergency Drought Warning (D3) and Drought Statement (D2) posted Dec 19, 2026 evening at Owen direction, both until further notice pending the next weekly U.S. Drought Monitor update; drought pair always separate, never combined. Low River Statement and Snow and Ice Advisory remain removed (Dec 15, 2026 evening, Owen) and are not in effect.",
+  "acadia_alerts_note": "Three Acadia Weather local alerts in effect as of this check, verified on alerts.html this run, each its own separate block: Special Weather Statement for Christmas Eve/Day rain, wind and ponding water (issued 3:45 PM EST Dec 22, 2026, updated 2:05 AM EST Dec 24, 2026 after NWS moved the Wind Advisory start up to 4 PM EST Thu Dec 24, all 23 communities, next statement with 8 PM EST Outlook Dec 24), plus Emergency Drought Warning (D3) and Drought Statement (D2) posted Dec 19, 2026 evening at Owen direction, both until further notice pending the next weekly U.S. Drought Monitor update; drought pair always separate, never combined. Low River Statement and Snow and Ice Advisory remain removed (Dec 15, 2026 evening, Owen) and are not in effect.",
   "cameras": {
     "faa_kfve": {
       "name": "FAA weather camera — KFVE (Frenchville airport)",
