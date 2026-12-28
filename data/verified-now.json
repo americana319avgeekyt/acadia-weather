@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-28T08:41:13Z",
-  "checked_at_et": "2026-12-28 3:41 AM EST",
+  "checked_at_utc": "2026-12-28T09:26:26Z",
+  "checked_at_et": "2026-12-28 4:26 AM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely. The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
   "site_check": {
@@ -52,25 +52,25 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-28T07:53:00+00:00",
-        "temperature_c": -2.2,
-        "temperature_f": 28.0,
-        "condition": "",
-        "dew_point_c": -7.2,
-        "dew_point_f": 19.0,
-        "wind_speed_kmh": 9.36,
-        "wind_speed_mph": 5.8,
-        "wind_direction_deg": 60,
-        "wind_direction": "ENE",
-        "pressure_pa": 103010,
+        "observed_at": "2026-12-28T09:00:00+00:00",
+        "temperature_c": -2,
+        "temperature_f": 28.4,
+        "condition": "Mostly Clear",
+        "dew_point_c": -7,
+        "dew_point_f": 19.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
+        "wind_direction_deg": 50,
+        "wind_direction": "NE",
+        "pressure_pa": 103013.95,
         "pressure_inhg": 30.42,
         "pressure_hpa": 1030.1,
-        "wind_chill_c": -5.737780694116111,
+        "wind_chill_c": -5.987093328505,
         "heat_index_c": null,
-        "feels_like_c": -5.737780694116111,
-        "feels_like_f": 21.7,
-        "humidity_pct": 68.586280864385,
-        "raw_metar": "KFVE 280753Z AUTO 06005KT 10SM CLR M02/M07 A3042 RMK AO2 SLP310 T10221072",
+        "feels_like_c": -5.987093328505,
+        "feels_like_f": 21.2,
+        "humidity_pct": 68.629648895336,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 4.9,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
@@ -79,7 +79,7 @@
       "today_short_forecast": "Slight Chance Light Snow",
       "tonight_low_f": 22,
       "tonight_short_forecast": "Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -87,7 +87,7 @@
           "is_daytime": false,
           "temperature_f": 22,
           "short_forecast": "Cloudy",
-          "wind": "2 mph NE",
+          "wind": "2 mph E",
           "precip_chance_pct": 8
         },
         {
@@ -219,25 +219,25 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-28T07:53:00+00:00",
-        "temperature_c": -2.2,
-        "temperature_f": 28.0,
-        "condition": "",
-        "dew_point_c": -7.2,
-        "dew_point_f": 19.0,
-        "wind_speed_kmh": 9.36,
-        "wind_speed_mph": 5.8,
-        "wind_direction_deg": 60,
-        "wind_direction": "ENE",
-        "pressure_pa": 103010,
+        "observed_at": "2026-12-28T09:00:00+00:00",
+        "temperature_c": -2,
+        "temperature_f": 28.4,
+        "condition": "Mostly Clear",
+        "dew_point_c": -7,
+        "dew_point_f": 19.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
+        "wind_direction_deg": 50,
+        "wind_direction": "NE",
+        "pressure_pa": 103013.95,
         "pressure_inhg": 30.42,
         "pressure_hpa": 1030.1,
-        "wind_chill_c": -5.737780694116111,
+        "wind_chill_c": -5.987093328505,
         "heat_index_c": null,
-        "feels_like_c": -5.737780694116111,
-        "feels_like_f": 21.7,
-        "humidity_pct": 68.586280864385,
-        "raw_metar": "KFVE 280753Z AUTO 06005KT 10SM CLR M02/M07 A3042 RMK AO2 SLP310 T10221072",
+        "feels_like_c": -5.987093328505,
+        "feels_like_f": 21.2,
+        "humidity_pct": 68.629648895336,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 3.6,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
@@ -246,7 +246,7 @@
       "today_short_forecast": "Chance Light Snow",
       "tonight_low_f": 24,
       "tonight_short_forecast": "Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -386,25 +386,25 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-28T07:53:00+00:00",
-        "temperature_c": -2.2,
-        "temperature_f": 28.0,
-        "condition": "",
-        "dew_point_c": -7.2,
-        "dew_point_f": 19.0,
-        "wind_speed_kmh": 9.36,
-        "wind_speed_mph": 5.8,
-        "wind_direction_deg": 60,
-        "wind_direction": "ENE",
-        "pressure_pa": 103010,
+        "observed_at": "2026-12-28T09:00:00+00:00",
+        "temperature_c": -2,
+        "temperature_f": 28.4,
+        "condition": "Mostly Clear",
+        "dew_point_c": -7,
+        "dew_point_f": 19.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
+        "wind_direction_deg": 50,
+        "wind_direction": "NE",
+        "pressure_pa": 103013.95,
         "pressure_inhg": 30.42,
         "pressure_hpa": 1030.1,
-        "wind_chill_c": -5.737780694116111,
+        "wind_chill_c": -5.987093328505,
         "heat_index_c": null,
-        "feels_like_c": -5.737780694116111,
-        "feels_like_f": 21.7,
-        "humidity_pct": 68.586280864385,
-        "raw_metar": "KFVE 280753Z AUTO 06005KT 10SM CLR M02/M07 A3042 RMK AO2 SLP310 T10221072",
+        "feels_like_c": -5.987093328505,
+        "feels_like_f": 21.2,
+        "humidity_pct": 68.629648895336,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 7.7,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
@@ -413,7 +413,7 @@
       "today_short_forecast": "Slight Chance Light Snow",
       "tonight_low_f": 23,
       "tonight_short_forecast": "Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -553,25 +553,25 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-28T07:53:00+00:00",
-        "temperature_c": -2.2,
-        "temperature_f": 28.0,
-        "condition": "",
-        "dew_point_c": -7.2,
-        "dew_point_f": 19.0,
-        "wind_speed_kmh": 9.36,
-        "wind_speed_mph": 5.8,
-        "wind_direction_deg": 60,
-        "wind_direction": "ENE",
-        "pressure_pa": 103010,
+        "observed_at": "2026-12-28T09:00:00+00:00",
+        "temperature_c": -2,
+        "temperature_f": 28.4,
+        "condition": "Mostly Clear",
+        "dew_point_c": -7,
+        "dew_point_f": 19.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
+        "wind_direction_deg": 50,
+        "wind_direction": "NE",
+        "pressure_pa": 103013.95,
         "pressure_inhg": 30.42,
         "pressure_hpa": 1030.1,
-        "wind_chill_c": -5.737780694116111,
+        "wind_chill_c": -5.987093328505,
         "heat_index_c": null,
-        "feels_like_c": -5.737780694116111,
-        "feels_like_f": 21.7,
-        "humidity_pct": 68.586280864385,
-        "raw_metar": "KFVE 280753Z AUTO 06005KT 10SM CLR M02/M07 A3042 RMK AO2 SLP310 T10221072",
+        "feels_like_c": -5.987093328505,
+        "feels_like_f": 21.2,
+        "humidity_pct": 68.629648895336,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest",
         "station_distance_mi": 2.9,
         "note": "Nearest reporting station; same KFVE observation serves the valley Maine towns."
@@ -580,7 +580,7 @@
       "today_short_forecast": "Chance Light Snow",
       "tonight_low_f": 23,
       "tonight_short_forecast": "Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -745,7 +745,7 @@
       "today_short_forecast": "Mostly Cloudy then Chance Light Snow",
       "tonight_low_f": 19,
       "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -753,7 +753,7 @@
           "is_daytime": false,
           "temperature_f": 19,
           "short_forecast": "Mostly Cloudy",
-          "wind": "1 mph N",
+          "wind": "0 mph ",
           "precip_chance_pct": 7
         },
         {
@@ -910,7 +910,7 @@
       "today_short_forecast": "Chance Light Snow",
       "tonight_low_f": 24,
       "tonight_short_forecast": "Slight Chance Light Snow",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -1050,32 +1050,32 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-28T07:53:00+00:00",
-        "temperature_c": -2.2,
-        "temperature_f": 28.0,
-        "condition": "",
-        "dew_point_c": -7.2,
-        "dew_point_f": 19.0,
-        "wind_speed_kmh": 9.36,
-        "wind_speed_mph": 5.8,
-        "wind_direction_deg": 60,
-        "wind_direction": "ENE",
-        "pressure_pa": 103010,
+        "observed_at": "2026-12-28T09:00:00+00:00",
+        "temperature_c": -2,
+        "temperature_f": 28.4,
+        "condition": "Mostly Clear",
+        "dew_point_c": -7,
+        "dew_point_f": 19.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
+        "wind_direction_deg": 50,
+        "wind_direction": "NE",
+        "pressure_pa": 103013.95,
         "pressure_inhg": 30.42,
         "pressure_hpa": 1030.1,
-        "wind_chill_c": -5.737780694116111,
+        "wind_chill_c": -5.987093328505,
         "heat_index_c": null,
-        "feels_like_c": -5.737780694116111,
-        "feels_like_f": 21.7,
-        "humidity_pct": 68.586280864385,
-        "raw_metar": "KFVE 280753Z AUTO 06005KT 10SM CLR M02/M07 A3042 RMK AO2 SLP310 T10221072",
+        "feels_like_c": -5.987093328505,
+        "feels_like_f": 21.2,
+        "humidity_pct": 68.629648895336,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 35,
       "today_short_forecast": "Chance Light Snow",
       "tonight_low_f": 22,
       "tonight_short_forecast": "Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -1083,7 +1083,7 @@
           "is_daytime": false,
           "temperature_f": 22,
           "short_forecast": "Cloudy",
-          "wind": "2 mph NE",
+          "wind": "1 mph NE",
           "precip_chance_pct": 11
         },
         {
@@ -1215,32 +1215,32 @@
       "observation": {
         "station": "KFVE — Northern Aroostook Regional Airport, Frenchville",
         "station_id": "KFVE",
-        "observed_at": "2026-12-28T07:53:00+00:00",
-        "temperature_c": -2.2,
-        "temperature_f": 28.0,
-        "condition": "",
-        "dew_point_c": -7.2,
-        "dew_point_f": 19.0,
-        "wind_speed_kmh": 9.36,
-        "wind_speed_mph": 5.8,
-        "wind_direction_deg": 60,
-        "wind_direction": "ENE",
-        "pressure_pa": 103010,
+        "observed_at": "2026-12-28T09:00:00+00:00",
+        "temperature_c": -2,
+        "temperature_f": 28.4,
+        "condition": "Mostly Clear",
+        "dew_point_c": -7,
+        "dew_point_f": 19.4,
+        "wind_speed_kmh": 11.124,
+        "wind_speed_mph": 6.9,
+        "wind_direction_deg": 50,
+        "wind_direction": "NE",
+        "pressure_pa": 103013.95,
         "pressure_inhg": 30.42,
         "pressure_hpa": 1030.1,
-        "wind_chill_c": -5.737780694116111,
+        "wind_chill_c": -5.987093328505,
         "heat_index_c": null,
-        "feels_like_c": -5.737780694116111,
-        "feels_like_f": 21.7,
-        "humidity_pct": 68.586280864385,
-        "raw_metar": "KFVE 280753Z AUTO 06005KT 10SM CLR M02/M07 A3042 RMK AO2 SLP310 T10221072",
+        "feels_like_c": -5.987093328505,
+        "feels_like_f": 21.2,
+        "humidity_pct": 68.629648895336,
+        "raw_metar": "",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 34,
       "today_short_forecast": "Chance Light Snow",
       "tonight_low_f": 22,
       "tonight_short_forecast": "Mostly Cloudy",
-      "today_high_low_note": "Checked 2026-12-28 3:41 AM EST; NWS forecast periods start at Overnight.",
+      "today_high_low_note": "Checked 2026-12-28 4:26 AM EST; NWS forecast periods start at Overnight.",
       "periods": [
         {
           "name": "Overnight",
@@ -1570,8 +1570,26 @@
     },
     "eccc": {
       "source": "ECCC api.weather.gc.ca/collections/weather-alerts/items?bbox=-70.2,46.4,-67.5,47.6",
-      "valley_bbox_active": 12,
+      "valley_bbox_active": 14,
       "events": [
+        {
+          "event": "special weather statement",
+          "type": "statement",
+          "area": "Grand Falls and Victoria County",
+          "province": "NB",
+          "published": "2026-12-28T09:02:12.212Z",
+          "expires": "2026-12-28T10:02:12.212Z",
+          "ends": "2026-12-30T00:00:00.000Z"
+        },
+        {
+          "event": "special weather statement",
+          "type": "statement",
+          "area": "Woodstock and Carleton County",
+          "province": "NB",
+          "published": "2026-12-28T09:02:12.212Z",
+          "expires": "2026-12-28T10:02:12.212Z",
+          "ends": "2026-12-30T00:00:00.000Z"
+        },
         {
           "event": "special weather statement",
           "type": "statement",
@@ -1580,24 +1598,6 @@
           "published": "2026-12-27T20:37:19.770Z",
           "expires": "2026-12-28T12:37:19.770Z",
           "ends": "2026-12-30T15:00:00.000Z"
-        },
-        {
-          "event": "special weather statement",
-          "type": "statement",
-          "area": "Grand Falls and Victoria County",
-          "province": "NB",
-          "published": "2026-12-28T02:48:49.014Z",
-          "expires": "2026-12-28T18:48:49.014Z",
-          "ends": "2026-12-30T00:00:00.000Z"
-        },
-        {
-          "event": "special weather statement",
-          "type": "statement",
-          "area": "Woodstock and Carleton County",
-          "province": "NB",
-          "published": "2026-12-28T02:48:49.014Z",
-          "expires": "2026-12-28T18:48:49.014Z",
-          "ends": "2026-12-30T00:00:00.000Z"
         },
         {
           "event": "special weather statement",
@@ -1672,6 +1672,24 @@
           "ends": "2026-12-29T21:00:00.000Z"
         },
         {
+          "event": "rainfall warning",
+          "type": "warning",
+          "area": "Grand Falls and Victoria County",
+          "province": "NB",
+          "published": "2026-12-28T08:56:32.006Z",
+          "expires": "2026-12-29T00:56:32.006Z",
+          "ends": "2026-12-30T00:00:00.000Z"
+        },
+        {
+          "event": "rainfall warning",
+          "type": "warning",
+          "area": "Woodstock and Carleton County",
+          "province": "NB",
+          "published": "2026-12-28T08:56:32.006Z",
+          "expires": "2026-12-29T00:56:32.006Z",
+          "ends": "2026-12-30T00:00:00.000Z"
+        },
+        {
           "event": "snowfall warning",
           "type": "warning",
           "area": "La Malbaie area",
@@ -1687,30 +1705,30 @@
     "site": "01014000",
     "name": "St. John River below Fish River, near Fort Kent, Maine",
     "source": "USGS waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000,01011000&parameterCd=00065,00060",
-    "flow_observed_at": "2026-12-28T02:30:00.000-05:00",
+    "flow_observed_at": "2026-12-28T03:30:00.000-05:00",
     "flow_qualifiers": [
       "P"
     ],
-    "flow_ft3s": 39600.0,
-    "gage_height_ft": 12.57,
-    "gage_height_observed_at": "2026-12-28T02:30:00.000-05:00",
+    "flow_ft3s": 39200.0,
+    "gage_height_ft": 12.5,
+    "gage_height_observed_at": "2026-12-28T03:30:00.000-05:00",
     "gage_height_qualifiers": [
       "P"
     ],
-    "observed_at": "2026-12-28T02:30:00.000-05:00"
+    "observed_at": "2026-12-28T03:30:00.000-05:00"
   },
   "river_gauges": [
     {
       "site": "01011000",
       "name": "Allagash River near Allagash, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-28T02:00:00.000-05:00",
+      "flow_observed_at": "2026-12-28T03:00:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
-      "flow_ft3s": 7660.0,
-      "gage_height_ft": 6.51,
-      "gage_height_observed_at": "2026-12-28T02:00:00.000-05:00",
+      "flow_ft3s": 7590.0,
+      "gage_height_ft": 6.48,
+      "gage_height_observed_at": "2026-12-28T03:00:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -1719,37 +1737,45 @@
       "site": "01014000",
       "name": "St. John River below Fish R, nr Fort Kent, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-28T02:30:00.000-05:00",
+      "flow_observed_at": "2026-12-28T03:30:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
-      "flow_ft3s": 39600.0,
-      "gage_height_ft": 12.57,
-      "gage_height_observed_at": "2026-12-28T02:30:00.000-05:00",
+      "flow_ft3s": 39200.0,
+      "gage_height_ft": 12.5,
+      "gage_height_observed_at": "2026-12-28T03:30:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
     },
     {
-      "site": "01AD004",
-      "name": "Saint John River at Edmundston, NB",
+      "site": "01AF002",
+      "name": "Saint John River at Grand Falls, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-28T08:00:00Z",
-      "level_m": 136.766,
-      "discharge_m3s": null
+      "observed_at": "2026-12-28T08:05:00Z",
+      "level_m": 93.05,
+      "discharge_m3s": 1540.0
+    },
+    {
+      "site": "01AF007",
+      "name": "Grande Rivière at Violette Bridge, NB",
+      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
+      "observed_at": "2026-12-28T08:05:00Z",
+      "level_m": 1.014,
+      "discharge_m3s": 20.9
     },
     {
       "site": "01AF009",
       "name": "Iroquois River at Moulin Morneault, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-28T07:20:00Z",
-      "level_m": 3.961,
-      "discharge_m3s": 11.6
+      "observed_at": "2026-12-28T08:20:00Z",
+      "level_m": 3.964,
+      "discharge_m3s": 11.7
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1798446600,
-    "latest_frame_utc": "2026-12-28T08:30:00Z",
+    "latest_frame_unix": 1798449000,
+    "latest_frame_utc": "2026-12-28T09:10:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -1798,13 +1824,8 @@
       "reason": "unavailable after retries (90s, 300s): HTTP Error 429: Too Many Requests — values omitted entirely, never stale, unavailable not zero/no-alerts"
     },
     {
-      "source": "wsc_01AF002",
-      "url": "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=01AF002&limit=1&sortby=-DATETIME",
-      "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
-    },
-    {
-      "source": "wsc_01AF007",
-      "url": "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=01AF007&limit=1&sortby=-DATETIME",
+      "source": "wsc_01AD004",
+      "url": "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=01AD004&limit=1&sortby=-DATETIME",
       "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
     }
   ],
@@ -1812,7 +1833,12 @@
     {
       "station": "ESCM1",
       "observed_at": "2026-12-28T07:07:00+00:00",
-      "age_minutes": 94
+      "age_minutes": 139
+    },
+    {
+      "station": "K40B",
+      "observed_at": "2026-12-28T07:20:00+00:00",
+      "age_minutes": 126
     }
   ]
 }
