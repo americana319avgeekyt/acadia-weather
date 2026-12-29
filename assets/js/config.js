@@ -34,8 +34,8 @@ window.AW = {
     ,{ id: "clair", name: "Clair", state: "New Brunswick", country: "Canada", territory: "New Brunswick West", office: "Edmundston", lat: 47.2527, lon: -68.6034, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.253,-68.603" },
     { id: "grand-falls", name: "Grand Falls", state: "New Brunswick", country: "Canada", territory: "New Brunswick West", office: "Edmundston", lat: 47.0476, lon: -67.7408, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.048,-67.741" },
     { id: "saint-leonard", name: "Saint-Léonard", state: "New Brunswick", country: "Canada", territory: "New Brunswick West", office: "Edmundston", lat: 47.1652, lon: -67.9245, source: "openmeteo", eccc: "https://weather.gc.ca/en/location/index.html?coords=47.165,-67.924" },
-    /* Québec towns (added Dec 16, 2026, Owen) — Pohénégamook office for the
-       Québec side. Coordinates verified Dec 16, 2026 via Nominatim
+    /* Québec valley towns (added Dec 16, 2026, Owen) — Montréal office since the
+       Dec 28, 2026 coverage redo (Pohénégamook is a covered town, not an office). Coordinates verified Dec 16, 2026 via Nominatim
        (OpenStreetMap), L'Islet/Témiscouata municipalities near Clayton Lake
        (same-name towns elsewhere in Québec/NB rejected). Québec is Eastern
        (America/Toronto), NOT Atlantic. */
