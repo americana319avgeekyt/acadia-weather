@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WITI-95 · IW Interstate Weather — Acadia Weather sub-desk covering all signed interstates in Maine, New Hampshire, Vermont and Rhode Island, with live conditions and NWS alerts by state.">
+<title>WITI-95 · IW Interstate Weather | Acadia Weather</title><link rel="stylesheet" href="assets/css/styles.css"><link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<style>.route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:18px 0}.route-card{border:1px solid #2a4a66;border-radius:14px;padding:16px}.route-card h3{margin:0 0 6px}.shield{display:inline-block;background:#1b3a5c;color:#fff;border-radius:6px;padding:2px 9px;font-weight:800}.pt{border-top:1px solid #d7e0e6;padding:8px 0}.pt .t{font-size:26px;font-weight:800}.state-head{margin:34px 0 4px}</style></head>
+<body><header class="site-header"><a class="brand" href="index.html"><span><strong>ACADIA WEATHER</strong><small>ME &middot; NH &middot; VT &middot; RI &middot; NB &middot; QC &middot; PEI &middot; NS</small></span></a>
+<nav id="main-nav"><a href="index.html">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html">Radio</a><a href="witi-95.html" class="active" aria-current="page">WITI-95</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav></header>
+<main><section class="section">
+<p class="eyebrow">ACADIA WEATHER SUB-DESK · RADIO CH-21</p>
+<h1>WITI-95 · IW Interstate Weather</h1>
+<p class="section-intro">Interstate travel weather covering <strong>all signed interstates from Maine to Rhode Island to Vermont</strong>: <strong>16 state route segments</strong> — Maine 4 (I-95, I-195, I-295, I-395), New Hampshire 5 (I-89, I-93, I-95, I-293, I-393), Vermont 4 (I-89, I-91, I-93, I-189), Rhode Island 3 (I-95, I-195, I-295). Route existence verified December 28, 2026 against the FHWA Interstate Route Log and Finder List, Vermont DMV's interstate list (I-89, I-91, I-93, I-189), and state interstate lists for New Hampshire and Rhode Island; I-84 does not enter Rhode Island, and unsigned/former designations are not listed. Listen on <a href="radio.html?station=witi-95">Acadia Weather Radio CH-21</a>.</p>
+<div id="alerts" class="callout">Loading National Weather Service alerts for Maine, New Hampshire, Vermont and Rhode Island…</div>
+<p class="data-note" id="stamp">Live conditions loading…</p>
+<div id="routes"></div>
+
+<h2 class="state-head">Winter driving hazards</h2>
+<ul style="max-width:860px;line-height:1.9">
+<li><strong>Snow and ice:</strong> slow down, leave extra following distance, and expect bridges, ramps and shaded stretches to freeze first — especially I-95 in northern Maine, I-93 through Franconia Notch, and I-91 in the Connecticut River valley.</li>
+<li><strong>Freezing rain and sleet:</strong> a light glaze is enough to make interstate speeds unsafe. If steering feels light, ease off the accelerator; do not brake hard.</li>
+<li><strong>Blowing snow:</strong> visibility can drop to near zero in open stretches (I-95 Bangor–Houlton, I-89 north of Burlington). Use low beams, never stop in a travel lane.</li>
+<li><strong>Flooding:</strong> never drive through water covering the road — turn around. Ponding is worst in low spots and underpasses after rain on snow.</li>
+<li><strong>Wind:</strong> high-profile vehicles use caution on exposed bridges and coastal I-95 in Maine, New Hampshire and Rhode Island during gusty storms.</li>
+<li>Check official road conditions before leaving: MaineDOT, NHDOT, VTrans (511), and RIDOT, plus official NWS warnings at <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.</li>
+</ul>
+<div class="callout"><strong>Weather authority: National Weather Service (Caribou, Gray, Burlington, Boston/Norton) — <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a>.</strong> WITI-95 is an Acadia Weather sub-desk, independent, not a government agency, and does not replace official warnings or state DOT road reports.</div>
+<p class="data-note">Sources: route list — FHWA Interstate Route Log and Finder List (<a href="http://www.fhwa.dot.gov/planning/national_highway_system/interstate_highway_system/routefinder/" target="_blank" rel="noopener">fhwa.dot.gov</a>), Vermont DMV reasonable-access interstate list (<a href="https://dmv.vermont.gov/CVO/permits/reasonable-access-permits" target="_blank" rel="noopener">dmv.vermont.gov</a>), state interstate lists via Wikipedia. Alerts: live NWS api.weather.gov, title case, grouped by state; a failed feed reads unavailable, never no alerts. Conditions/forecast points: Open-Meteo model data, labelled supplementary model — not an NWS observation — refreshed every 10 minutes with fetch time shown.</p>
+</section></main>
+<script>
+"use strict";
+const POINTS={
+ "Kittery, Maine":[43.0881,-70.7362],"Portland, Maine":[43.6574,-70.2589],"Lewiston, Maine":[44.1004,-70.2148],
+ "Augusta, Maine":[44.3106,-69.7795],"Bangor, Maine":[44.7988,-68.7727],
+ "Portsmouth, New Hampshire":[43.0770,-70.7577],"Manchester, New Hampshire":[42.9956,-71.4548],
+ "Concord, New Hampshire":[43.2081,-71.5376],"Berlin, New Hampshire":[44.4687,-71.1851],
+ "Burlington, Vermont":[44.4759,-73.2121],"Montpelier, Vermont":[44.2601,-72.5754],
+ "Brattleboro, Vermont":[42.8509,-72.5579],"Newport, Vermont":[44.9367,-72.2056],
+ "Pawtucket, Rhode Island":[41.8787,-71.3826],"Providence, Rhode Island":[41.8240,-71.4128],
+ "Warwick, Rhode Island":[41.7001,-71.4162]};
+const ROUTES=[
+ ["Maine","I-95","Kittery → Portland → Augusta → Bangor → Houlton (Canada)",["Kittery, Maine","Portland, Maine","Augusta, Maine","Bangor, Maine"]],
+ ["Maine","I-195","Saco spur to Old Orchard Beach",["Portland, Maine"]],
+ ["Maine","I-295","Portland → Freeport → Gardiner (coastal alternate to I-95)",["Portland, Maine","Augusta, Maine"]],
+ ["Maine","I-395","Bangor → Brewer spur",["Bangor, Maine"]],
+ ["New Hampshire","I-89","Bow/Concord → Lebanon → Vermont",["Concord, New Hampshire","Montpelier, Vermont"]],
+ ["New Hampshire","I-93","Massachusetts line → Manchester → Concord → Franconia Notch → Vermont",["Manchester, New Hampshire","Concord, New Hampshire","Berlin, New Hampshire"]],
+ ["New Hampshire","I-95","Seacoast: Massachusetts line → Portsmouth → Maine",["Portsmouth, New Hampshire"]],
+ ["New Hampshire","I-293","Manchester–Hooksett (Everett Turnpike leg)",["Manchester, New Hampshire"]],
+ ["New Hampshire","I-393","Concord → Pembroke",["Concord, New Hampshire"]],
+ ["Vermont","I-89","New Hampshire line → Montpelier → Burlington → Canada (Highgate)",["Montpelier, Vermont","Burlington, Vermont"]],
+ ["Vermont","I-91","Massachusetts line → Brattleboro → White River Junction → Derby Line (Canada)",["Brattleboro, Vermont","Newport, Vermont"]],
+ ["Vermont","I-93","New Hampshire line (Waterford) → I-91 near St. Johnsbury",["Berlin, New Hampshire","Newport, Vermont"]],
+ ["Vermont","I-189","South Burlington spur, US 7 ↔ I-89",["Burlington, Vermont"]],
+ ["Rhode Island","I-95","Connecticut line → Warwick → Providence → Pawtucket → Massachusetts",["Warwick, Rhode Island","Providence, Rhode Island","Pawtucket, Rhode Island"]],
+ ["Rhode Island","I-195","Providence → East Providence → Massachusetts",["Providence, Rhode Island"]],
+ ["Rhode Island","I-295","Warwick → Johnston → Cumberland → Massachusetts",["Warwick, Rhode Island","Pawtucket, Rhode Island"]]];
+const WMO={0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Rime fog",51:"Light drizzle",53:"Drizzle",55:"Dense drizzle",56:"Light freezing drizzle",57:"Freezing drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",66:"Light freezing rain",67:"Freezing rain",71:"Light snow",73:"Snow",75:"Heavy snow",77:"Snow grains",80:"Light rain showers",81:"Rain showers",82:"Violent rain showers",85:"Light snow showers",86:"Snow showers",95:"Thunderstorms",96:"Thunderstorms with hail",99:"Thunderstorms with hail"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const titleCase=s=>String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+async function getJSON(url){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),8000);try{const r=await fetch(url,{signal:ctl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function loadConditions(){
+  const names=Object.keys(POINTS);
+  try{
+    const q="latitude="+names.map(n=>POINTS[n][0]).join(",")+"&longitude="+names.map(n=>POINTS[n][1]).join(",")+
+      "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=2";
+    const d=await getJSON("https://api.open-meteo.com/v1/forecast?"+q);
+    const arr=Array.isArray(d)?d:[d],by={};names.forEach((n,i)=>by[n]=arr[i]);
+    const stamp=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+    document.getElementById("stamp").textContent="Representative-point conditions fetched "+stamp+" ET · Open-Meteo supplementary model data, labelled model, not an NWS observation · refreshes every 10 minutes.";
+    let html="",lastState="";
+    for(const [state,route,desc,pts] of ROUTES){
+      if(state!==lastState){html+='<h2 class="state-head">'+state+" interstates ("+ROUTES.filter(r=>r[0]===state).length+")</h2><div class=\"route-grid\">";if(lastState)html=html.replace('<h2 class="state-head">','</div><h2 class="state-head">');lastState=state;}
+      html+='<article class="route-card"><h3><span class="shield">'+route+'</span> '+state+'</h3><p>'+esc(desc)+'</p>'+
+        pts.map(n=>{const it=by[n];if(!it||!it.current)return '<div class="pt"><strong>'+esc(n)+'</strong><br>Model point unavailable.</div>';
+          const c=it.current,dy=it.daily;
+          return '<div class="pt"><strong>'+esc(n)+'</strong><div class="t">'+Math.round(c.temperature_2m)+'°F</div>'+
+          esc(WMO[c.weather_code]||"Conditions not reported")+' · feels '+Math.round(c.apparent_temperature)+'°F · wind '+Math.round(c.wind_speed_10m)+' mph gusting '+Math.round(c.wind_gusts_10m)+
+          '<br>Today '+Math.round(dy.temperature_2m_max[0])+'°/'+Math.round(dy.temperature_2m_min[0])+'° · tomorrow '+Math.round(dy.temperature_2m_max[1])+'°/'+Math.round(dy.temperature_2m_min[1])+'°'+
+          (dy.precipitation_probability_max[0]!=null?' · precip chance '+dy.precipitation_probability_max[0]+'%':'')+'</div>'}).join("")+"</article>";
+    }
+    document.getElementById("routes").innerHTML=html+"</div>";
+  }catch(e){
+    document.getElementById("stamp").textContent="Live model feed unavailable right now — no substitute numbers shown.";
+    document.getElementById("routes").innerHTML="<p>Interstate conditions unavailable right now. Official warnings: weather.gov; road conditions: state DOT 511.</p>";
+  }
+}
+async function loadAlerts(){
+  const states=[["ME","Maine"],["NH","New Hampshire"],["VT","Vermont"],["RI","Rhode Island"]];
+  const parts=[];
+  for(const [code,name] of states){
+    try{
+      const d=await getJSON("https://api.weather.gov/alerts/active?area="+code);
+      const items=(d.features||[]).map(f=>f.properties);
+      parts.push("<strong>"+name+":</strong> "+(items.length?items.map(a=>esc(titleCase(a.event))+" ("+esc(a.areaDesc||"")+")").join(" · "):"no NWS alerts returned at this check"));
+    }catch(e){parts.push("<strong>"+name+":</strong> NWS alert feed unavailable — this does not mean no alerts; check weather.gov")}
+  }
+  document.getElementById("alerts").innerHTML="<strong>Active NWS alerts by state</strong> (checked "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})+" ET):<br>"+parts.join("<br>");
+}
+loadConditions();loadAlerts();setInterval(()=>{loadConditions();loadAlerts()},600000);
+</script></body></html>
