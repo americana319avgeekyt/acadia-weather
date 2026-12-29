@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-29T13:58:01Z",
-  "checked_at_et": "2026-12-29 8:58 AM EST",
+  "checked_at_utc": "2026-12-29T14:43:57Z",
+  "checked_at_et": "2026-12-29 9:43 AM EST",
   "site": "Acadia Weather — https://americana319avgeekyt.github.io/acadia-weather/",
   "coverage": "All of Maine, New Hampshire, Vermont, Rhode Island, New Brunswick, Québec, Prince Edward Island and Nova Scotia (Dec 28, 2026 redo); exactly 10 offices: Madawaska (Northern Maine), Augusta (Southern Maine + NH/ME border), Nashua (rest of NH + Canadian-bordering VT), Burlington (Vermont), Pawtucket (Rhode Island), Edmundston (NB West), Oromocto (NB East), Montréal (Québec), Charlottetown (PEI), Amherst (Nova Scotia); 62 representative cities in assets/js/config.js; 23 Upper Saint John Valley communities retained as home region. Clayton Lake/Grand Falls/Pohénégamook are covered towns, not offices (Clayton Lake office is Weather in the NMW's).",
   "note": "Every value in this file was verified fresh this run from its live source — no stale values are carried forward. If a source was unavailable this run, its values are omitted entirely (unavailable, never zero/no-alerts). The site itself stays live-only: panels fetch live from the APIs on load; this file is a data record, not displayed values. Every value carries its source and observation time.",
@@ -101,29 +101,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KFVE",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T14:02:00+00:00",
         "temperature_c": -0.6,
         "temperature_f": 30.9,
-        "condition": "",
-        "dew_point_c": -2.8,
-        "dew_point_f": 27.0,
+        "condition": "Unknown Precipitation and Fog/Mist",
+        "dew_point_c": -2.2,
+        "dew_point_f": 28.0,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 100440,
-        "pressure_inhg": 29.66,
-        "pressure_hpa": 1004.4,
+        "pressure_pa": 100310,
+        "pressure_inhg": 29.62,
+        "pressure_hpa": 1003.1,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": -0.6,
         "feels_like_f": 30.9,
-        "humidity_pct": 85.061084990212,
-        "raw_metar": "KFVE 291253Z AUTO 05015G35KT 020V100 4SM -SN BR OVC017 M01/M03 A2966 RMK AO2 PK WND 05042/1212 UPB44E47SNE44B47 SLP054 P0000 T10061028",
+        "humidity_pct": 88.924724726703,
+        "raw_metar": "KFVE 291402Z AUTO 04020G35KT 3SM UP BR OVC015 M01/M02 A2962 RMK AO2 PK WND 04035/1401 P0000 T10061022",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 36,
-      "today_short_forecast": "Light Snow then Slight Chance Sleet",
+      "today_short_forecast": "Sleet then Slight Chance Sleet",
       "tonight_low_f": 23,
       "tonight_short_forecast": "Rain And Snow Likely",
       "periods": [
@@ -132,8 +132,8 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Light Snow then Slight Chance Sleet",
-          "wind": "7 to 20 mph NE",
+          "short_forecast": "Sleet then Slight Chance Sleet",
+          "wind": "7 to 18 mph NE",
           "precip_chance_pct": 99
         },
         {
@@ -266,29 +266,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KFVE",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T14:02:00+00:00",
         "temperature_c": -0.6,
         "temperature_f": 30.9,
-        "condition": "",
-        "dew_point_c": -2.8,
-        "dew_point_f": 27.0,
+        "condition": "Unknown Precipitation and Fog/Mist",
+        "dew_point_c": -2.2,
+        "dew_point_f": 28.0,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 100440,
-        "pressure_inhg": 29.66,
-        "pressure_hpa": 1004.4,
+        "pressure_pa": 100310,
+        "pressure_inhg": 29.62,
+        "pressure_hpa": 1003.1,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": -0.6,
         "feels_like_f": 30.9,
-        "humidity_pct": 85.061084990212,
-        "raw_metar": "KFVE 291253Z AUTO 05015G35KT 020V100 4SM -SN BR OVC017 M01/M03 A2966 RMK AO2 PK WND 05042/1212 UPB44E47SNE44B47 SLP054 P0000 T10061028",
+        "humidity_pct": 88.924724726703,
+        "raw_metar": "KFVE 291402Z AUTO 04020G35KT 3SM UP BR OVC015 M01/M02 A2962 RMK AO2 PK WND 04035/1401 P0000 T10061022",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 36,
-      "today_short_forecast": "Sleet And Patchy Blowing Snow then Slight Chance Sleet",
+      "today_short_forecast": "Sleet then Slight Chance Sleet",
       "tonight_low_f": 24,
       "tonight_short_forecast": "Rain And Snow Likely",
       "periods": [
@@ -297,8 +297,8 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Sleet And Patchy Blowing Snow then Slight Chance Sleet",
-          "wind": "8 to 20 mph NE",
+          "short_forecast": "Sleet then Slight Chance Sleet",
+          "wind": "8 to 18 mph NE",
           "precip_chance_pct": 99
         },
         {
@@ -431,29 +431,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KFVE",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T14:02:00+00:00",
         "temperature_c": -0.6,
         "temperature_f": 30.9,
-        "condition": "",
-        "dew_point_c": -2.8,
-        "dew_point_f": 27.0,
+        "condition": "Unknown Precipitation and Fog/Mist",
+        "dew_point_c": -2.2,
+        "dew_point_f": 28.0,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 100440,
-        "pressure_inhg": 29.66,
-        "pressure_hpa": 1004.4,
+        "pressure_pa": 100310,
+        "pressure_inhg": 29.62,
+        "pressure_hpa": 1003.1,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": -0.6,
         "feels_like_f": 30.9,
-        "humidity_pct": 85.061084990212,
-        "raw_metar": "KFVE 291253Z AUTO 05015G35KT 020V100 4SM -SN BR OVC017 M01/M03 A2966 RMK AO2 PK WND 05042/1212 UPB44E47SNE44B47 SLP054 P0000 T10061028",
+        "humidity_pct": 88.924724726703,
+        "raw_metar": "KFVE 291402Z AUTO 04020G35KT 3SM UP BR OVC015 M01/M02 A2962 RMK AO2 PK WND 04035/1401 P0000 T10061022",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 37,
-      "today_short_forecast": "Sleet",
+      "today_short_forecast": "Slight Chance Sleet",
       "tonight_low_f": 25,
       "tonight_short_forecast": "Rain And Snow Likely",
       "periods": [
@@ -462,8 +462,8 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 37,
-          "short_forecast": "Sleet",
-          "wind": "6 to 21 mph NE",
+          "short_forecast": "Slight Chance Sleet",
+          "wind": "6 to 20 mph NE",
           "precip_chance_pct": 99
         },
         {
@@ -596,25 +596,25 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KFVE",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T14:02:00+00:00",
         "temperature_c": -0.6,
         "temperature_f": 30.9,
-        "condition": "",
-        "dew_point_c": -2.8,
-        "dew_point_f": 27.0,
+        "condition": "Unknown Precipitation and Fog/Mist",
+        "dew_point_c": -2.2,
+        "dew_point_f": 28.0,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 100440,
-        "pressure_inhg": 29.66,
-        "pressure_hpa": 1004.4,
+        "pressure_pa": 100310,
+        "pressure_inhg": 29.62,
+        "pressure_hpa": 1003.1,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": -0.6,
         "feels_like_f": 30.9,
-        "humidity_pct": 85.061084990212,
-        "raw_metar": "KFVE 291253Z AUTO 05015G35KT 020V100 4SM -SN BR OVC017 M01/M03 A2966 RMK AO2 PK WND 05042/1212 UPB44E47SNE44B47 SLP054 P0000 T10061028",
+        "humidity_pct": 88.924724726703,
+        "raw_metar": "KFVE 291402Z AUTO 04020G35KT 3SM UP BR OVC015 M01/M02 A2962 RMK AO2 PK WND 04035/1401 P0000 T10061022",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 36,
@@ -628,7 +628,7 @@
           "is_daytime": true,
           "temperature_f": 36,
           "short_forecast": "Sleet",
-          "wind": "8 to 21 mph NE",
+          "wind": "8 to 20 mph NE",
           "precip_chance_pct": 99
         },
         {
@@ -793,7 +793,7 @@
           "is_daytime": true,
           "temperature_f": 32,
           "short_forecast": "Snow",
-          "wind": "7 to 14 mph NE",
+          "wind": "7 to 14 mph N",
           "precip_chance_pct": 98
         },
         {
@@ -926,9 +926,9 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "K40B",
-        "observed_at": "2026-12-29T12:20:00+00:00",
-        "temperature_c": -2,
-        "temperature_f": 28.4,
+        "observed_at": "2026-12-29T13:20:00+00:00",
+        "temperature_c": -1,
+        "temperature_f": 30.2,
         "condition": "",
         "dew_point_c": null,
         "dew_point_f": null,
@@ -939,16 +939,16 @@
         "pressure_pa": null,
         "pressure_inhg": null,
         "pressure_hpa": null,
-        "wind_chill_c": -5.4679108716,
+        "wind_chill_c": -4.2808621861116665,
         "heat_index_c": null,
-        "feels_like_c": -5.4679108716,
-        "feels_like_f": 22.2,
+        "feels_like_c": -4.2808621861116665,
+        "feels_like_f": 24.3,
         "humidity_pct": null,
         "raw_metar": "",
         "source": "NWS api.weather.gov/stations/K40B/observations/latest"
       },
       "today_high_f": 34,
-      "today_short_forecast": "Slight Chance Sleet",
+      "today_short_forecast": "Rain And Snow",
       "tonight_low_f": 20,
       "tonight_short_forecast": "Chance Light Snow",
       "periods": [
@@ -957,8 +957,8 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 34,
-          "short_forecast": "Slight Chance Sleet",
-          "wind": "7 to 16 mph N",
+          "short_forecast": "Rain And Snow",
+          "wind": "7 to 15 mph N",
           "precip_chance_pct": 96
         },
         {
@@ -1091,29 +1091,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KFVE",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T14:02:00+00:00",
         "temperature_c": -0.6,
         "temperature_f": 30.9,
-        "condition": "",
-        "dew_point_c": -2.8,
-        "dew_point_f": 27.0,
+        "condition": "Unknown Precipitation and Fog/Mist",
+        "dew_point_c": -2.2,
+        "dew_point_f": 28.0,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 100440,
-        "pressure_inhg": 29.66,
-        "pressure_hpa": 1004.4,
+        "pressure_pa": 100310,
+        "pressure_inhg": 29.62,
+        "pressure_hpa": 1003.1,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": -0.6,
         "feels_like_f": 30.9,
-        "humidity_pct": 85.061084990212,
-        "raw_metar": "KFVE 291253Z AUTO 05015G35KT 020V100 4SM -SN BR OVC017 M01/M03 A2966 RMK AO2 PK WND 05042/1212 UPB44E47SNE44B47 SLP054 P0000 T10061028",
+        "humidity_pct": 88.924724726703,
+        "raw_metar": "KFVE 291402Z AUTO 04020G35KT 3SM UP BR OVC015 M01/M02 A2962 RMK AO2 PK WND 04035/1401 P0000 T10061022",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 36,
-      "today_short_forecast": "Light Snow And Patchy Blowing Snow then Rain And Snow",
+      "today_short_forecast": "Sleet then Rain And Snow",
       "tonight_low_f": 23,
       "tonight_short_forecast": "Rain And Snow Likely",
       "periods": [
@@ -1122,8 +1122,8 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 36,
-          "short_forecast": "Light Snow And Patchy Blowing Snow then Rain And Snow",
-          "wind": "8 to 17 mph NE",
+          "short_forecast": "Sleet then Rain And Snow",
+          "wind": "8 to 16 mph NE",
           "precip_chance_pct": 99
         },
         {
@@ -1256,25 +1256,25 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KFVE",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T14:02:00+00:00",
         "temperature_c": -0.6,
         "temperature_f": 30.9,
-        "condition": "",
-        "dew_point_c": -2.8,
-        "dew_point_f": 27.0,
+        "condition": "Unknown Precipitation and Fog/Mist",
+        "dew_point_c": -2.2,
+        "dew_point_f": 28.0,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 100440,
-        "pressure_inhg": 29.66,
-        "pressure_hpa": 1004.4,
+        "pressure_pa": 100310,
+        "pressure_inhg": 29.62,
+        "pressure_hpa": 1003.1,
         "wind_chill_c": null,
         "heat_index_c": null,
         "feels_like_c": -0.6,
         "feels_like_f": 30.9,
-        "humidity_pct": 85.061084990212,
-        "raw_metar": "KFVE 291253Z AUTO 05015G35KT 020V100 4SM -SN BR OVC017 M01/M03 A2966 RMK AO2 PK WND 05042/1212 UPB44E47SNE44B47 SLP054 P0000 T10061028",
+        "humidity_pct": 88.924724726703,
+        "raw_metar": "KFVE 291402Z AUTO 04020G35KT 3SM UP BR OVC015 M01/M02 A2962 RMK AO2 PK WND 04035/1401 P0000 T10061022",
         "source": "NWS api.weather.gov/stations/KFVE/observations/latest"
       },
       "today_high_f": 35,
@@ -1288,7 +1288,7 @@
           "is_daytime": true,
           "temperature_f": 35,
           "short_forecast": "Light Snow",
-          "wind": "7 to 16 mph NE",
+          "wind": "7 to 15 mph NE",
           "precip_chance_pct": 97
         },
         {
@@ -1421,16 +1421,16 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KBGR",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T13:53:00+00:00",
         "temperature_c": 4.4,
         "temperature_f": 39.9,
-        "condition": "",
+        "condition": "Light Rain and Fog/Mist",
         "dew_point_c": 3.3,
         "dew_point_f": 37.9,
         "wind_speed_kmh": 16.56,
         "wind_speed_mph": 10.3,
-        "wind_direction_deg": 20,
-        "wind_direction": "NNE",
+        "wind_direction_deg": 10,
+        "wind_direction": "N",
         "pressure_pa": 99590,
         "pressure_inhg": 29.41,
         "pressure_hpa": 995.9,
@@ -1439,7 +1439,7 @@
         "feels_like_c": 0.7886784671072222,
         "feels_like_f": 33.4,
         "humidity_pct": 92.560961924407,
-        "raw_metar": "KBGR 291253Z 02009KT 4SM -RA BR SCT006 OVC009 04/03 A2941 RMK AO2 SLP958 P0009 T00440033 $",
+        "raw_metar": "KBGR 291353Z 01009KT 4SM -RA BR OVC005 04/03 A2941 RMK AO2 SLP960 P0001 T00440033",
         "source": "NWS api.weather.gov/stations/KBGR/observations/latest"
       },
       "today_high_f": 49,
@@ -1453,8 +1453,8 @@
           "is_daytime": true,
           "temperature_f": 49,
           "short_forecast": "Light Rain",
-          "wind": "9 mph SE",
-          "precip_chance_pct": 93
+          "wind": "9 mph S",
+          "precip_chance_pct": 90
         },
         {
           "name": "Tonight",
@@ -1586,25 +1586,25 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KAUG",
-        "observed_at": "2026-12-29T12:53:00+00:00",
+        "observed_at": "2026-12-29T13:53:00+00:00",
         "temperature_c": 3.3,
         "temperature_f": 37.9,
-        "condition": "",
+        "condition": "Fog/Mist",
         "dew_point_c": 2.8,
         "dew_point_f": 37.0,
-        "wind_speed_kmh": 24.12,
-        "wind_speed_mph": 15.0,
+        "wind_speed_kmh": 22.32,
+        "wind_speed_mph": 13.9,
         "wind_direction_deg": 10,
         "wind_direction": "N",
-        "pressure_pa": 99560,
-        "pressure_inhg": 29.4,
-        "pressure_hpa": 995.6,
-        "wind_chill_c": -1.5548796899944444,
+        "pressure_pa": 99590,
+        "pressure_inhg": 29.41,
+        "pressure_hpa": 995.9,
+        "wind_chill_c": -1.3485238458827777,
         "heat_index_c": null,
-        "feels_like_c": -1.5548796899944444,
-        "feels_like_f": 29.2,
+        "feels_like_c": -1.3485238458827777,
+        "feels_like_f": 29.6,
         "humidity_pct": 96.525179740444,
-        "raw_metar": "KAUG 291253Z AUTO 01013G22KT 9SM OVC006 03/03 A2940 RMK AO2 RAE39 SLP959 P0001 T00330028",
+        "raw_metar": "KAUG 291353Z AUTO 01012KT 2 1/2SM BR OVC005 03/03 A2941 RMK AO2 SLP960 T00330028",
         "source": "NWS api.weather.gov/stations/KAUG/observations/latest"
       },
       "today_high_f": 45,
@@ -1751,29 +1751,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KPWM",
-        "observed_at": "2026-12-29T12:51:00+00:00",
-        "temperature_c": 3.9,
-        "temperature_f": 39.0,
-        "condition": "",
+        "observed_at": "2026-12-29T13:51:00+00:00",
+        "temperature_c": 4.4,
+        "temperature_f": 39.9,
+        "condition": "Light Drizzle",
         "dew_point_c": 3.3,
         "dew_point_f": 37.9,
-        "wind_speed_kmh": 22.32,
-        "wind_speed_mph": 13.9,
-        "wind_direction_deg": 350,
-        "wind_direction": "N",
-        "pressure_pa": 99460,
-        "pressure_inhg": 29.37,
-        "pressure_hpa": 994.6,
-        "wind_chill_c": -0.5849497477527777,
+        "wind_speed_kmh": 18.36,
+        "wind_speed_mph": 11.4,
+        "wind_direction_deg": 340,
+        "wind_direction": "NNW",
+        "pressure_pa": 99560,
+        "pressure_inhg": 29.4,
+        "pressure_hpa": 995.6,
+        "wind_chill_c": 0.537772442095,
         "heat_index_c": null,
-        "feels_like_c": -0.5849497477527777,
-        "feels_like_f": 30.9,
-        "humidity_pct": 95.862962320942,
-        "raw_metar": "KPWM 291251Z 35012KT 7SM OVC007 04/03 A2937 RMK AO2 SLP946 T00390033",
+        "feels_like_c": 0.537772442095,
+        "feels_like_f": 33.0,
+        "humidity_pct": 92.560961924407,
+        "raw_metar": "KPWM 291351Z 34010KT 8SM -DZ OVC008 04/03 A2940 RMK AO2 DZB49 SLP956 P0000 T00440033",
         "source": "NWS api.weather.gov/stations/KPWM/observations/latest"
       },
       "today_high_f": 47,
-      "today_short_forecast": "Light Rain then Cloudy",
+      "today_short_forecast": "Light Rain Likely then Cloudy",
       "tonight_low_f": 32,
       "tonight_short_forecast": "Mostly Cloudy",
       "periods": [
@@ -1782,9 +1782,9 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 47,
-          "short_forecast": "Light Rain then Cloudy",
-          "wind": "10 to 15 mph W",
-          "precip_chance_pct": 78
+          "short_forecast": "Light Rain Likely then Cloudy",
+          "wind": "10 mph W",
+          "precip_chance_pct": 73
         },
         {
           "name": "Tonight",
@@ -1916,29 +1916,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KASH",
-        "observed_at": "2026-12-29T13:30:00+00:00",
-        "temperature_c": 4,
-        "temperature_f": 39.2,
-        "condition": "Rain and Fog/Mist",
+        "observed_at": "2026-12-29T13:56:00+00:00",
+        "temperature_c": 3.9,
+        "temperature_f": 39.0,
+        "condition": "Cloudy",
         "dew_point_c": null,
         "dew_point_f": null,
         "wind_speed_kmh": null,
         "wind_speed_mph": null,
         "wind_direction_deg": null,
         "wind_direction": null,
-        "pressure_pa": 99760,
-        "pressure_inhg": 29.46,
-        "pressure_hpa": 997.6,
+        "pressure_pa": 99830,
+        "pressure_inhg": 29.48,
+        "pressure_hpa": 998.3,
         "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": 4,
-        "feels_like_f": 39.2,
+        "feels_like_c": 3.9,
+        "feels_like_f": 39.0,
         "humidity_pct": null,
-        "raw_metar": "KASH 291330Z 31011KT 3SM RA BR SCT015 OVC031 04/03 A2946 RMK AO2 P0001",
+        "raw_metar": "KASH 291356Z 32012G17KT 5SM OVC033 04/02 A2948 RMK AO2 RAE52 SLP983 P0001 T00390022",
         "source": "NWS api.weather.gov/stations/KASH/observations/latest"
       },
       "today_high_f": 45,
-      "today_short_forecast": "Chance Light Rain then Mostly Cloudy",
+      "today_short_forecast": "Slight Chance Light Rain then Partly Sunny",
       "tonight_low_f": 27,
       "tonight_short_forecast": "Partly Cloudy",
       "periods": [
@@ -1947,9 +1947,9 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 45,
-          "short_forecast": "Chance Light Rain then Mostly Cloudy",
+          "short_forecast": "Slight Chance Light Rain then Partly Sunny",
           "wind": "5 to 10 mph W",
-          "precip_chance_pct": 34
+          "precip_chance_pct": 21
         },
         {
           "name": "Tonight",
@@ -2081,25 +2081,25 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KMHT",
-        "observed_at": "2026-12-29T13:08:00+00:00",
-        "temperature_c": null,
-        "temperature_f": null,
-        "condition": "",
-        "dew_point_c": null,
-        "dew_point_f": null,
-        "wind_speed_kmh": null,
-        "wind_speed_mph": null,
-        "wind_direction_deg": null,
-        "wind_direction": null,
-        "pressure_pa": null,
-        "pressure_inhg": null,
-        "pressure_hpa": null,
-        "wind_chill_c": null,
+        "observed_at": "2026-12-29T13:53:00+00:00",
+        "temperature_c": 3.3,
+        "temperature_f": 37.9,
+        "condition": "Light Rain",
+        "dew_point_c": 1.1,
+        "dew_point_f": 34.0,
+        "wind_speed_kmh": 20.52,
+        "wind_speed_mph": 12.8,
+        "wind_direction_deg": 330,
+        "wind_direction": "NNW",
+        "pressure_pa": 99760,
+        "pressure_inhg": 29.46,
+        "pressure_hpa": 997.6,
+        "wind_chill_c": -1.1276815995466667,
         "heat_index_c": null,
-        "feels_like_c": null,
-        "feels_like_f": null,
-        "humidity_pct": null,
-        "raw_metar": "KMHT 291308Z 33009KT 10SM -RA BKN011 OVC030 03/02 A2944 RMK AO2 P0000 T00330017",
+        "feels_like_c": -1.1276815995466667,
+        "feels_like_f": 30.0,
+        "humidity_pct": 85.496461459529,
+        "raw_metar": "KMHT 291353Z 33011KT 10SM -RA OVC011 03/01 A2946 RMK AO2 SLP992 P0001 T00330011",
         "source": "NWS api.weather.gov/stations/KMHT/observations/latest"
       },
       "today_high_f": 43,
@@ -2113,8 +2113,8 @@
           "is_daytime": true,
           "temperature_f": 43,
           "short_forecast": "Chance Light Rain then Mostly Cloudy",
-          "wind": "10 to 15 mph NW",
-          "precip_chance_pct": 54
+          "wind": "10 to 15 mph W",
+          "precip_chance_pct": 38
         },
         {
           "name": "Tonight",
@@ -2246,29 +2246,29 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KBTV",
-        "observed_at": "2026-12-29T13:04:00+00:00",
-        "temperature_c": -1.1,
-        "temperature_f": 30.0,
-        "condition": "",
+        "observed_at": "2026-12-29T13:54:00+00:00",
+        "temperature_c": -0.6,
+        "temperature_f": 30.9,
+        "condition": "Cloudy",
         "dew_point_c": -1.7,
         "dew_point_f": 28.9,
-        "wind_speed_kmh": 20.52,
-        "wind_speed_mph": 12.8,
-        "wind_direction_deg": 350,
-        "wind_direction": "N",
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
         "pressure_pa": 100370,
         "pressure_inhg": 29.64,
         "pressure_hpa": 1003.7,
-        "wind_chill_c": -6.688940152628334,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": -6.688940152628334,
-        "feels_like_f": 20.0,
-        "humidity_pct": 95.693762070855,
-        "raw_metar": "KBTV 291304Z 35011KT 5SM -SN BR BKN009 BKN017 OVC032 M01/M02 A2964 RMK AO2 P0000 T10111017 $",
+        "feels_like_c": -0.6,
+        "feels_like_f": 30.9,
+        "humidity_pct": 92.262580702357,
+        "raw_metar": "KBTV 291354Z 34013KT 7SM FEW010 BKN017 OVC023 M01/M02 A2964 RMK AO2 SNE54 SLP039 P0000 T10061017 $",
         "source": "NWS api.weather.gov/stations/KBTV/observations/latest"
       },
       "today_high_f": 34,
-      "today_short_forecast": "Light Snow",
+      "today_short_forecast": "Light Snow Likely",
       "tonight_low_f": 26,
       "tonight_short_forecast": "Light Snow",
       "periods": [
@@ -2277,9 +2277,9 @@
           "start": "2026-12-29",
           "is_daytime": true,
           "temperature_f": 34,
-          "short_forecast": "Light Snow",
-          "wind": "14 to 23 mph N",
-          "precip_chance_pct": 95
+          "short_forecast": "Light Snow Likely",
+          "wind": "14 to 22 mph N",
+          "precip_chance_pct": 72
         },
         {
           "name": "Tonight",
@@ -2411,25 +2411,25 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KSFZ",
-        "observed_at": "2026-12-29T12:56:00+00:00",
-        "temperature_c": 5,
-        "temperature_f": 41.0,
-        "condition": "",
+        "observed_at": "2026-12-29T13:56:00+00:00",
+        "temperature_c": 3.9,
+        "temperature_f": 39.0,
+        "condition": "Fog",
         "dew_point_c": null,
         "dew_point_f": null,
-        "wind_speed_kmh": 16.56,
-        "wind_speed_mph": 10.3,
-        "wind_direction_deg": 280,
-        "wind_direction": "W",
-        "pressure_pa": 99800,
-        "pressure_inhg": 29.47,
-        "pressure_hpa": 998.0,
-        "wind_chill_c": 1.5340329458505555,
+        "wind_speed_kmh": null,
+        "wind_speed_mph": null,
+        "wind_direction_deg": null,
+        "wind_direction": null,
+        "pressure_pa": 99930,
+        "pressure_inhg": 29.51,
+        "pressure_hpa": 999.3,
+        "wind_chill_c": null,
         "heat_index_c": null,
-        "feels_like_c": 1.5340329458505555,
-        "feels_like_f": 34.8,
+        "feels_like_c": 3.9,
+        "feels_like_f": 39.0,
         "humidity_pct": null,
-        "raw_metar": "KSFZ 291256Z AUTO 28009KT M1/4SM FG OVC005 05/05 A2947 RMK AO2 CIG 003V010 SLP981 T00500050 PWINO $",
+        "raw_metar": "KSFZ 291356Z AUTO 29011KT M1/4SM FG OVC007 04/04 A2951 RMK AO2 CIG 004V010 SLP997 T00390039 $",
         "source": "NWS api.weather.gov/stations/KSFZ/observations/latest"
       },
       "today_high_f": 47,
@@ -2444,7 +2444,7 @@
           "temperature_f": 47,
           "short_forecast": "Partly Sunny",
           "wind": "7 to 12 mph W",
-          "precip_chance_pct": 8
+          "precip_chance_pct": 6
         },
         {
           "name": "Tonight",
@@ -2576,25 +2576,25 @@
       "forecast_updated": null,
       "observation": {
         "station_id": "KPVD",
-        "observed_at": "2026-12-29T13:01:00+00:00",
-        "temperature_c": 6.1,
-        "temperature_f": 43.0,
-        "condition": "",
-        "dew_point_c": 5,
-        "dew_point_f": 41.0,
+        "observed_at": "2026-12-29T13:51:00+00:00",
+        "temperature_c": 5,
+        "temperature_f": 41.0,
+        "condition": "Mostly Cloudy",
+        "dew_point_c": 3.3,
+        "dew_point_f": 37.9,
         "wind_speed_kmh": 14.76,
         "wind_speed_mph": 9.2,
-        "wind_direction_deg": 300,
+        "wind_direction_deg": 290,
         "wind_direction": "WNW",
-        "pressure_pa": 99830,
-        "pressure_inhg": 29.48,
-        "pressure_hpa": 998.3,
-        "wind_chill_c": 3.1562287793155557,
+        "pressure_pa": 99970,
+        "pressure_inhg": 29.52,
+        "pressure_hpa": 999.7,
+        "wind_chill_c": 1.8022022514372222,
         "heat_index_c": null,
-        "feels_like_c": 3.1562287793155557,
-        "feels_like_f": 37.7,
-        "humidity_pct": 92.658542027292,
-        "raw_metar": "KPVD 291301Z 30008KT 7SM FEW010 BKN026 BKN037 06/05 A2948 RMK AO2 T00610050 $",
+        "feels_like_c": 1.8022022514372222,
+        "feels_like_f": 35.2,
+        "humidity_pct": 88.764904189773,
+        "raw_metar": "KPVD 291351Z 29008KT 10SM SCT012 BKN037 BKN045 05/03 A2952 RMK AO2 SLP997 T00500033 $",
         "source": "NWS api.weather.gov/stations/KPVD/observations/latest"
       },
       "today_high_f": 47,
@@ -2609,7 +2609,7 @@
           "temperature_f": 47,
           "short_forecast": "Partly Sunny",
           "wind": "7 to 13 mph W",
-          "precip_chance_pct": 7
+          "precip_chance_pct": 6
         },
         {
           "name": "Tonight",
@@ -2738,32 +2738,39 @@
         "active": 8,
         "events": [
           {
+            "event": "Winter Weather Advisory",
+            "headline": "Winter Weather Advisory issued December 29 at 9:32AM EST until December 29 at 10:00AM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
+            "ends": "2026-12-29T10:00:00-05:00",
+            "area": "Northeast Aroostook"
+          },
+          {
+            "event": "Winter Weather Advisory",
+            "headline": "Winter Weather Advisory issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
+            "ends": "2026-12-29T13:00:00-05:00",
+            "area": "Northern Piscataquis"
+          },
+          {
+            "event": "Winter Storm Warning",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
+            "ends": "2026-12-29T13:00:00-05:00",
+            "area": "Northwest Aroostook; Northern Somerset"
+          },
+          {
+            "event": "Flood Watch",
+            "headline": "Flood Watch issued December 29 at 9:07AM EST until December 29 at 7:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:07:00-05:00",
+            "ends": "2026-12-29T19:00:00-05:00",
+            "area": "Central Penobscot; Southern Penobscot; Interior Hancock; Central Washington; Coastal Hancock; Coastal Washington; Southern Piscataquis; Northern Washington"
+          },
+          {
             "event": "Flood Advisory",
             "headline": "Flood Advisory issued December 29 at 8:23AM EST until December 29 at 11:15AM EST by NWS Caribou ME",
             "onset": "2026-12-29T08:23:00-05:00",
             "ends": "2026-12-29T11:15:00-05:00",
             "area": "Washington, ME"
-          },
-          {
-            "event": "Winter Weather Advisory",
-            "headline": "Winter Weather Advisory issued December 29 at 6:07AM EST until December 29 at 10:00AM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
-            "ends": "2026-12-29T10:00:00-05:00",
-            "area": "Northeast Aroostook"
-          },
-          {
-            "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
-            "ends": "2026-12-29T13:00:00-05:00",
-            "area": "Northwest Aroostook; Northern Somerset"
-          },
-          {
-            "event": "Winter Weather Advisory",
-            "headline": "Winter Weather Advisory issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
-            "ends": "2026-12-29T13:00:00-05:00",
-            "area": "Northern Piscataquis"
           },
           {
             "event": "Flood Watch",
@@ -2785,13 +2792,6 @@
             "onset": "2026-12-29T01:31:00-05:00",
             "ends": "2026-12-29T10:00:00-05:00",
             "area": "Northern Oxford; Northern Franklin; Central Somerset; Northern Coos; Southern Coos"
-          },
-          {
-            "event": "Flood Watch",
-            "headline": "Flood Watch issued December 29 at 1:21AM EST until December 29 at 7:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T01:21:00-05:00",
-            "ends": "2026-12-29T19:00:00-05:00",
-            "area": "Central Penobscot; Southern Penobscot; Interior Hancock; Central Washington; Coastal Hancock; Coastal Washington; Southern Piscataquis; Northern Washington"
           }
         ]
       },
@@ -2855,7 +2855,7 @@
         ]
       },
       "RI": {
-        "active": 7,
+        "active": 6,
         "events": [
           {
             "event": "Flood Warning",
@@ -2898,13 +2898,6 @@
             "onset": "2026-12-29T07:48:00-05:00",
             "ends": null,
             "area": "Washington, RI"
-          },
-          {
-            "event": "Flood Warning",
-            "headline": "Flood Warning issued December 29 at 6:22AM EST until December 29 at 9:00AM EST by NWS Boston/Norton MA",
-            "onset": "2026-12-29T06:22:00-05:00",
-            "ends": "2026-12-29T09:00:00-05:00",
-            "area": "Providence, RI"
           }
         ]
       },
@@ -2913,8 +2906,8 @@
         "events": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2925,8 +2918,8 @@
         "events": [
           {
             "event": "Winter Weather Advisory",
-            "headline": "Winter Weather Advisory issued December 29 at 6:07AM EST until December 29 at 10:00AM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Weather Advisory issued December 29 at 9:32AM EST until December 29 at 10:00AM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T10:00:00-05:00",
             "area": "Northeast Aroostook"
           }
@@ -2936,8 +2929,8 @@
         "madawaska": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2945,8 +2938,8 @@
         "frenchville": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2954,8 +2947,8 @@
         "grand-isle": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2963,8 +2956,8 @@
         "st-agatha": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2972,8 +2965,8 @@
         "estcourt-station": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2981,8 +2974,8 @@
         "clayton-lake": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2990,8 +2983,8 @@
         "fort-kent": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -2999,8 +2992,8 @@
         "allagash": [
           {
             "event": "Winter Storm Warning",
-            "headline": "Winter Storm Warning issued December 29 at 6:07AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
-            "onset": "2026-12-29T06:07:00-05:00",
+            "headline": "Winter Storm Warning issued December 29 at 9:32AM EST until December 29 at 1:00PM EST by NWS Caribou ME",
+            "onset": "2026-12-29T09:32:00-05:00",
             "ends": "2026-12-29T13:00:00-05:00",
             "area": "Northwest Aroostook; Northern Somerset"
           }
@@ -3010,682 +3003,8 @@
     "eccc": {
       "source": "ECCC api.weather.gc.ca/collections/weather-alerts/items?f=json&province=NB/QC/PE/NS&limit=500",
       "NB": "unavailable this run",
-      "QC": {
-        "active": 71,
-        "events": [
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Gatineau",
-            "province": "QC",
-            "published": "2026-12-29T13:05:05.847Z",
-            "expires": "2026-12-29T14:05:05.847Z",
-            "ends": "2026-12-29T19:00:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Bécancour - Villeroy area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Drummondville area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Lac-aux-Sables area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Louiseville area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Matawin - Mauricie National Park area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Nicolet area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Sainte-Anne-de-la-Pérade area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Shawinigan area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Trois-Rivières area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "special weather statement",
-            "type": "statement",
-            "area": "Victoriaville area",
-            "province": "QC",
-            "published": "2026-12-29T13:43:04.761Z",
-            "expires": "2026-12-29T20:42:04.761Z",
-            "ends": "2026-12-29T18:33:00.000Z"
-          },
-          {
-            "event": "snowfall warning",
-            "type": "warning",
-            "area": "Lac-Etchemin area",
-            "province": "QC",
-            "published": "2026-12-29T10:00:14.543Z",
-            "expires": "2026-12-30T00:18:14.543Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "snowfall warning",
-            "type": "warning",
-            "area": "Saint-Georges-de-Beauce area",
-            "province": "QC",
-            "published": "2026-12-29T10:00:14.543Z",
-            "expires": "2026-12-30T00:18:14.543Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "snowfall warning",
-            "type": "warning",
-            "area": "Sainte-Marie-de-Beauce area",
-            "province": "QC",
-            "published": "2026-12-29T10:00:14.543Z",
-            "expires": "2026-12-30T00:18:14.543Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Îles-de-la-Madeleine",
-            "province": "QC",
-            "published": "2026-12-29T09:06:45.378Z",
-            "expires": "2026-12-30T01:06:45.378Z",
-            "ends": "2026-12-29T23:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Chandler area",
-            "province": "QC",
-            "published": "2026-12-29T09:58:46.507Z",
-            "expires": "2026-12-29T19:16:46.507Z",
-            "ends": "2026-12-29T17:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Forillon National Park - Gaspé area",
-            "province": "QC",
-            "published": "2026-12-29T09:58:46.507Z",
-            "expires": "2026-12-29T19:16:46.507Z",
-            "ends": "2026-12-29T17:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "New Carlisle - Port-Daniel area",
-            "province": "QC",
-            "published": "2026-12-29T09:58:46.507Z",
-            "expires": "2026-12-29T19:16:46.507Z",
-            "ends": "2026-12-29T17:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "New Richmond - Bonaventure area",
-            "province": "QC",
-            "published": "2026-12-29T09:58:46.507Z",
-            "expires": "2026-12-29T19:16:46.507Z",
-            "ends": "2026-12-29T17:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Percé area",
-            "province": "QC",
-            "published": "2026-12-29T09:58:46.507Z",
-            "expires": "2026-12-29T19:16:46.507Z",
-            "ends": "2026-12-29T17:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Restigouche - Carleton area",
-            "province": "QC",
-            "published": "2026-12-29T09:58:46.507Z",
-            "expires": "2026-12-29T19:16:46.507Z",
-            "ends": "2026-12-29T17:00:00.000Z"
-          },
-          {
-            "event": "rainfall warning",
-            "type": "warning",
-            "area": "Chandler area",
-            "province": "QC",
-            "published": "2026-12-29T09:57:16.473Z",
-            "expires": "2026-12-30T01:57:16.473Z",
-            "ends": "2026-12-30T02:00:00.000Z"
-          },
-          {
-            "event": "rainfall warning",
-            "type": "warning",
-            "area": "Forillon National Park - Gaspé area",
-            "province": "QC",
-            "published": "2026-12-29T09:57:16.473Z",
-            "expires": "2026-12-30T01:57:16.473Z",
-            "ends": "2026-12-30T02:00:00.000Z"
-          },
-          {
-            "event": "rainfall warning",
-            "type": "warning",
-            "area": "New Carlisle - Port-Daniel area",
-            "province": "QC",
-            "published": "2026-12-29T09:57:16.473Z",
-            "expires": "2026-12-30T01:57:16.473Z",
-            "ends": "2026-12-30T02:00:00.000Z"
-          },
-          {
-            "event": "rainfall warning",
-            "type": "warning",
-            "area": "Percé area",
-            "province": "QC",
-            "published": "2026-12-29T09:57:16.473Z",
-            "expires": "2026-12-30T01:57:16.473Z",
-            "ends": "2026-12-30T02:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Bellechasse area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Côte-de-Beaupré - L'Île d'Orléans area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Lotbinière area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Lévis area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Portneuf area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Québec area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Saint-Lambert area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Valcartier - Stoneham area",
-            "province": "QC",
-            "published": "2026-12-29T10:24:19.037Z",
-            "expires": "2026-12-30T00:02:19.037Z",
-            "ends": "2026-12-29T22:00:00.000Z"
-          },
-          {
-            "event": "freezing rain warning",
-            "type": "warning",
-            "area": "Anticosti",
-            "province": "QC",
-            "published": "2026-12-29T09:49:56.316Z",
-            "expires": "2026-12-30T01:49:56.316Z",
-            "ends": "2026-12-30T05:00:00.000Z"
-          },
-          {
-            "event": "freezing rain warning",
-            "type": "warning",
-            "area": "Blanc-Sablon",
-            "province": "QC",
-            "published": "2026-12-29T09:49:56.316Z",
-            "expires": "2026-12-30T01:49:56.316Z",
-            "ends": "2026-12-30T05:00:00.000Z"
-          },
-          {
-            "event": "freezing rain warning",
-            "type": "warning",
-            "area": "Chevery",
-            "province": "QC",
-            "published": "2026-12-29T09:49:56.316Z",
-            "expires": "2026-12-30T01:49:56.316Z",
-            "ends": "2026-12-30T05:00:00.000Z"
-          },
-          {
-            "event": "freezing rain warning",
-            "type": "warning",
-            "area": "Minganie",
-            "province": "QC",
-            "published": "2026-12-29T09:49:56.316Z",
-            "expires": "2026-12-30T01:49:56.316Z",
-            "ends": "2026-12-30T05:00:00.000Z"
-          },
-          {
-            "event": "freezing rain warning",
-            "type": "warning",
-            "area": "Natashquan",
-            "province": "QC",
-            "published": "2026-12-29T09:49:56.316Z",
-            "expires": "2026-12-30T01:49:56.316Z",
-            "ends": "2026-12-30T05:00:00.000Z"
-          },
-          {
-            "event": "storm surge warning",
-            "type": "warning",
-            "area": "Coastline from Grand-Étang to Forillon National Park",
-            "province": "QC",
-            "published": "2026-12-29T03:25:58.694Z",
-            "expires": "2026-12-29T19:25:58.694Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "storm surge warning",
-            "type": "warning",
-            "area": "Coastline from Port-Daniel-Gascons to Sainte-Thérèse-de-Gaspé",
-            "province": "QC",
-            "published": "2026-12-29T03:25:58.694Z",
-            "expires": "2026-12-29T19:25:58.694Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "storm surge warning",
-            "type": "warning",
-            "area": "Coastline of the City of Percé",
-            "province": "QC",
-            "published": "2026-12-29T03:25:58.694Z",
-            "expires": "2026-12-29T19:25:58.694Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "storm surge warning",
-            "type": "warning",
-            "area": "Shoreline of Gaspé Bay",
-            "province": "QC",
-            "published": "2026-12-29T03:25:58.694Z",
-            "expires": "2026-12-29T19:25:58.694Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Kamouraska area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Le Bic - Rimouski area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Mont-Joli area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Montmagny - Saint-Jean-Port-Joli area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Pohénégamook area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Rimouski Wildlife Reserve area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Rivière-du-Loup area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Saint-Fabien - Saint-Pamphile area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Trois-Pistoles area",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Témiscouata",
-            "province": "QC",
-            "published": "2026-12-29T09:48:14.279Z",
-            "expires": "2026-12-30T01:48:14.279Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Apica Mountain area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Baie-Comeau",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Baie-Saint-Paul area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Baie-Trinité area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Chutes-des-Passes - Pipmuacan Reservoir area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Falardeau - Mont-Valin area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Forestville area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Grands-Jardins Park area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "l'Étape area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "La Malbaie area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Labrieville area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Les Escoumins area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Manic-3 area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Manic-5 area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Rivière-Éternité - Petit-Saguenay area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Sainte-Rose-du-Nord area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Sept-Îles - Port-Cartier area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Tadoussac - Baie-Sainte-Catherine area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          },
-          {
-            "event": "winter storm warning",
-            "type": "warning",
-            "area": "Ville de Saguenay area",
-            "province": "QC",
-            "published": "2026-12-29T09:52:40.371Z",
-            "expires": "2026-12-30T01:52:40.371Z",
-            "ends": "2026-12-30T03:00:00.000Z"
-          }
-        ]
-      },
-      "PE": {
-        "active": 3,
-        "events": [
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Kings County P.E.I.",
-            "province": "PE",
-            "published": "2026-12-29T08:57:45.152Z",
-            "expires": "2026-12-29T23:06:45.152Z",
-            "ends": "2026-12-29T21:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Prince County P.E.I.",
-            "province": "PE",
-            "published": "2026-12-29T08:57:45.152Z",
-            "expires": "2026-12-29T23:06:45.152Z",
-            "ends": "2026-12-29T21:00:00.000Z"
-          },
-          {
-            "event": "wind warning",
-            "type": "warning",
-            "area": "Queens County P.E.I.",
-            "province": "PE",
-            "published": "2026-12-29T08:57:45.152Z",
-            "expires": "2026-12-29T23:06:45.152Z",
-            "ends": "2026-12-29T21:00:00.000Z"
-          }
-        ]
-      },
+      "QC": "unavailable this run",
+      "PE": "unavailable this run",
       "NS": "unavailable this run"
     }
   },
@@ -3693,30 +3012,30 @@
     "site": "01014000",
     "name": "St. John River below Fish River, near Fort Kent, Maine",
     "source": "USGS waterservices.usgs.gov/nwis/iv/?format=json&sites=01014000,01011000&parameterCd=00065,00060",
-    "flow_observed_at": "2026-12-29T07:30:00.000-05:00",
+    "flow_observed_at": "2026-12-29T08:30:00.000-05:00",
     "flow_qualifiers": [
       "P"
     ],
-    "flow_ft3s": 28900.0,
-    "gage_height_ft": 10.79,
-    "gage_height_observed_at": "2026-12-29T07:30:00.000-05:00",
+    "flow_ft3s": 28600.0,
+    "gage_height_ft": 10.74,
+    "gage_height_observed_at": "2026-12-29T08:30:00.000-05:00",
     "gage_height_qualifiers": [
       "P"
     ],
-    "observed_at": "2026-12-29T07:30:00.000-05:00"
+    "observed_at": "2026-12-29T08:30:00.000-05:00"
   },
   "river_gauges": [
     {
       "site": "01011000",
       "name": "Allagash River near Allagash, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-29T07:00:00.000-05:00",
+      "flow_observed_at": "2026-12-29T08:00:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
-      "flow_ft3s": 6040.0,
-      "gage_height_ft": 5.84,
-      "gage_height_observed_at": "2026-12-29T07:00:00.000-05:00",
+      "flow_ft3s": 5950.0,
+      "gage_height_ft": 5.8,
+      "gage_height_observed_at": "2026-12-29T08:00:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
@@ -3725,45 +3044,29 @@
       "site": "01014000",
       "name": "St. John River below Fish R, nr Fort Kent, Maine",
       "source": "USGS waterservices.usgs.gov/nwis/iv",
-      "flow_observed_at": "2026-12-29T07:30:00.000-05:00",
+      "flow_observed_at": "2026-12-29T08:30:00.000-05:00",
       "flow_qualifiers": [
         "P"
       ],
-      "flow_ft3s": 28900.0,
-      "gage_height_ft": 10.79,
-      "gage_height_observed_at": "2026-12-29T07:30:00.000-05:00",
+      "flow_ft3s": 28600.0,
+      "gage_height_ft": 10.74,
+      "gage_height_observed_at": "2026-12-29T08:30:00.000-05:00",
       "gage_height_qualifiers": [
         "P"
       ]
     },
     {
-      "site": "01AD004",
-      "name": "Saint John River at Edmundston, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-29T13:00:00Z",
-      "level_m": 136.281,
-      "discharge_m3s": null
-    },
-    {
-      "site": "01AF002",
-      "name": "Saint John River at Grand Falls, NB",
-      "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-29T13:05:00Z",
-      "level_m": 92.359,
-      "discharge_m3s": 1120.0
-    },
-    {
       "site": "01AF007",
       "name": "Grande Rivière at Violette Bridge, NB",
       "source": "Water Survey of Canada via ECCC GeoMet hydrometric-realtime",
-      "observed_at": "2026-12-29T13:05:00Z",
-      "level_m": 0.894,
-      "discharge_m3s": 16.6
+      "observed_at": "2026-12-29T14:05:00Z",
+      "level_m": 0.885,
+      "discharge_m3s": 16.3
     }
   ],
   "rainviewer": {
-    "latest_frame_unix": 1798551600,
-    "latest_frame_utc": "2026-12-29T13:40:00Z",
+    "latest_frame_unix": 1798554600,
+    "latest_frame_utc": "2026-12-29T14:30:00Z",
     "past_frames": 13,
     "host": "https://tilecache.rainviewer.com",
     "source": "RainViewer api.rainviewer.com/public/weather-maps.json"
@@ -3817,8 +3120,28 @@
       "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
     },
     {
+      "source": "eccc_QC",
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&province=QC&limit=500",
+      "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
+    },
+    {
+      "source": "eccc_PE",
+      "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&province=PE&limit=500",
+      "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
+    },
+    {
       "source": "eccc_NS",
       "url": "https://api.weather.gc.ca/collections/weather-alerts/items?f=json&province=NS&limit=500",
+      "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
+    },
+    {
+      "source": "wsc_01AD004",
+      "url": "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=01AD004&limit=1&sortby=-DATETIME",
+      "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
+    },
+    {
+      "source": "wsc_01AF002",
+      "url": "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=01AF002&limit=1&sortby=-DATETIME",
       "reason": "unavailable after retries (90s, 300s): Remote end closed connection without response — values omitted entirely, never stale, unavailable not zero/no-alerts"
     },
     {
@@ -3829,9 +3152,9 @@
   ],
   "stale": [
     {
-      "station": "K40B",
-      "observed_at": "2026-12-29T12:20:00+00:00",
-      "age_minutes": 98
+      "station": "ESCM1",
+      "observed_at": "2026-12-29T13:07:00+00:00",
+      "age_minutes": 97
     }
   ]
 }
