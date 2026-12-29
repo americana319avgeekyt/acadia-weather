@@ -25,7 +25,7 @@
     }).addTo(map);
     AW.TOWNS.forEach(function (t) {
       L.marker([t.lat, t.lon], { icon: townIcon() }).addTo(map)
-        .bindPopup("<strong>" + t.name + ", " + t.state + "</strong><br>" + t.country);
+        .bindPopup("<strong>" + t.name + ", " + t.state + "</strong><br>" + t.country + (t.office ? "<br>" + t.office + " office — " + t.territory : ""));
     });
     L.marker([AW.LONG_LAKE.lat, AW.LONG_LAKE.lon], { icon: townIcon() }).addTo(map)
       .bindPopup("<strong>Long Lake, Saint Agatha</strong><br>Maine, USA");

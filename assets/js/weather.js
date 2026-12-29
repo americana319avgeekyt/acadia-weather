@@ -117,8 +117,8 @@
       throw e;
     });
   }
-  function tzOf(town) { return town.state === "New Brunswick" ? "America/Moncton" : town.state === "Québec" ? "America/Toronto" : "America/New_York"; }
-  function tzLabel(town) { return town.state === "New Brunswick" ? "AST" : "ET"; }
+  function tzOf(town) { return (town.state === "New Brunswick" || town.state === "Prince Edward Island" || town.state === "Nova Scotia") ? "America/Moncton" : town.state === "Québec" ? "America/Toronto" : "America/New_York"; }
+  function tzLabel(town) { return (town.state === "New Brunswick" || town.state === "Prince Edward Island" || town.state === "Nova Scotia") ? "AST" : "ET"; }
 
   /* --- Age / staleness. Obs >90 min old, forecast issue >6 h old = stale.
      KFVE reports hourly and NWS ingestion lags, so a 60-min badge fired
@@ -375,9 +375,9 @@
       station: res.station,
       stationDistMi: Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10,
       source: "National Weather Service observation, station " + res.station +
-        (res.stationName ? " (" + res.stationName + ")" : " (Northern Aroostook Regional Airport, Frenchville) — " +
+        (res.stationName ? " (" + res.stationName + ")" : res.station === "KFVE" ? " (Northern Aroostook Regional Airport, Frenchville) — " +
           Math.round(haversineMi(town.lat, town.lon, KFVE.lat, KFVE.lon) * 10) / 10 + " mi from " + town.name +
-          ". The same KFVE observation is the nearest station for the four valley Maine towns") + "." +
+          ". The same KFVE observation is the nearest station for the four valley Maine towns" : " (nearest NWS reporting station for " + town.name + ")") + "." +
 (res.lastTempNote || "") +
         (usedMetar ? " NWS returned this observation's parsed fields as null, so values are read from the station's own METAR report (" + (p.rawMessage || "") + ")." : "")
     };
@@ -392,7 +392,7 @@
       gustMph: c.wind_gusts_10m, humidity: c.relative_humidity_2m,
       precipIn: c.precipitation, observed: withOffset(c.time, d.utc_offset_seconds),
       station: null, stationDistMi: null,
-      source: "Open-Meteo (supplementary model data for " + town.name + " — not an ECCC observation). Current time is the model's latest hourly step in " + tzLabel(town) + "."
+      source: "Open-Meteo (supplementary model data for " + town.name + " — not " + (town.country === "Canada" ? "an ECCC" : "an NWS") + " observation). Current time is the model's latest hourly step in " + tzLabel(town) + "."
     };
   }
   function loadTown(town, force) {
@@ -454,7 +454,7 @@
           issuedAt: issued, fetchedAt: new Date().toISOString(),
           sourceNote: "Source: National Weather Service (api.weather.gov), forecast issued " + fmtTime(issued, "America/New_York") +
             " ET" + staleBadge(issued, 360) + ". Precipitation/snow amounts are Open-Meteo model estimates (the NWS hourly feed publishes no amounts). " +
-            "<a href=\"https://www.weather.gov/car/\" target=\"_blank\" rel=\"noopener\">NWS Caribou &nearr;</a> Sun times: Open-Meteo." };
+            "<a href=\"https://www.weather.gov/\" target=\"_blank\" rel=\"noopener\">National Weather Service &nearr;</a> Sun times: Open-Meteo." };
       });
     } else {
       p = omForecast(town).then(function (d) {
@@ -487,8 +487,8 @@
         return { town: town, current: cur, daily: days, hourly: hourly, precipDaily: precipDaily,
           astro: astroDaily[0], astroDaily: astroDaily,
           issuedAt: withOffset(d.current.time, d.utc_offset_seconds), fetchedAt: new Date().toISOString(),
-          sourceNote: "Source: Open-Meteo (supplementary model data for " + town.state + " — not an ECCC forecast). Times in " + tzLabel(town) + ". " +
-            "Official text forecast: <a href=\"" + town.eccc + "\" target=\"_blank\" rel=\"noopener\">ECCC " + town.name + " &nearr;</a>" };
+          sourceNote: "Source: Open-Meteo (supplementary model data for " + town.state + " — not " + (town.country === "Canada" ? "an ECCC" : "an NWS") + " forecast). Times in " + tzLabel(town) + ". " +
+            (town.eccc ? "Official text forecast: <a href=\"" + town.eccc + "\" target=\"_blank\" rel=\"noopener\">ECCC " + town.name + " &nearr;</a>" : "Official forecast: <a href=\"https://www.weather.gov/\" target=\"_blank\" rel=\"noopener\">National Weather Service &nearr;</a>") };
       });
     }
     if (town.source === "nws") {
@@ -598,9 +598,9 @@
       var a = d.astro;
       return "<tr><td><strong>" + d.town.name + "</strong></td><td>" + (a ? fmtTimeShort(a.sunrise, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? fmtTimeShort(a.sunset, tzOf(d.town)) : "—") + " " + tzLabel(d.town) + "</td><td>" + (a ? dayLengthHtml(a.dayLengthSec) : "—") + "</td></tr>";
     }).join("");
-    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all 23 communities</caption>' +
+    container.innerHTML = '<div class="table-wrap"><table><caption>Sunrise, sunset &amp; day length — today, all coverage cities</caption>' +
       "<thead><tr><th>Town</th><th>Sunrise</th><th>Sunset</th><th>Day length</th></tr></thead><tbody>" + rows + "</tbody></table></div>" +
-      '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine and Québec, AST for New Brunswick). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
+      '<p class="data-note">Sun times from Open-Meteo daily data, per town — each town uses its own times, in its own timezone (ET for Maine/New Hampshire/Vermont/Rhode Island and Québec, AST for New Brunswick/PEI/Nova Scotia). Open-Meteo publishes no moonrise/moonset, so none is shown.</p>';
   }
   function hourlySliceSummary(hourly, from, to) {
     var s = hourly.slice(from, to);
@@ -728,7 +728,7 @@
     }
     if (noteEl) {
       var any = AW.TOWNS.map(function (t) { return stripData[t.id]; }).filter(Boolean)[0];
-      noteEl.textContent = any ? "Maine towns: NWS, nearest station " + KFVE.id + " (Frenchville airport). New Brunswick and Québec towns: Open-Meteo model data. Times shown are each town's own observation time — see the big current block for the source and age of the selected town." : "";
+      noteEl.textContent = any ? "Office/major U.S. cities and the valley Maine towns: NWS (valley towns use nearest station " + KFVE.id + ", Frenchville airport; Estcourt ESCM1 / Clayton K40B pinned). Other U.S. cities and all Canadian cities: Open-Meteo supplementary model data, labelled. Times shown are each city's own observation time." : "";
     }
     if (window.AWUnit) window.AWUnit.apply(window.AWUnit.get());
   }
@@ -772,7 +772,7 @@
         renderBig(lg.data); renderAstro(lg.data); renderTab(lg.data); updateHourlyPanels(lg.data); renderTownExtras(lg.data);
         setRefreshNote("Could not refresh just now — showing the last good data, fetched " + ageText(lg.fetchedAt) + ". Nothing here is a new reading.");
       } else {
-        if (bigEl) bigEl.innerHTML = errHtml("Live data did not respond for " + town.name + ".", town.source === "nws" ? "https://www.weather.gov/car/" : town.eccc, town.source === "nws" ? "NWS Caribou" : "Official ECCC forecast");
+        if (bigEl) bigEl.innerHTML = errHtml("Live data did not respond for " + town.name + ".", town.source === "nws" ? "https://www.weather.gov/" : town.eccc, town.source === "nws" ? "National Weather Service" : "Official ECCC forecast");
         if (tabPanel) tabPanel.innerHTML = "";
       }
     });
@@ -823,38 +823,41 @@
   function loadBanner() {
     if (!banner) return;
     var checks = [];
-    checks.push(fetch("https://api.weather.gov/alerts/active?area=ME", { headers: { "Accept": "application/geo+json" } })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) {
-        return (d.features || []).filter(function (f) {
-          var a = (f.properties.areaDesc || "").toLowerCase();
-          return AW.TERRITORY_WORDS.some(function (w) { return a.indexOf(w) !== -1; });
-        }).map(function (f) { return { event: f.properties.event, severity: f.properties.severity, src: "NWS" }; });
-      }).catch(function () { return null; }));
-    checks.push(fetch(AW.ECCC_ALERTS + "?f=json&bbox=" + AW.ECCC_ALERTS_BBOX + "&limit=20")
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) {
-        return (d.features || []).map(function (f) { return { event: f.properties.alert_name_en, severity: f.properties.alert_type, src: "ECCC" }; });
-      }).catch(function () { return null; }));
+    (AW.NWS_ALERT_AREAS || ["ME"]).forEach(function (area) {
+      checks.push(fetch("https://api.weather.gov/alerts/active?area=" + area, { headers: { "Accept": "application/geo+json" } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (d) {
+          return (d.features || []).map(function (f) { return { id: f.id || f.properties.id, event: f.properties.event, severity: f.properties.severity, src: "NWS " + area }; });
+        }).catch(function () { return null; }));
+    });
+    (AW.ECCC_ALERT_PROVINCES || ["NB", "QC", "PE", "NS"]).forEach(function (prov) {
+      checks.push(fetch(AW.ECCC_ALERTS + "?f=json&province=" + prov + "&limit=500")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (d) {
+          return (d.features || []).map(function (f) { return { id: "eccc-" + prov + "-" + (f.id || f.properties.alert_code + f.properties.feature_name_en), event: f.properties.alert_name_en, severity: f.properties.alert_type, src: "ECCC " + prov }; });
+        }).catch(function () { return null; }));
+    });
     Promise.all(checks).then(function (res) {
-      var us = res[0], ca = res[1];
       var stamp = "Last checked " + new Date().toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET";
-      if (us === null && ca === null) {
-        banner.innerHTML = '<h2>Alert check unavailable</h2><p>The live alert feeds did not respond just now — this does not mean there are no alerts. Check <a href="alerts.html">the alerts page</a>, <a href="https://www.weather.gov/car/" target="_blank" rel="noopener">NWS Caribou</a> and <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> directly.</p><p class="data-note">' + stamp + "</p>";
+      if (res.every(function (r) { return r === null; })) {
+        banner.innerHTML = '<h2>Alert check unavailable</h2><p>The live alert feeds did not respond just now — this does not mean there are no alerts. Check <a href="alerts.html">the alerts page</a>, <a href="https://www.weather.gov/" target="_blank" rel="noopener">weather.gov</a> and <a href="https://weather.gc.ca/" target="_blank" rel="noopener">weather.gc.ca</a> directly.</p><p class="data-note">' + stamp + "</p>";
         return;
       }
-      var all = (us || []).concat(ca || []);
+      var seen = {}, all = [];
+      res.forEach(function (r) { (r || []).forEach(function (a) { if (!seen[a.id]) { seen[a.id] = true; all.push(a); } }); });
+      var failed = res.some(function (r) { return r === null; });
       if (!all.length) {
         banner.classList.remove("has-alert");
-        banner.innerHTML = '<h2>No alerts in effect for the Upper Saint John Valley</h2><p>No National Weather Service alert covers our Maine towns and no ECCC alert covers our New Brunswick or Québec towns right now.</p><p class="data-note">' + stamp + ' &middot; <a href="alerts.html">See the alerts page &nearr;</a></p>';
+        banner.innerHTML = '<h2>No alerts in effect across Acadia Weather coverage</h2><p>No National Weather Service alert covers Maine, New Hampshire, Vermont or Rhode Island and no ECCC alert covers New Brunswick, Québec, PEI or Nova Scotia right now.' + (failed ? " One or more feeds did not respond, so this check is incomplete — see the alerts page." : "") + '</p><p class="data-note">' + stamp + ' &middot; <a href="alerts.html">See the alerts page &nearr;</a></p>';
       } else {
         banner.classList.add("has-alert");
-        banner.innerHTML = '<h2>Alert in effect: ' + all[0].event + ' (' + all[0].src + ')</h2><p>' + all.map(function (a) { return a.event + " — " + (a.severity || ""); }).join("<br>") + '</p><p class="data-note">' + stamp + ' &middot; <a href="alerts.html">Full details on the alerts page &nearr;</a></p>';
+        var titleCase = function (x) { return String(x || "").toLowerCase().replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
+        banner.innerHTML = '<h2>' + all.length + ' alert' + (all.length > 1 ? "s" : "") + ' in effect across Acadia Weather coverage</h2><p>' + all.slice(0, 6).map(function (a) { return titleCase(a.event) + " (" + a.src + ")"; }).join("<br>") + (all.length > 6 ? "<br>…and " + (all.length - 6) + " more on the alerts page." : "") + '</p><p class="data-note">' + stamp + (failed ? " &middot; one or more feeds did not respond — check incomplete" : "") + ' &middot; <a href="alerts.html">Full details on the alerts page &nearr;</a></p>';
       }
     });
   }
   if (banner) {
-    banner.innerHTML = '<h2>Checking alerts…</h2><p>Checking the live National Weather Service and ECCC feeds for the Upper Saint John Valley.</p>';
+    banner.innerHTML = '<h2>Checking alerts…</h2><p>Checking the live National Weather Service (ME/NH/VT/RI) and ECCC (NB/QC/PEI/NS) feeds.</p>';
     loadBanner();
     setInterval(function () { if (!document.hidden) loadBanner(); }, 10 * 60 * 1000);
   }
@@ -865,7 +868,14 @@
   setLastChecked();
   var sel = document.getElementById("forecast-town");
   if (sel) {
-    AW.TOWNS.forEach(function (t) { var o = document.createElement("option"); o.value = t.id; o.textContent = t.name + ", " + t.state; sel.appendChild(o); });
+    (AW.OFFICES || []).forEach(function (off) {
+      var g = document.createElement("optgroup");
+      g.label = off.office + " office — " + off.territory;
+      AW.TOWNS.filter(function (t) { return t.office === off.office; }).forEach(function (t) {
+        var o = document.createElement("option"); o.value = t.id; o.textContent = t.name + ", " + t.state; g.appendChild(o);
+      });
+      sel.appendChild(g);
+    });
     sel.addEventListener("change", function () { selectTown(sel.value); });
   }
   var homeSel = document.getElementById("home-forecast-town");

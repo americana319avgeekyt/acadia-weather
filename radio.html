@@ -57,8 +57,8 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Acadia Weather home">
-    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
-    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+    <span><strong>ACADIA WEATHER</strong><small>ME &middot; NH &middot; VT &middot; RI &middot; NB &middot; QC &middot; PEI &middot; NS</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
   <nav id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html" class="active" aria-current="page">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="south.html">Acadia South</a><a href="bretagne.html">Bretagne</a><a href="nova-scotia.html">Nova Scotia</a><a href="north-new-brunswick.html">North NB</a><a href="moncton.html">Moncton</a><a href="prince-edward-island.html">PEI</a><a href="madeleine-gaspesie.html">Madeleine</a><a href="western-newfoundland.html">W. Newfoundland</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav>
@@ -68,7 +68,7 @@
 <section class="radio-hero">
   <p class="eyebrow">ACADIA WEATHER RADIO · NOAA-STYLE BROADCAST CYCLE</p>
   <h1>ACADIA WEATHER <span>RADIO</span></h1>
-  <p>One repeating broadcast, fourteen stations — the Acadia Weather offices and the Weather in the NMW tier offices combined into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Every Canadian Acadian station — Grand Falls, Pohénégamook, Halifax, Bathurst, Moncton, Charlottetown, Cap-aux-Meules and Stephenville — broadcasts every bulletin in English and French, so every territory on the Acadie map has its own channel. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
+  <p>One repeating broadcast, fourteen stations — Acadia Weather and Weather in the NMW combined (station names predate the December 28, 2026 ten-office redo; new-office channels are a next step) into a single radio network. Station identification, alerts, current conditions and the forecast, read aloud in a loop, twenty-four hours a day, the way NOAA Weather Radio does it. Every Canadian Acadian station — Grand Falls, Pohénégamook, Halifax, Bathurst, Moncton, Charlottetown, Cap-aux-Meules and Stephenville — broadcasts every bulletin in English and French, so every territory on the Acadie map has its own channel. Bulletins run around the clock — identification, alerts, desk statements, conditions, forecasts, rivers, community spotlights and safety bulletins, numbered as they air, with fresh data pulled in as the broadcast goes. There is always another bulletin. Every number is fetched live when the cycle is built; if a feed fails, the broadcast says so instead of inventing an all-clear.</p>
 
   <div class="dial" aria-label="Radio controls">
     <div class="dial-top"><span><span class="live-dot"></span><span id="dial-state">STANDBY</span></span><span id="dial-clock">—</span></div>
@@ -99,7 +99,7 @@
 <section class="section" style="padding-top:40px">
   <div class="section-heading"><div><p class="eyebrow">THE NETWORK</p><h2>Fourteen stations, every territory on the map</h2></div>
   <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
-  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all fourteen in order, CH-1 through CH-14, then repeat with fresh data. Clayton Lake is the shared station — Acadia's remote office and Weather in the NMW's Central Tier office are the same place, so it carries both desks. <span id="refresh-note"></span></p>
+  <p class="section-intro">Tap a station card and it starts playing that station on its own, looping. Or run the network loop and hear all fourteen in order, CH-1 through CH-14, then repeat with fresh data. Clayton Lake belongs to Weather in the NMW (its Central Tier office) — since the December 28, 2026 coverage redo it is not an Acadia Weather office, though Clayton Lake remains a covered Northern Maine community (Madawaska office) with pinned station K40B. <span id="refresh-note"></span></p>
   <div class="station-grid" id="station-grid"></div>
   <p class="feedline" id="feedline" style="margin-top:18px"></p>
 </section>
@@ -186,7 +186,7 @@
     <strong>Acadia Weather</strong>
     <a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About &amp; data sources</a>
   </nav>
-  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Northern New England &amp; Atlantic Canada</p>
 </footer>
 
 <script>
@@ -216,7 +216,7 @@ const STATIONS=[
   zones:["MEZ001"],eccc:true,river:"woods",tz:"America/New_York",
   serves:"Estcourt Station, Allagash, Saint Francis and Dickey, Little Black, Fish River and the Saint-Pamphile gate",
   area:"the northern tier of the North Maine Woods, north of the Clayton Lake line"},
- {ch:5,id:"clayton-lake",name:"Clayton Lake",place:"Clayton Lake, Maine",desk:"Shared station · Acadia remote office + WITNMW Central Tier",
+ {ch:5,id:"clayton-lake",name:"Clayton Lake",place:"Clayton Lake, Maine",desk:"Weather in the NMW Central Tier office",
   lat:46.6108,lon:-69.5222,obs:"K40B",obsName:"Clayton Lake, Maine",
   zones:["MEZ001","MEZ003","MEZ004"],eccc:true,river:"woods",tz:"America/New_York",
   serves:"Clayton Lake, Ashland, Oxbow, Six Mile, Telos, Matagamon, Daaquam, Lac-Frontière and Sainte-Aurélie",

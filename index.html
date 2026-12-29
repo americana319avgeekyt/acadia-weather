@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10243b">
-<meta name="description" content="Acadia Weather — regional weather information for the Upper Saint John Valley, Maine and New Brunswick. Live conditions, hourly and 7-day forecasts, animated radar, alerts, river monitoring and weather cameras.">
-<title>Acadia Weather | Upper Saint John Valley</title>
+<meta name="description" content="Acadia Weather — regional weather for Maine, New Hampshire, Vermont, Rhode Island, New Brunswick, Québec, PEI and Nova Scotia, from ten offices: Madawaska, Augusta, Nashua, Burlington, Pawtucket, Edmundston, Oromocto, Montréal, Charlottetown and Amherst.">
+<title>Acadia Weather | ME · NH · VT · RI · NB · QC · PEI · NS</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -13,8 +13,8 @@
 <body>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="Acadia Weather home">
-    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
-    <span><strong>ACADIA WEATHER</strong><small>UPPER SAINT JOHN VALLEY</small></span>
+    <span class="brand-logo"><img src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather" onerror="this.style.display='none';var f=this.parentElement.querySelector('.brand-mark');if(f)f.style.display='grid'"><span class="brand-mark" aria-hidden="true" style="display:none"><svg viewBox="0 0 48 48" width="42" height="42" role="img" aria-label="AW logo"><rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#0e2a44" stroke="#6bb8c8"/><path d="M24 10 L33 34 H28.4 L24 21.5 L19.6 34 H15 Z" fill="#8ee0e8"/><path d="M13 36 Q24 29 35 36" fill="none" stroke="#77c7d5" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+    <span><strong>ACADIA WEATHER</strong><small>ME &middot; NH &middot; VT &middot; RI &middot; NB &middot; QC &middot; PEI &middot; NS</small></span>
   </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776; <span>Menu</span></button>
   <nav id="main-nav" aria-label="Main navigation"><a href="index.html" class="active" aria-current="page">Home</a><a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="radio.html">Radio</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="south.html">Acadia South</a><a href="bretagne.html">Bretagne</a><a href="nova-scotia.html">Nova Scotia</a><a href="north-new-brunswick.html">North NB</a><a href="moncton.html">Moncton</a><a href="prince-edward-island.html">PEI</a><a href="madeleine-gaspesie.html">Madeleine</a><a href="western-newfoundland.html">W. Newfoundland</a><a href="about.html">About</a><a href="https://americana319avgeekyt.github.io/weather-in-the-nmw/">Weather in the NMW ⇄</a></nav>
@@ -23,13 +23,13 @@
     <button type="button" data-unit="C" class="unit-btn" aria-pressed="false">&deg;C</button>
   </div>
 </header>
-<div class="valley-bar" aria-label="Coverage area"><strong>UPPER SAINT JOHN VALLEY</strong><span>Madawaska</span><span>Frenchville</span><span>Grand Isle</span><span>St. Agatha</span><span>Fort Kent</span><span>Allagash</span><span>Estcourt Station</span><span>Clayton Lake</span><span>Edmundston</span><span>Rivière-Verte</span><span>Baker Brook</span><span>Sainte-Anne-de-Madawaska</span><span>Clair</span><span>Grand Falls</span><span>Saint-Léonard</span><span>Pohénégamook</span><span>Saint-Adalbert</span><span>Saint-Marcel</span><span>Sainte-Félicité</span><span>Saint-Omer</span><span>Sainte-Perpétue</span><span>Saint-Athanase</span><span>Saint-Pamphile</span><span class="vb-right">Maine, USA &middot; New Brunswick &amp; Québec, Canada</span></div>
+<div class="valley-bar" aria-label="Coverage area"><strong>ACADIA WEATHER OFFICES</strong><span>Madawaska</span><span>Augusta</span><span>Nashua</span><span>Burlington</span><span>Pawtucket</span><span>Edmundston</span><span>Oromocto</span><span>Montréal</span><span>Charlottetown</span><span>Amherst</span><span class="vb-right">ME &middot; NH &middot; VT &middot; RI &middot; NB &middot; QC &middot; PEI &middot; NS</span></div>
 <main>
 <section class="hero" style="min-height:0;padding-top:56px;padding-bottom:56px">
   <div class="hero-copy">
-    <p class="eyebrow">REGIONAL WEATHER &bull; MAINE &amp; NEW BRUNSWICK</p>
-    <h1>ACADIA WEATHER<br><span>Regional Weather for the Upper Saint John Valley</span></h1>
-    <p class="hero-text">Local weather information for communities along the Upper Saint John Valley and the Qu&eacute;bec border region &mdash; from Edmundston to St. Agatha, on both sides of the Saint John River.</p>
+    <p class="eyebrow">REGIONAL WEATHER &bull; ME &middot; NH &middot; VT &middot; RI &middot; NB &middot; QC &middot; PEI &middot; NS</p>
+    <h1>ACADIA WEATHER<br><span>Regional Weather for Northern New England &amp; Atlantic Canada</span></h1>
+    <p class="hero-text">All of Maine, New Hampshire, Vermont and Rhode Island, and all of New Brunswick, Québec, Prince Edward Island and Nova Scotia &mdash; ten offices from Madawaska to Amherst, with the Upper Saint John Valley as the home region.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="radar.html">Explore radar <span aria-hidden="true">&nearr;</span></a>
       <a class="button button-quiet" href="daily.html#weekly">Weekly Outlook</a>
@@ -38,12 +38,12 @@
   </div>
   <div class="hero-panel" aria-label="Service area summary">
     <div class="panel-top"><span class="live-dot"></span> REGIONAL WEATHER DESK</div>
-    <div style="background:#fff;padding:14px"><img class="hero-logo" src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather — Upper Saint John Valley, Maine • New Brunswick"></div>
-    <div class="panel-bottom"><span>ME <b>+</b> NB</span><span>ONE VALLEY</span></div>
+    <div style="background:#fff;padding:14px"><img class="hero-logo" src="assets/images/acadia-weather-logo.jpg" alt="Acadia Weather"></div>
+    <div class="panel-bottom"><span>8 STATES &amp; PROVINCES</span><span>10 OFFICES</span></div>
   </div>
 </section>
 
-<div class="alert-banner" id="alert-banner" role="status"><h2>Checking alerts…</h2><p>Checking the live National Weather Service and ECCC feeds for the Upper Saint John Valley.</p></div>
+<div class="alert-banner" id="alert-banner" role="status"><h2>Checking alerts…</h2><p>Checking the live National Weather Service (ME/NH/VT/RI) and ECCC (NB/QC/PEI/NS) feeds.</p></div>
 
 <!-- VALLEY-OUTLOOK-START -->
 <article class="lead-story" aria-label="Valley Outlook — Acadia Weather Outlook">
@@ -85,7 +85,7 @@
 <!-- VALLEY-OUTLOOK-END -->
 
 <section class="section" id="current" style="padding-top:28px">
-  <div class="section-heading"><div><p class="eyebrow">LIVE CONDITIONS</p><h2>Current weather in the valley</h2></div>
+  <div class="section-heading"><div><p class="eyebrow">LIVE CONDITIONS</p><h2>Current weather across Acadia coverage</h2></div>
   <span class="status-pill"><span class="live-dot"></span> LIVE API DATA</span></div>
   <p class="section-intro">Tap a town to see its full current conditions, forecast tabs, and astronomy below. Maine towns use the National Weather Service (nearest reporting station); New Brunswick and Québec towns use Open-Meteo model data, clearly labelled — ECCC has no simple public JSON feed for client-side use, so official ECCC forecasts are linked from each town. Nothing here is invented. <span data-last-checked></span> <span id="refresh-note"></span></p>
   <div class="town-strip" data-town-strip aria-label="Current temperatures by town"></div>
@@ -113,8 +113,8 @@
     <article class="panel-card"><span class="panel-kicker">0–12 HOUR FORECAST</span><h3>Next 12 hours</h3><div id="panel-0-12"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">12–24 HOUR FORECAST</span><h3>12–24 hours out</h3><div id="panel-12-24"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">24–36 HOUR FORECAST</span><h3>24–36 hours out</h3><div id="panel-24-36"><p class="loading">Loading…</p></div></article>
-    <article class="panel-card"><span class="panel-kicker">CURRENT TEMPERATURES</span><h3>All 23 communities</h3><div id="panel-temps" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
-    <article class="panel-card"><span class="panel-kicker">CURRENT DEW POINTS</span><h3>All 23 communities</h3><div id="panel-dew" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
+    <article class="panel-card"><span class="panel-kicker">CURRENT TEMPERATURES</span><h3>All coverage cities</h3><div id="panel-temps" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
+    <article class="panel-card"><span class="panel-kicker">CURRENT DEW POINTS</span><h3>All coverage cities</h3><div id="panel-dew" class="panel-note" style="font-size:12.5px;color:#5e7180;line-height:1.9"><p class="loading">Loading…</p></div></article>
     <article class="panel-card"><span class="panel-kicker">SOURCES &amp; ACCURACY</span><h3>Where each number comes from</h3><p id="panel-source-note" class="panel-note">Loading sources…</p><p class="panel-note"><a href="#accuracy">How accuracy works &nearr;</a></p></article>
     <a class="panel-card" href="daily.html#weekly"><span class="panel-kicker">WEEKLY OUTLOOK</span><h3>Dec 27–Jan 2 data pack</h3><p>Seven days for 23 communities in the 10-section OWS format, pulled Dec 26, plus the Dec 20–26 and Dec 6–19 archives.</p><p class="panel-note">Weekly Outlook &nearr;</p></a>
     <a class="panel-card" href="river.html"><span class="panel-kicker">RIVER MONITORING</span><h3>Saint John River</h3><p>Live USGS gauge below Fish River, near Fort Kent, plus the Long Lake, Saint Agatha satellite lake level.</p><p class="panel-note">River monitoring &nearr;</p></a>
@@ -160,15 +160,22 @@
 </section>
 
 <section class="section" id="coverage">
-  <div class="section-heading"><div><p class="eyebrow">OUR REGION</p><h2>One valley. Two countries.</h2></div></div>
-  <p class="section-intro">Acadia Weather serves exactly these 23 communities &mdash; eight in Maine, seven in New Brunswick, and eight in Québec (Pohénégamook, Saint-Adalbert, Saint-Marcel, Sainte-Félicité, Saint-Omer, Sainte-Perpétue, Saint-Athanase, Saint-Pamphile). Four offices: Madawaska main office, Clayton Lake remote office (Estcourt Station and Clayton Lake), Grand Falls remote office (New Brunswick side), and Pohénégamook remote office (Québec side) — all the side offices are remote offices. Estcourt Station and Clayton Lake, Maine communities surrounded by Canada, are covered with <strong>both NWS and ECCC</strong> at the same time (added December 13, 2026) &mdash; along the Saint John River and Long Lake, Saint Agatha. Sainte-Anne-de-Madawaska is in New Brunswick; Madawaska is in Maine. The map below is centred on the valley only, not on all of Maine or all of New Brunswick.</p>
+  <div class="section-heading"><div><p class="eyebrow">OUR REGION</p><h2>Eight states &amp; provinces. Ten offices.</h2></div></div>
+  <p class="section-intro">Acadia Weather now covers <strong>all of Maine, New Hampshire, Vermont and Rhode Island, and all of New Brunswick, Québec, Prince Edward Island and Nova Scotia</strong> (coverage redo, December 28, 2026), run from exactly ten offices: <strong>Madawaska</strong> (Northern Maine), <strong>Augusta</strong> (Southern Maine + the NH/ME borderline and bordering communities), <strong>Nashua</strong> (rest of New Hampshire + Canadian-bordering parts of Vermont), <strong>Burlington</strong> (Vermont), <strong>Pawtucket</strong> (Rhode Island), <strong>Edmundston</strong> (New Brunswick West), <strong>Oromocto</strong> (New Brunswick East), <strong>Montréal</strong> (Québec), <strong>Charlottetown</strong> (PEI) and <strong>Amherst</strong> (Nova Scotia). The Upper Saint John Valley&rsquo;s 23 communities remain the home region inside Northern Maine / Edmundston / Montréal territory, along the Saint John River and Long Lake, Saint Agatha.</p>
   <div class="coverage-grid">
-  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Maine</h3><ul><li>Grand Isle</li><li>Madawaska</li><li>Frenchville</li><li>St. Agatha</li><li>Fort Kent</li><li>Allagash</li><li>Estcourt Station (NWS + ECCC)</li><li>Clayton Lake (NWS + ECCC)</li></ul></article>
-  <article class="coverage-card"><span class="country-code">CANADA</span><h3>New Brunswick</h3><ul><li>Edmundston</li><li>Rivière-Verte</li><li>Baker Brook</li><li>Sainte-Anne-de-Madawaska</li><li>Clair</li><li>Grand Falls</li><li>Saint-Léonard</li></ul></article>
-  <article class="coverage-card coverage-card-wide"><span class="country-code">GEOGRAPHIC FEATURES</span><h3>Across the border region</h3><ul class="feature-list"><li>Saint John River (Fleuve Saint-Jean)</li><li>Long Lake, Saint Agatha</li><li>Québec border region</li></ul></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Madawaska office — Northern Maine</h3><p>The home region: the Upper Saint John Valley&rsquo;s 23 communities (Madawaska, Frenchville, Grand Isle, St. Agatha, Fort Kent, Allagash, Estcourt Station, Clayton Lake and the valley towns across the river) plus Presque Isle and Bangor. Estcourt Station and Clayton Lake use <strong>both NWS and ECCC</strong>; ESCM1 and K40B are the pinned stations.</p></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Augusta office — Southern Maine + NH/ME border</h3><p>Southern Maine and the New Hampshire&ndash;Maine borderline and bordering communities: Augusta, Portland, Lewiston, Kittery and Portsmouth, NH.</p></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Nashua office — Rest of NH + Canadian-border VT</h3><p>The rest of New Hampshire and the Canadian-bordering parts of Vermont: Nashua, Manchester, Concord, Berlin and Newport, VT.</p></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Burlington office — Vermont</h3><p>Burlington, Montpelier, Rutland and Brattleboro.</p></article>
+  <article class="coverage-card"><span class="country-code">UNITED STATES</span><h3>Pawtucket office — Rhode Island</h3><p>Pawtucket, Providence, Warwick and Newport.</p></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>Edmundston office — New Brunswick West</h3><p>Edmundston, Rivière-Verte, Baker Brook, Sainte-Anne-de-Madawaska, Clair, Grand Falls, Saint-Léonard, Fredericton and Woodstock.</p></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>Oromocto office — New Brunswick East</h3><p>Oromocto, Moncton, Saint John, Bathurst and Miramichi.</p></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>Montréal office — Québec</h3><p>Montréal, Québec City, Rimouski, Sherbrooke, Trois-Rivières and the Québec border towns Pohénégamook, Saint-Adalbert, Saint-Marcel, Sainte-Félicité, Saint-Omer, Sainte-Perpétue, Saint-Athanase and Saint-Pamphile.</p></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>Charlottetown office — Prince Edward Island</h3><p>Charlottetown and Summerside.</p></article>
+  <article class="coverage-card"><span class="country-code">CANADA</span><h3>Amherst office — Nova Scotia</h3><p>Amherst, Halifax, Sydney, Truro and Yarmouth.</p></article>
 </div>
-  <div id="coverage-map" class="map-box short" style="margin-top:22px" role="application" aria-label="Interactive map of the Upper Saint John Valley coverage area"></div>
-  <p class="data-note">Map: Leaflet + OpenStreetMap. Community markers, the Saint John River, and Long Lake, Saint Agatha are shown; the river forms the Maine / New Brunswick border through the valley.</p>
+  <div id="coverage-map" class="map-box short" style="margin-top:22px" role="application" aria-label="Interactive map of the Acadia Weather coverage area — Maine, New Hampshire, Vermont, Rhode Island, New Brunswick, Québec, PEI and Nova Scotia"></div>
+  <p class="data-note">Map: Leaflet + OpenStreetMap, framed on the whole coverage area. City markers name their office; the Saint John River and Long Lake, Saint Agatha mark the home valley.</p>
 </section>
 
 <section class="section" style="background:#fff">
@@ -184,7 +191,7 @@
 <footer class="site-footer">
   <div class="footer-main">
     <a class="footer-brand" href="index.html">ACADIA WEATHER</a>
-    <p>Regional weather for the Upper Saint John Valley &mdash; Maine, USA &amp; New Brunswick and Québec, Canada.</p>
+    <p>Regional weather for Maine, New Hampshire, Vermont, Rhode Island, New Brunswick, Québec, Prince Edward Island and Nova Scotia &mdash; home region: the Upper Saint John Valley.</p>
     <p class="footer-disclaimer"><strong>Independent information service.</strong> Acadia Weather is <em>not</em> a government weather agency and does not replace official warnings from the National Weather Service or Environment and Climate Change Canada. Always check official sources before making safety decisions.</p>
   </div>
   <nav class="footer-links" aria-label="Official sources">
@@ -200,7 +207,7 @@
     <strong>Acadia Weather</strong>
     <a href="daily.html">Outlook</a><a href="forecast.html">Forecasts</a><a href="radar.html">Radar</a><a href="alerts.html">Alerts</a><a href="river.html">River Monitoring</a><a href="cameras.html">Weather Cameras</a><a href="schools.html">School Districts</a><a href="about.html">About &amp; data sources</a>
   </nav>
-  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Upper Saint John Valley</p>
+  <p class="footer-copy">&copy; <span id="year"></span> Acadia Weather &middot; Northern New England &amp; Atlantic Canada</p>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="assets/js/config.js"></script>
